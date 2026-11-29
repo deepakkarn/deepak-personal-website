@@ -15,6 +15,23 @@
  */
 window.DK_BLOG_POSTS = [
   {
+    "url": "posts/shiksha-bikas-ko-baliyo-aadhar.html",
+    "date": "2026-11-29",
+    "category": {
+      "ne": "विचार · शिक्षा",
+      "en": "Opinion · Education"
+    },
+    "title": {
+      "ne": "शिक्षा : विकासको बलियो आधार",
+      "en": "Education: a strong foundation for development"
+    },
+    "excerpt": {
+      "ne": "समाजको विकासमा गुणस्तरीय प्रारम्भिक शिक्षा, सोच्ने क्षमता र आफ्नो जीवनसम्बन्धी निर्णय आफैँ लिन सक्ने सामर्थ्यको महत्त्व।",
+      "en": "Why quality early education, independent thinking and the ability to make decisions matter for social and economic development."
+    }
+  },
+
+  {
     url: 'posts/balbibah-maile-dekheko-wastawikata.html',
     date: '2026-11-27',
     image: 'assets/child-marriage-cover.jpg',
