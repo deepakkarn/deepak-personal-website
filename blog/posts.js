@@ -17,6 +17,7 @@ window.DK_BLOG_POSTS = [
   {
     "url": "posts/shiksha-bikas-ko-baliyo-aadhar.html",
     "date": "2026-11-29",
+      "image": "assets/education-development-cover.jpg",
     "category": {
       "ne": "विचार · शिक्षा",
       "en": "Opinion · Education"

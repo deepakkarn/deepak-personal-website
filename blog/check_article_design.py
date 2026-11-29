@@ -128,6 +128,11 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check(html.count('class="editorial-section-index"') == 13, note + "governance section numbering missing", failures)
     if filename == "shreenagar-tin-mudha-ek-khola.html":
         check('class="contents read-column editorial-story-toc"' in html, note + "photo-story contents missing", failures)
+    if filename == "shiksha-bikas-ko-baliyo-aadhar.html":
+        check('src="/blog/assets/education-development-cover.jpg"' in html, note + "education cover missing", failures)
+        check('property="og:image" content="https://deepakkarn.com/blog/assets/education-development-cover.jpg"' in head, note + "education social image missing", failures)
+        check((ROOT / "blog/assets/education-development-cover.jpg").is_file(), note + "education image asset missing", failures)
+        check('"image": "assets/education-development-cover.jpg"' in read("blog/posts.js"), note + "education listing thumbnail missing", failures)
     if filename == "balbibah-maile-dekheko-wastawikata.html":
         check('class="article-body reading-wrap"' in html, note + "research article layout missing", failures)
         check(len(re.findall(r'<li id="cm5-source-\d+">', html)) == 14, note + "expected 14 references", failures)
