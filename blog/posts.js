@@ -15,24 +15,6 @@
  */
 window.DK_BLOG_POSTS = [
   {
-    "url": "posts/bikaslai-hami-kasari-bujhdaichhau.html",
-    "date": "2026-11-30",
-    "image": "assets/shreenagar/bridge-before.avif",
-    "category": {
-      "ne": "मैले देख्न चाहेको भंगाहा · भाग ०१/११",
-      "en": "The Bhangaha I want to see · Part 01/11"
-    },
-    "title": {
-      "ne": "विकासलाई हामी कसरी बुझ्दैछौँ?",
-      "en": "How do we understand development?"
-    },
-    "excerpt": {
-      "ne": "श्रीनगरको अनुभव र सफ्टवेयर परीक्षणबाट विकसित अनुसन्धानात्मक दृष्टिकोणमा आधारित स्थानीय विकासको अर्थ, प्राथमिकता र वास्तविक प्रभावबारे विचार।",
-      "en": "A personal reflection on local development, priorities and real-world impact, drawing on Shreenagar and an investigative software testing mindset."
-    }
-  },
-
-  {
     "url": "posts/shiksha-bikas-ko-baliyo-aadhar.html",
     "date": "2026-11-29",
       "image": "assets/education-development-cover.jpg",
