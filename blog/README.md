@@ -6,7 +6,7 @@ subject or whether the article includes data charts, photos or long-form text.
 
 ## Single source of truth for visual layout
 
-**Shared CSS:** `/blog/article-standard.css` (load LAST in the article's `<head>`). Current version query: `?v=20261126-story-restore1`; bump this in every article and template after editing the shared CSS.
+**Shared CSS:** `/blog/article-standard.css` (load LAST in the article's `<head>`). Current version query: `?v=20261201-editorial-reading1`; bump this in every article and template after editing the shared CSS.
 
 Published article `<body>` must have `class="blog-article"`. An article may
 keep a second specialized class, e.g. `class="blog-article bhangaha-article"`.
@@ -84,7 +84,7 @@ masthead and cover must have the same horizontal start and outer margins.
   photo-story layout require desktop/tablet/mobile rendered tests.
 
 - Current CSS query keys: take `styles.css` and `blog/blog.css` versions from the current page references and regression guard;
-  `20261126-story-restore1` for `blog/article-standard.css`
+  `20261201-editorial-reading1` for `blog/article-standard.css`
   (all articles and starter template).
 - Validate 320, 375, 390, 430, 768, 1024, 1440px widths for equal outer
   margins, scroll containment and touch targets. Print remains white
@@ -137,7 +137,7 @@ The canonical `article-standard.css` highlights Blog links with
 
 ## Shared light / dark theme (mandatory)
 
-The entire site (homepage, Blog listing, all five published posts, and
+The entire site (homepage, Blog listing, all published published posts, and
 `posts/_template.html`) uses **`/theme.js?v=20261126-theme1`**
 and **`/theme.css?v=20261126-theme3`**.
 
@@ -186,14 +186,14 @@ controls and comments in the PDF. Preserve actual article content and citations.
 For **Bhangaha population analysis**, print the full narrative, figures, sources and the standalone Population Explorer URL. The nine interactive panels now live only at `/data/population/`; do not duplicate them in the article or its PDF. Preserve all research caveats.
 
 When updating the print/share functionality, change the shared files, bump
-their query versions in all five posts plus the template, then run the
+their query versions in all published posts plus the template, then run the
 regression script. Test browser print preview on both a regular essay and the
 population analysis, and check long-table pagination in a real PDF before
 claiming visual verification.
 
 ## Universal floating buttons (mandatory)
 
-All five current articles and `posts/_template.html` use:
+All published articles and `posts/_template.html` use:
 - `/blog/engagement.css?v=20261124-floating-nav2`
 - `/blog/engagement.js?v=20261124-floating-nav2`
 
@@ -209,7 +209,7 @@ CSS specifically overrides article-level link colors, including visited links.
 handlers.** The Bhangaha implementation was removed after it caused
 inconsistent availability across Blog posts. If floating UX changes, modify
 the shared `engagement.js` and `engagement.css`, bump the version in
-ALL five published posts and the template, then test the controls at:
+ALL published posts and the template, then test the controls at:
 top, mid-article, close to feedback, below feedback and after clicking ↑/↓.
 At every viewport the two controls must be readable and never overlap.
 `blog/check_article_design.py` protects this contract in static checks.
@@ -239,7 +239,7 @@ python3 blog/check_article_design.py
 
 This checks consistent article classes/styles/links and a few critical data counts. It does **not** replace browser-based responsive, deployment or factual checks.
 
-- Compare **all five current published posts** and the new post for the
+- Compare **all published current published posts** and the new post for the
   same hero, category, title, deck, byline, image, body, footer and spacing.
 - Check viewport widths 320, 375, 390, 430, 768, 1024 and 1440px.
 - At every width: matching left/right gutter, centered paragraphs, no
@@ -273,10 +273,82 @@ decision in `PROJECT_CONTEXT.md`.
 ## Civic Data Explorer integration (2026-11-26)
 
 The public Data Explorer at `/data/` is a separate interface from the Blog.
-All six shared navigation links (including `तथ्याङ्क` / Data) must be
+All seven shared navigation links (including `तथ्याङ्क` / Data) must be
 present in home, Blog listing and both desktop/mobile article menus.
 Do not modify article-specific numbers or share/PDF behavior just to
 update the navigation. See canonical `PROJECT_CONTEXT.md` and execute
 `python3 data/check_data_pages.py` when modifying data pages.
 
 The Bhangaha population article links to `/data/population/#overview` in a new tab (`target="_blank" rel="noopener noreferrer"`). Its own figures, KPI summary and references stay intact. The standalone explorer is the canonical interactive dataset; no duplicated tab shell in the article.
+
+## Editorial Reading Design System (2026-12-01)
+
+Consistency in design, flexibility in editorial presentation. Formatting is
+not rewriting. Keep every original sentence, paragraph order, citation,
+statistic, title, URL, publication date, image and qualification. Use only
+author-approved text and select highlights individually after reading the
+whole article. Do not add automatically generated highlights.
+
+The canonical last-loaded `blog/article-standard.css` implements the shared
+reading components, scoped to `body.blog-article:not(.data-page) #full-article`
+(with data highlights also available in article KPI summaries). Existing
+`blog/editorial-components.css` retains contents and reference styles.
+Do not create per-post styles for these components or change the 790px
+reading column / 1100px outer frame. Existing specialized images and charts
+retain their layouts.
+
+| Component | Markup / use |
+|---|---|
+| Standard paragraph | `<p>Original paragraph</p>`; most of the article |
+| Selective emphasis | `<strong>Existing central phrase</strong>` inside a paragraph; never every paragraph |
+| Pull quote | `<p class="editorial-pullquote">Original statement</p>`; in-place author statement, not an external quotation |
+| Key insight | `<p class="editorial-insight">Original analytical distinction</p>`; quieter than a pull quote |
+| Research note | `<p class="editorial-research-note">Original limitation and citations</p>`; preserve the full qualification |
+| Data highlight | Existing sourced `.kpi-grid .kpi` cards or explicit `.editorial-data-highlight` with value, label, denominator/year and source |
+| Closing statement | `<p class="editorial-closing-statement">Original concluding paragraph</p>`; only when genuinely warranted |
+| Section headings | Existing semantic H2/H3 and anchors; no invented headings for short essays |
+| Figures | Existing responsive images/charts, original aspect ratios, meaningful alt and captions |
+
+Example of optional sourced-data markup (replace the placeholder tokens only
+with data already in the article; no duplicate figure or invented source):
+
+```html
+<div class="editorial-data-highlight">
+  <strong class="editorial-data-value">ORIGINAL_VALUE</strong>
+  <span class="editorial-data-label">ORIGINAL_INDICATOR_AND_DENOMINATOR</span>
+  <span class="editorial-data-source">ORIGINAL_REFERENCE_YEAR_AND_SOURCE</span>
+</div>
+```
+
+Existing research KPI cards already contain their indicators, years and
+source links; retain the accompanying denominator and caveat paragraphs.
+Use semantic blockquote/cite only for real external quotations, not
+highlighted statements by the author. Prefer restrained emphasis rather
+than a new callout in every section. Legacy last-message/story-emphasis
+boxes may be reduced to normal paragraphs when they compete with the
+main argument.
+
+Light: warm ivory pull quotes, navy text, muted gold accent; neutral research
+notes; navy closing statements with ivory type. Dark: elevated muted surfaces,
+light readable text, retained gold accent and navy closing. Theme uses the
+existing data-theme setting; no new controller. Print: dark text on white,
+subtle border, no reliance on background printing, short callouts avoid
+splitting when possible. Retain current print/PDF control and A4 geometry.
+
+Check 320/375/390/768/1024/1440px, both themes, line wrapping, contrast,
+keyboard focus, heading hierarchy, figures and captions. Verify actual
+theme persistence and PDF output when possible. Do not claim WCAG compliance
+from a contrast or overflow check alone. Static text must remain readable
+without JavaScript. Do not add decorative images or automated highlight JS.
+
+For a formatting-only change, verify the entire existing page against the
+pre-change source. `python3 tests/editorial_integrity.py BASE_COMMIT` compares
+all registered articles and permits only the specified paragraph classes,
+plain strong tags and shared stylesheet version changes; any other difference
+fails. Run the normal static and browser regression suites and
+`python3 tests/editorial_browser.py` (Playwright Chromium). The browser suite
+checks widths, theme switching/persistence, contrast, article actions with
+mock likes, print CSS and PDF creation; `--baseline BASE_COMMIT` also captures
+before/after pilot images in `artifacts/editorial/`. This is not production
+verification. Review the PR before merging/deploying; do not publish new
+articles as part of a presentation-only task.

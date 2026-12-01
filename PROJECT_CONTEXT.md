@@ -129,6 +129,49 @@ Homepage-specific layout belongs in `home-editorial.css`; bilingual content and 
 - Cover images must work in the Blog listing, article cover and Open Graph/Twitter preview. Verify repository image bytes and metadata; test live deployment and social scrape separately. Do not substitute images or ask for re-upload without first checking available transfer methods.
 - Preserve shared Share/PDF, likes, comments, moderation, analytics, clean article URLs and portal behavior; inspect relevant implementation before changing it.
 
+## 6B. Editorial Reading Design System (review branch, 2026-12-01)
+
+Purpose: improve scanning and reading hierarchy without changing the author's
+words, meaning, facts, references, publication dates, titles, URLs, original
+figures or overall site design. Preserve the 790px reading measure, 1100px
+outer frame, mobile gutters, navigation and article functionality.
+
+The existing last-loaded `blog/article-standard.css` contains the scoped
+shared component rules; `blog/editorial-components.css` retains contents,
+references and source notes. Use original paragraph markup and existing
+`strong` elements; optional classes are `editorial-pullquote`,
+`editorial-insight`, `editorial-research-note`, `editorial-data-highlight`
+(with `editorial-data-value`, `editorial-data-label`, `editorial-data-source`),
+and `editorial-closing-statement`. Existing sourced KPI cards are supported
+without duplicating data. Example: `<p class="editorial-pullquote">Existing
+author statement</p>`. Reserve blockquote for genuine external quotations.
+Keep most paragraphs normal; select highlights individually and do not
+manufacture statements, add unnecessary headings or duplicate text.
+
+Light theme: ivory/navy/gold; dark: muted elevated surfaces and light text;
+print: white surfaces, dark readable text, restrained borders and short
+callouts kept together where possible. Existing heading hierarchy, responsive
+figures and captions remain. Scope changes to Blog article content, not
+Expressions, homepage, Gallery or Data Explorers. No new frontend dependency
+or automatic sentence-highlighting JavaScript.
+
+The canonical component examples and publishing checklist are in
+`blog/README.md`; the template includes an optional-component comment, not
+sample published content. Future articles inherit the shared stylesheet and
+choose their own appropriate editorial highlights. For presentation-only
+changes run `python3 tests/editorial_integrity.py BASE_COMMIT` as well as
+the standard regression checks and `python3 tests/editorial_browser.py`.
+Review mobile/desktop, both themes, zoom/keyboard/accessibility as available,
+and actual print/PDF output. Do not equate smoke tests with accessibility
+certification or verified live deployment.
+
+Review branch policy for this iteration: **no merge or production deployment
+without author approval.** Education pilot commit b09a24f passed the existing
+GitHub Actions regression suite (46661946464). Subsequent article edits were
+verified by exact reversal of permitted presentation changes. Dedicated
+browser/print checks and screenshots are included in the branch; their
+results must be checked before reporting them as passed.
+
 ## 6A. Expressions / अभिव्यक्ति (approved concept, 2026-12-01)
 
 Standalone `/expressions/` page linked in every public desktop/mobile menu immediately after Blog and from the homepage Writing section. Preserve the seven homepage sections; do not add a new literary platform or force creative pieces into the Blog templates. Blog remains articles, analysis, research and observations.
@@ -273,3 +316,5 @@ When returning to the project:
 - 2026-12-01: Prior browser regression (46624404314) exposed a reset button hidden by its empty-state parent whenever filtered results existed. Moved it into the filter area, keeping it hidden by default. Added Worker route regression using a D1 stand-in for like/unlike, reload state, duplicate prevention, origin and published-ID validation, Blog isolation. No production data mutated by tests.
 
 - 2026-12-01: Superseded icon-only Expressions likes with the author-requested Blog-style rounded heart + Like/Liked text and visible count, using Blog light/dark control colors. Counts are obtained from existing API GET/POST responses, independently per expression; unknown initial count is shown as a dash until loaded. Card palette, Copy, all eleven writings and database/API unchanged. Updated cache keys and browser assertions for count, reload and unlike. Production verification outstanding.
+
+- 2026-12-01 (review branch): Introduced shared editorial components and individually reviewed all seven published articles. Education pilot: requested emphasis, pull quote and close. Child marriage: survey caveat, outcome insight as pull quote, final question. Population: people-versus-count distinction, projection caveat, close. School: functional sanitation, opportunity, language limitation and learning-outcomes insight; reduced legacy boxes. Governance: roles, fair allocation and final statement. Shreenagar: safety note, community agency, outcome insight; retained final question as selective emphasis, reduced legacy boxes. Leadership opinion: central leadership criteria and original close. Original text/markup recoverable exactly by reversing the documented presentation changes. No drafts published; no edits to registry, research sources, shared navigation, engagement/print JS or other sections. Branch review only; dedicated browser results and production deployment not yet verified.
