@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://127.0.0.1:8765"
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
-CORE = ("/", "/blog/", "/data/")
+CORE = ("/", "/blog/", "/data/", "/expressions/")
 SLUGS = ("shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
 EXPLORERS = ("/data/population/", "/data/elections/", "/data/child-marriage/")
 errors = []
@@ -24,7 +24,7 @@ def visit(page, route):
     response = page.goto(BASE + route, wait_until="domcontentloaded", timeout=15000)
     check(response is not None and response.ok, route + " HTTP response")
     page.wait_for_selector(".site-header", state="attached")
-    page.wait_for_function("document.querySelectorAll('.desktop-nav a').length === 6")
+    page.wait_for_function("document.querySelectorAll('.desktop-nav a').length === 7")
     return page
 
 def layout(page, route, width, theme):
@@ -36,8 +36,8 @@ def layout(page, route, width, theme):
     page.evaluate("document.documentElement.dataset.theme = " + repr(theme))
     dims = page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
     check(dims["scroll"] <= dims["client"] + 2, f"{route} {width}px {theme} overflow {dims}")
-    check(page.locator(".desktop-nav a").count() == 6 and page.locator("#mobile-nav a").count() == 6, route + " six links in both menus")
-    key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navBlog"
+    check(page.locator(".desktop-nav a").count() == 7 and page.locator("#mobile-nav a").count() == 7, route + " seven links in both menus")
+    key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navExpressions" if route.startswith("/expressions/") else "navBlog"
     page.wait_for_function("(key) => document.querySelector('.desktop-nav a[data-i18n='+key+']')?.hasAttribute('aria-current')", arg=key)
     print("Checked", route, width, theme, flush=True)
 
@@ -109,6 +109,34 @@ def main():
                     else:
                         check(page.locator("#research-record").count()==1,route+" research record")
             page.set_viewport_size({"width":390,"height":844})
+            visit(page,"/expressions/")
+            check(page.locator("#expression-empty").is_visible(),"Expressions empty collection")
+            check(page.locator(".expression-card").count()==0,"no placeholder writings")
+            check(page.locator("#expression-languages button").count()==5,"four languages plus All")
+            check(page.locator("#expression-categories button").count()==3,"two categories plus All")
+            page.locator('[data-language="hi"]').click()
+            page.locator('[data-category="poetry"]').click()
+            check(page.locator('[data-language="hi"]').get_attribute("aria-pressed")=="true","language selected")
+            check(page.locator('[data-category="poetry"]').get_attribute("aria-pressed")=="true","category selected")
+            page.locator("#expression-reset").click()
+            check(page.locator('[data-language="all"]').get_attribute("aria-pressed")=="true","reset language")
+            check(page.locator('[data-category="all"]').get_attribute("aria-pressed")=="true","reset category")
+            # Exercise real card rendering with synthetic test-only entries (not published).
+            fixture = 'window.DK_EXPRESSIONS = [{id:"test-a",language:"hi",category:"poetry",text:"Line one\\nLine two"},{id:"test-b",language:"ne",category:"thoughts",text:"Test reflection"}];'
+            context.route("**/expressions/entries.js?*", lambda route: route.fulfill(status=200, content_type="application/javascript", body=fixture))
+            visit(page,"/expressions/")
+            page.wait_for_selector(".expression-card")
+            check(page.locator(".expression-card").count()==2,"two test cards")
+            page.locator('[data-language="hi"]').click()
+            page.locator('[data-category="poetry"]').click()
+            check(page.locator(".expression-card").count()==1,"combined expression filters")
+            check(page.locator(".expression-text").text_content()=="Line one\nLine two","original line breaks")
+            page.locator('[data-category="thoughts"]').click()
+            check(page.locator("#expression-empty").is_visible(),"no matches state")
+            page.locator("#expression-reset").click()
+            check(page.locator(".expression-card").count()==2,"reset test collection")
+            context.unroute("**/expressions/entries.js?*")
+
             visit(page,"/blog/")
             for kind,count in (("all",7),("community",1),("opinion",2),("research",1),("analysis",3)):
                 page.locator("#blog-filters [data-kind='"+kind+"']").click()

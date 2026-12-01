@@ -12,13 +12,13 @@
   const texts = {
     ne: {
       navHome: 'मुख्य पृष्ठ', navAbout: 'मेरो बारेमा', navGallery: 'तस्वीरहरू',
-      navBlog: 'ब्लग', navData: 'तथ्याङ्क', navConnect: 'सम्पर्क',
+      navBlog: 'ब्लग', navExpressions: 'अभिव्यक्ति', navData: 'तथ्याङ्क', navConnect: 'सम्पर्क',
       open: 'मेनु खोल्नुहोस्', close: 'मेनु बन्द गर्नुहोस्',
       switchLanguage: 'Switch navigation to English (article remains in Nepali)'
     },
     en: {
       navHome: 'Home', navAbout: 'About', navGallery: 'Gallery',
-      navBlog: 'Blog', navData: 'Data', navConnect: 'Connect',
+      navBlog: 'Blog', navExpressions: 'Expressions', navData: 'Data', navConnect: 'Connect',
       open: 'Open menu', close: 'Close menu',
       switchLanguage: 'नेभिगेसन नेपालीमा बदल्नुहोस् (लेख नेपालीमै रहनेछ)'
     }
@@ -46,7 +46,7 @@
     mobile.setAttribute('lang', navLang);
     label.textContent = language === 'ne' ? 'EN' : 'ने';
     toggle.setAttribute('aria-pressed', String(language === 'en'));
-    toggle.setAttribute('aria-label', texts[language].switchLanguage);
+    toggle.setAttribute('aria-label', (/^\/expressions(?:\/|$)/.test(location.pathname) ? (language === 'ne' ? 'Switch to English' : 'नेपालीमा परिवर्तन गर्नुहोस्') : texts[language].switchLanguage));
     toggle.setAttribute('title', texts[language].switchLanguage);
     menu.setAttribute('aria-label', mobile.hidden ? texts[language].open : texts[language].close);
     // Do not change <html lang="ne">: actual article contents are Nepali.

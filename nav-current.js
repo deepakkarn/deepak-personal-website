@@ -16,6 +16,7 @@
   };
   if (/^\/blog(?:\/|$)/.test(path)) { set('navBlog', /^\/blog\/?$/.test(path) ? 'page' : 'location'); return; }
   if (/^\/data(?:\/|$)/.test(path)) { set('navData', /^\/data\/?$/.test(path) ? 'page' : 'location'); return; }
+  if (/^\/expressions(?:\/|$)/.test(path)) { set('navExpressions', 'page'); return; }
   if (path !== '/') return;
   const sections = [['about','navAbout'], ['journey','navAbout'], ['latest-writing','navBlog'], ['home-data','navData'], ['gallery','navGallery'], ['connect','navConnect']].map(([id,key])=>({el:document.getElementById(id),key})).filter(s=>s.el);
   let pending = false;

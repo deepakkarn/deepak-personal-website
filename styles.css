@@ -298,3 +298,7 @@ html[lang="en"] .name-en{font-family:'Noto Sans Devanagari',sans-serif;letter-sp
 :is(.site-header .desktop-nav, #mobile-nav.mobile-nav) a[data-i18n="navBlog"]:not([aria-current]){color:#854a2e;font-weight:800}
 @media screen{html[data-theme="dark"] :is(.site-header .desktop-nav, #mobile-nav.mobile-nav) a[data-i18n="navBlog"]:not([aria-current]){color:#efba91}}
 :is(.site-header .desktop-nav, #mobile-nav.mobile-nav) a[data-i18n="navBlog"]:not([aria-current]):hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Seven-link navigation: preserve the shared header and avoid crowding at intermediate widths. */
+.site-header .desktop-nav{gap:clamp(12px,1.5vw,22px);white-space:nowrap}.site-header .desktop-nav a{font-size:14px;letter-spacing:0}.writing-destinations{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+@media(min-width:821px) and (max-width:1000px){.site-header .desktop-nav{display:none}.site-header .menu-toggle{width:38px;height:38px;background:none;border:0;display:flex;flex-direction:column;gap:6px;justify-content:center;cursor:pointer}.site-header .menu-toggle span{display:block;background:var(--ink);height:2px;width:22px;border-radius:4px}#mobile-nav.mobile-nav:not([hidden]){display:flex;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:96px;z-index:18;padding:14px 20px}#mobile-nav.mobile-nav a{padding:13px 0;font-weight:700;font-size:14px}}

@@ -18,7 +18,7 @@ FAILURES = []
 PUBLIC = (
     "blog/posts/shiksha-bikas-ko-baliyo-aadhar.html",
     "blog/posts/balbibah-maile-dekheko-wastawikata.html",
-    "index.html", "blog/index.html",
+    "index.html", "blog/index.html", "expressions/index.html",
     "blog/posts/bhangaha-population-analysis.html",
     "blog/posts/vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html",
     "blog/posts/eutai-palika-dui-nirwachan-kshetra.html",
@@ -57,15 +57,16 @@ def main():
 
     for path in PUBLIC:
         html = read(path)
-        check("nav-current.js?v=20261201-nav1" in html,
+        check("nav-current.js?v=20261201-expressions1" in html,
               path + ": missing shared active navigation script")
         if path != "index.html":
-            key = "navData" if path.startswith("data/") else "navBlog"
-            kind = "page" if path in ("data/index.html", "blog/index.html") else "location"
+            key = "navData" if path.startswith("data/") else "navExpressions" if path.startswith("expressions/") else "navBlog"
+            kind = "page" if path in ("data/index.html", "blog/index.html", "expressions/index.html") else "location"
             check(html.count(f'aria-current="{kind}" data-i18n="{key}"') == 2,
                   path + ": incorrect desktop/mobile current section")
         check(html.count('data-i18n="navData"') == 2,
               path + ": Data link must appear once in desktop and mobile nav")
+        check(html.count('href="/expressions/" data-i18n="navExpressions"') == 2 or html.count('aria-current="page" data-i18n="navExpressions"') == 2, path + ": Expressions link missing")
         check('href="/data/"' in html, path + ": Data landing link missing")
         ids = re.findall(r'\bid="([^"]+)"', html)
         check(len(ids) == len(set(ids)), path + ": duplicate DOM id")
@@ -75,7 +76,7 @@ def main():
     for label, text in (("home", read("script.js")),
                         ("blog", read("blog/blog.js")),
                         ("article", read("blog/article-header.js"))):
-        for key in ("navHome", "navAbout", "navBlog", "navData", "navGallery", "navConnect"):
+        for key in ("navHome", "navAbout", "navBlog", "navExpressions", "navData", "navGallery", "navConnect"):
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', text)),
                   label + ": missing bilingual navigation key " + key)
 
@@ -167,7 +168,7 @@ def main():
     check("bhangaha-theme" not in election and
           'theme.js?v=20261126-theme1' in election,
           "Election Explorer must use shared theme controller")
-    check("/blog/article-header.js?v=20261201-nav1" in election,
+    check("/blog/article-header.js?v=20261201-expressions1" in election,
           "Election Explorer must use shared header controls")
     check("data/elections/explorer.css" in election,
           "Election Explorer dedicated color overrides missing")

@@ -24,8 +24,8 @@ POST_NAMES = (
 )
 VERSION = "20261126-story-restore1"
 BLOG_LISTING_VERSION = "20261126-site-grid2"
-EDITORIAL_VERSION = "20261127-blog-accent1"
-ARTICLE_HEADER_VERSION = "20261201-nav1"
+EDITORIAL_VERSION = "20261201-expressions1"
+ARTICLE_HEADER_VERSION = "20261201-expressions1"
 THEME_SCRIPT_VERSION = "20261126-theme1"
 THEME_CSS_VERSION = "20261126-theme3"
 PDF_VERSION = "20261124-article-pdf1"
@@ -74,7 +74,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         opens = len(re.findall(rf"<{tag}(?:\s|>)", html))
         closes = len(re.findall(rf"</{tag}>", html))
         check(opens == closes, note + f"unbalanced {tag} tags", failures)
-    # Article headers use the same six-link main-site navigation as Blog.
+    # Article headers use the same seven-link main-site navigation as Blog.
     header = re.search(r'<header class="site-header"[^>]*>(.*?)</header>', html, flags=re.S)
     desktop = header.group(1) if header else ""
     mobile_match = re.search(r'<nav id="mobile-nav"[^>]*>(.*?)</nav>', html, flags=re.S)
@@ -84,7 +84,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
     for key, dest in (
         ("navHome", "/"), ("navAbout", "/#about"),
         ("navGallery", "/#gallery"), ("navBlog", "/blog/"),
-        ("navData", "/data/"), ("navConnect", "/#connect"),
+        ("navData", "/data/"), ("navExpressions", "/expressions/"), ("navConnect", "/#connect"),
     ):
         for section, label in ((desktop, "desktop"), (mobile_text, "mobile")):
             check(('href="' + dest + '"') in section and ('data-i18n="' + key + '"') in section,
@@ -373,11 +373,11 @@ def main() -> int:
         check(page.count('data-i18n="navData"') == 2,
               path + " missing Data navigation on desktop/mobile", failures)
     for path, source in (("homepage", read("script.js")), ("Blog", read("blog/blog.js")), ("article", article_nav)):
-        for key in ("navHome", "navAbout", "navBlog", "navData", "navGallery", "navConnect"):
+        for key in ("navHome", "navAbout", "navBlog", "navExpressions", "navData", "navGallery", "navConnect"):
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
                   path + ": missing bilingual navigation key " + key, failures)
-    check("script.js?v=20261201-aboutportrait1" in read("index.html") and
-          "blog.js?v=20261201-discovery1" in read("blog/index.html"),
+    check("script.js?v=20261201-expressions1" in read("index.html") and
+          "blog.js?v=20261201-expressions1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     for filename in POST_NAMES:

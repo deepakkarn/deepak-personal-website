@@ -1,6 +1,6 @@
 const translations = {
   ne: {
-    skip:'मुख्य सामग्रीमा जानुहोस्', navHome:'मुख्य पृष्ठ', navAbout:'मेरो बारेमा', navGallery:'तस्वीरहरू', navBlog:'ब्लग', navData:'तथ्याङ्क', navConnect:'सम्पर्क',
+    skip:'मुख्य सामग्रीमा जानुहोस्', navHome:'मुख्य पृष्ठ', navAbout:'मेरो बारेमा', navGallery:'तस्वीरहरू', navBlog:'ब्लग',navExpressions:'अभिव्यक्ति', navData:'तथ्याङ्क', navConnect:'सम्पर्क',
     eyebrow:'विचार · अनुभव · लेखन', title:'लेखहरू<span class="blog-accent">.</span>',
     intro:'समाज, स्थानीय जीवन, सार्वजनिक विषय र अनुभवबाट उठेका प्रश्नहरूबारे मेरा लेखहरू।', viewArticles:'नयाँ लेखहरू पढ्नुहोस् <span aria-hidden="true">↓</span>',
     back:'← मुख्य पृष्ठ', sectionLabel:'लेखन', sectionTitle:'लेख तथा विचार', sectionHint:'समाज, स्थानीय अनुभव, अध्ययन र व्यक्तिगत दृष्टिकोण।',
@@ -9,7 +9,7 @@ const translations = {
     lifeofqa:'LifeOfQA हेर्नुहोस्', footerNote:'सुन्ने। बुझ्ने। काम गर्ने।', read:'पूरा पढ्नुहोस् ↗'
   },
   en: {
-    skip:'Skip to content',navHome:'Home',navAbout:'About',navGallery:'Gallery',navBlog:'Blog',navData:'Data',navConnect:'Connect',
+    skip:'Skip to content',navHome:'Home',navAbout:'About',navGallery:'Gallery',navBlog:'Blog',navExpressions:'Expressions',navData:'Data',navConnect:'Connect',
     eyebrow:'IDEAS · EXPERIENCES · WRITING',title:'The blog<span class="blog-accent">.</span>',
     intro:'Essays on community, public life and questions shaped by experience.', viewArticles:'Explore latest articles <span aria-hidden="true">↓</span>',
     back:'← Home',sectionLabel:'Writing',sectionTitle:'Articles and perspectives',sectionHint:'Community observations, research and personal reflections.',

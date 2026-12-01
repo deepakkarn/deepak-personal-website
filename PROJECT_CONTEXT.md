@@ -23,7 +23,7 @@ The former `context.md`'s mandatory requirements are preserved in this file: one
 - Every published article uses `<body class="blog-article">` (or `class="blog-article bhangaha-article"` when specialized data components exist).
 - New posts **MUST** start from the rewritten `/blog/posts/_template.html`, NOT fresh ad-hoc HTML. Read `/blog/README.md` for the complete publishing contract/checklist.
 - Unified design: warm paper `#fbf7f0`, deep green-black typography, subtle warm brown accents, Noto Sans Devanagari / DM Sans, 1100px shared outer frame across homepage, Blog, mastheads and covers, **790px maximum prose measure; preserve article-specific alignment**, consistent section heading rhythm; shared side gutter `clamp(17px,4vw,44px)` on every viewport.
-- Shared article anatomy: consistent six-link DK navigation (Home, About, Blog, Data, Gallery, Connect) and theme/language controls, `← सबै लेखहरू`, neutral category, large heading, optional subtitle, author/date/type, optional real cover, reading-column text, shared expandable Share menu, shared Like/Comments, `← अरू लेखहरू` / `मुख्य पृष्ठ`, standard footer.
+- Shared article anatomy: consistent seven-link DK navigation (Home, About, Blog, Expressions, Data, Gallery, Connect) and theme/language controls, `← सबै लेखहरू`, neutral category, large heading, optional subtitle, author/date/type, optional real cover, reading-column text, shared expandable Share menu, shared Like/Comments, `← अरू लेखहरू` / `मुख्य पृष्ठ`, standard footer.
 - Specialized content (Bhangaha demographics data tables/charts, Shreenagar photographs/split layouts) may keep distinct visualizations, **but cannot change the overall layout or theme**. Bhangaha chart cards should align to the 790px reading width, not extend to 990px next to narrower paragraphs. Prevent page-wide overflow; keep table overflow inside scrollable containers.
 - Shreenagar uses independently centered 790px narrative and 1100px photo frames, with paired rows stacking at 800px. Bhangaha retains its protected left-aligned 790px research column. Never apply universal nested left-edge reflow. Preserve unified mobile gutters, typography, section headings and navigation.
 - All published articles are attached to the same design sheet. The current public article inventory is maintained in `blog/posts.js` and regression guard `POST_NAMES`. The obsolete `_template.html` was replaced; do not revert it.
@@ -62,6 +62,7 @@ Primary goals:
 - **Data:** `/data/` library and three standalone Explorers; `data/explorer-standard.css` is the final shared Explorer stylesheet. See section 11.
 - **Regression:** `.github/workflows/site-regression.yml`, `blog/check_article_design.py`, `data/check_data_pages.py`, `tests/site_browser.py`.
 - **Blog:** available at `/blog/`, with individual article routes under `/blog/posts/`.
+- **Expressions:** `/expressions/` is a separate personal/creative collection, not a Blog category. See section 6A.
 - **Cloudflare Workers/Wrangler:** indicated by recent GitHub commit messages. Inspect deployment configuration and worker code before changing this part.
 - **Private portal:** recent commits mention separate Comment Management and Web Analytics tabs. Verify its routes, access controls, storage, and configuration in actual source before editing.
 
@@ -108,7 +109,7 @@ Current homepage has seven numbered sections in this order:
 6. Gallery (`#gallery`): existing eight community photographs, two-row animation, bilingual captions, pause control and enlarged view.
 7. Connect (`#connect`): personal feedback, correspondence and social links; not an official complaint channel.
 
-Desktop/mobile navigation: Home, About, Blog, Data, Gallery, Connect. Preserve legacy `#journey` and `#focus` anchors, active-section highlighting, text-only emphasis for inactive Blog, and working DK top/home link. Introduction/About separator is required.
+Desktop/mobile navigation: Home, About, Blog, Expressions, Data, Gallery, Connect. Preserve legacy `#journey` and `#focus` anchors, active-section highlighting, text-only emphasis for inactive Blog, and working DK top/home link. Introduction/About separator is required.
 
 **Professional timeline:** 2014 completion of Computer Engineering (Pokhara University); 2014 beginning professional journey; 2018 Cyber Security and Team leadership (LogPoint); 2021 international engineering experience (ReaQta and IBM Security, complex Cyber Security Products); Beginning 2025 sharing experiences and thoughts through LifeOfQA (software testing, critical thinking, engineering and Team leadership); Early 2026 stepping into society and public life. These are user-supplied milestones, not independently verified employment history.
 
@@ -127,6 +128,18 @@ Homepage-specific layout belongs in `home-editorial.css`; bilingual content and 
 - Shared design: `blog/article-standard.css` (last stylesheet), `blog/editorial-components.css`, `blog/discovery.css`, existing research-specific styles where needed. Publishing contract and template in `blog/README.md` and `blog/posts/_template.html`. Keep changes scoped and run the regression checks.
 - Cover images must work in the Blog listing, article cover and Open Graph/Twitter preview. Verify repository image bytes and metadata; test live deployment and social scrape separately. Do not substitute images or ask for re-upload without first checking available transfer methods.
 - Preserve shared Share/PDF, likes, comments, moderation, analytics, clean article URLs and portal behavior; inspect relevant implementation before changing it.
+
+## 6A. Expressions / अभिव्यक्ति (approved concept, 2026-12-01)
+
+Standalone `/expressions/` page linked in every public desktop/mobile menu immediately after Blog and from the homepage Writing section. Preserve the seven homepage sections; do not add a new literary platform or force creative pieces into the Blog templates. Blog remains articles, analysis, research and observations.
+
+- Bilingual heading: अभिव्यक्ति / Expressions; “Thoughts, reflections and poetry.” and “मनमा आएका केही विचार, अनुभूति र कविताहरू।”
+- Exactly two categories: Thoughts & Reflections / विचार तथा अनुभूति (`thoughts`), Poetry / कविता (`poetry`).
+- Four original content languages: नेपाली (`ne`), हिन्दी (`hi`), मैथिली (`mai`), English (`en`). Language and category filters combine; All and clear filters are available. Site interface language is independent of original text language.
+- Design: warm ivory, deep navy, restrained gold, DK. mark, readable original text, preserved line breaks, optional author-provided title/date, DeepakKarn.com footer and Copy action. Cards stay ivory in dark mode; page shell follows shared theme.
+- Content inventory `expressions/entries.js`: array of entries with unique stable slug `id`, `language`, `category`, exact `text`, optional verified `title` and `date`. Use textContent, not HTML injection. Keep publication order in the array. No invented dates, translations, placeholder poems, sample quotes or unauthorized publishing. Collection intentionally starts empty until the author provides content.
+- Implementation: `expressions/index.html`, `expressions/expressions.css`, `expressions/expressions.js`, `expressions/entries.js`; shared header/language/theme and active nav. No complex taxonomy, account system or advanced filters. Maintain basic keyboard/accessibility and responsive design.
+- Tests: existing static guards cover navigation, Chromium covers empty state, filters, reset, themes and responsive layout; synthetic fixture exists only in the test runner. Verify actual copy and live deployment separately.
 
 ## 7. Revision and asset policy
 
@@ -248,3 +261,5 @@ When returning to the project:
 - 2026-12-01: Confirmed successful static and Chromium regression jobs for Explorer alignment (run 46578994763). Synchronized active project rules, homepage/timeline/branding, Blog inventory and discovery, all three Explorer designs and research records, and outstanding verification. Retained dated history; earlier notes describe their own historical state, not current instructions. Documentation-only change.
 
 - 2026-12-01: Replaced the My story / मेरो कथा portrait with the supplied dark-shirt photograph, resized and WebP-compressed to 400×384 without cropping or retouching. Uploaded Git blob matched the locally prepared asset byte-for-byte. Increased desktop maximum width from 190px to 260px and mobile maximum from 145px to 220px, preserved aspect ratio, updated bilingual alt text and cache keys. Hero and other sections unchanged. Live rendering not yet verified.
+
+- 2026-12-01: Added standalone Expressions / अभिव्यक्ति per approved concept. Empty original-content inventory; no writings published. Seven-link public navigation with bilingual active section, homepage Writing link, shared theme, responsive ivory/navy/gold cards, language/category filters, copy action and regression coverage. Existing Blog article bodies and data payloads untouched. New CI and production rendering not yet verified.
