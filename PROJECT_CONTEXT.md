@@ -114,7 +114,7 @@ Desktop/mobile navigation: Home, About, Blog, Data, Gallery, Connect. Preserve l
 
 **Platform cards:** LinkedIn = career and professional connections; LifeOfQA = technical thinking/writing; deepakkarn.com = personal/public life. Use the locally hosted user-supplied `assets/lifeofqa-spiral.webp` (176×176) as a 32px icon on the same line as LifeOfQA text, with aligned title rows and dark-mode contrast. Do not revert to the external wordmark.
 
-**Approved photography (2026-11-21):** Photo 3 hero (`assets/outdoor.webp`), Photo 1 About (`assets/about-thumb.avif`), Photo 12 community (`assets/comm-4.webp`). Preserve assets and gallery mapping; inspect visual contents before replacement. Photo numbers refer to the selection conversation, not filenames. Do not invent dates or events for captions.
+**Approved photography (2026-11-21):** Photo 3 hero (`assets/outdoor.webp`), About portrait superseded on 2026-12-01 by the user-supplied dark-shirt portrait (`assets/about-story-portrait.webp`); Photo 1 (`assets/about-thumb.avif`) is historical, Photo 12 community (`assets/comm-4.webp`). Preserve current assets and gallery mapping; inspect visual contents before replacement. The current About portrait is a 400×384 web-optimized copy of the supplied 903×867 image, displayed at up to 260px on desktop and 220px on small screens. Photo numbers refer to the selection conversation, not filenames. Do not invent dates or events for captions.
 
 Homepage-specific layout belongs in `home-editorial.css`; bilingual content and controls in `script.js`; recent writing in `home-writing.js`. Preserve shared palette and responsive gutters.
 
@@ -246,3 +246,5 @@ When returning to the project:
 - 2026-12-01: Removed extra inset from full-width election table groups so the overview tables align with the same panel padding as Population and Child Marriage. Common table scroll height and sticky headings. Added explicit overview table bounding-box assertions and bumped shared stylesheet cache key.
 
 - 2026-12-01: Confirmed successful static and Chromium regression jobs for Explorer alignment (run 46578994763). Synchronized active project rules, homepage/timeline/branding, Blog inventory and discovery, all three Explorer designs and research records, and outstanding verification. Retained dated history; earlier notes describe their own historical state, not current instructions. Documentation-only change.
+
+- 2026-12-01: Replaced the My story / मेरो कथा portrait with the supplied dark-shirt photograph, resized and WebP-compressed to 400×384 without cropping or retouching. Uploaded Git blob matched the locally prepared asset byte-for-byte. Increased desktop maximum width from 190px to 260px and mobile maximum from 145px to 220px, preserved aspect ratio, updated bilingual alt text and cache keys. Hero and other sections unchanged. Live rendering not yet verified.
