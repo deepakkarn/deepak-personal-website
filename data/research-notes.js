@@ -1,0 +1,1 @@
+(()=>{document.querySelectorAll('[data-research-election-source]').forEach(link=>link.addEventListener('click',()=>{document.querySelector('[data-tab="overview"]')?.click();const d=document.getElementById('sources');if(d?.tagName==='DETAILS')d.open=true;requestAnimationFrame(()=>d?.scrollIntoView({block:'start'}));}));})();

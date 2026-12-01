@@ -101,6 +101,11 @@ def main():
     check("आंशिक अभिलेख" in home and "उपलब्ध · Available" in home,
           "Landing must distinguish complete-looking and partial datasets")
 
+    for path in ("data/population/index.html", "data/elections/index.html", "data/child-marriage/index.html"):
+        explorer = read(path)
+        check('id="research-record"' in explorer and "सुधार तथा परिवर्तन अभिलेख" in explorer,
+              path + ": research record or correction history missing")
+    check(home.count('class="data-library-metric"') == 3, "Data library summary metrics missing")
     child = read("data/child-marriage/index.html")
     check('href="/data/child-marriage/"' in home, "Child marriage landing card missing")
     check(child.count('data-cm-tab=') == 9, "Expected nine child marriage topics")
