@@ -2,7 +2,7 @@
 
 > Living project handoff for deepakkarn.com. Read this file and inspect the current repository before making changes.
 >
-> Last reviewed: 2026-11-27  
+> Last reviewed: 2026-12-01  
 > Repository: https://github.com/deepakkarn/deepak-personal-website  
 > Default branch: `main`  
 > Latest revision: follow the current `main` branch (do not rely on a stale pinned SHA)
@@ -210,3 +210,5 @@ When returning to the project:
 - 2026-11-29: Published blog/posts/shiksha-bikas-ko-baliyo-aadhar.html with the author's original 13 paragraphs verbatim, using the standard opinion layout, shared navigation/theme, social title/description, print and engagement. Added listing metadata and bumped listing cache key; added article to both static guards. Original attached 1536×864 JPEG was subsequently transferred and connected; see the next maintenance entry. No existing article changed. Live deployment and full regression execution not verified.
 
 - 2026-11-29: Completed education opinion thumbnail, article cover and Open Graph/Twitter large-image metadata using the original supplied 1536×864 JPEG. Repository blob SHA matched the original byte-for-byte (397,704 bytes). Updated blog/posts.js and listing cache version; original article body and previous posts unchanged. Live browser deployment remains unverified.
+
+- 2026-12-01: Refocused bilingual homepage on factual biography, six supplied career milestones (no current employer assertion), three platform roles, technology-to-society perspective, six interests, recent writing and independent research, existing gallery captions and pause, simplified contact. Preserved old #focus and #journey anchors and assets. Navigation change follows separately. Static translation and anchor checks passed; browser verification outstanding.
