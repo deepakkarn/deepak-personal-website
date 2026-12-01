@@ -695,3 +695,160 @@ body.blog-article.bhangaha-article .simple-table-wrap {
   body.blog-article .theme-toggle { display:none!important; }
 }
 
+
+/* Editorial reading components, 2026-12-01.
+   Deliberately restricted to published article content, not Data or Expressions.
+   Existing article geometry and ordinary paragraph typography remain canonical.
+   No automatic sentence highlighting. */
+body.blog-article:not(.data-page) #full-article {
+  --editorial-quote-bg:#f7f3ea;
+  --editorial-quote-ink:#26394d;
+  --editorial-gold:#b69a60;
+  --editorial-note-bg:#f2eee7;
+  --editorial-note-line:#d9d1c3;
+  --editorial-note-ink:#34453d;
+  --editorial-close-bg:#26394d;
+  --editorial-close-ink:#fffaf0;
+}
+body.blog-article:not(.data-page) #full-article p strong {
+  font-weight:700;
+}
+body.blog-article:not(.data-page) #full-article :is(.editorial-pullquote,.editorial-insight,.editorial-research-note,.editorial-closing-statement) {
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+  height:auto;
+  margin-block:clamp(24px,3vw,38px);
+  padding:clamp(17px,2.5vw,27px);
+  overflow-wrap:break-word;
+  word-break:normal;
+  border:0;
+  border-radius:8px;
+  box-shadow:none;
+  font-family:'Noto Sans Devanagari','DM Sans',sans-serif;
+  font-size:clamp(17px,1.65vw,19px);
+  line-height:1.95;
+  font-weight:500;
+}
+body.blog-article:not(.data-page) #full-article .editorial-pullquote {
+  background:var(--editorial-quote-bg);
+  color:var(--editorial-quote-ink);
+  border-inline-start:3px solid var(--editorial-gold);
+  font-size:clamp(19px,2vw,24px);
+  font-weight:600;
+  line-height:1.85;
+}
+body.blog-article:not(.data-page) #full-article .editorial-insight {
+  background:var(--editorial-note-bg);
+  color:var(--editorial-note-ink);
+  border-inline-start:2px solid var(--editorial-gold);
+}
+body.blog-article:not(.data-page) #full-article .editorial-research-note {
+  background:var(--editorial-note-bg);
+  color:var(--editorial-note-ink);
+  border:1px solid var(--editorial-note-line);
+  font-size:clamp(15px,1.45vw,17px);
+  font-weight:400;
+}
+body.blog-article:not(.data-page) #full-article .editorial-closing-statement {
+  background:var(--editorial-close-bg);
+  color:var(--editorial-close-ink);
+  font-size:clamp(20px,2.1vw,25px);
+  line-height:1.85;
+  font-weight:650;
+}
+body.blog-article:not(.data-page) #full-article .editorial-closing-statement::before {
+  content:"";
+  display:block;
+  width:38px;
+  height:3px;
+  border-radius:2px;
+  background:var(--editorial-gold);
+  margin-block-end:15px;
+}
+body.blog-article:not(.data-page) #full-article :is(.editorial-pullquote,.editorial-insight,.editorial-research-note,.editorial-closing-statement) strong {
+  color:inherit;
+}
+body.blog-article:not(.data-page) #full-article :where(h2,h3) {
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+body.blog-article:not(.data-page) #full-article figure img {
+  max-width:100%;
+  height:auto;
+}
+body.blog-article:not(.data-page) #full-article figcaption {
+  overflow-wrap:break-word;
+}
+/* Adapt existing sourced KPI cards in place; do not change their shared
+   Population Explorer markup or remove the year/denominator notes. */
+body.blog-article:not(.data-page) main :is(.editorial-data-highlight,.kpi-grid > .kpi) {
+  box-sizing:border-box;
+  min-width:0;
+  box-shadow:none;
+  border-radius:10px;
+}
+body.blog-article:not(.data-page) main .editorial-data-highlight {
+  border:1px solid var(--line);
+  border-inline-start:3px solid #b69a60;
+  padding:clamp(15px,2vw,22px);
+  margin-block:24px;
+  background:var(--paper-2);
+  color:var(--blog-ink);
+}
+body.blog-article:not(.data-page) main :is(.editorial-data-highlight .editorial-data-value,.kpi-grid .kpi-value) {
+  display:block;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+body.blog-article:not(.data-page) main .editorial-data-highlight .editorial-data-value {
+  font:750 clamp(26px,4vw,36px)/1.5 'DM Sans','Noto Sans Devanagari',sans-serif;
+  color:var(--blog-ink);
+}
+body.blog-article:not(.data-page) main .editorial-data-highlight :is(.editorial-data-label,.editorial-data-source) {
+  display:block;
+  color:var(--blog-muted);
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+body.blog-article:not(.data-page) main .editorial-data-highlight .editorial-data-source {font-size:13px}
+body.blog-article:not(.data-page) #full-article :is(.insight,.note-last) {
+  box-shadow:none;
+  border-radius:8px;
+}
+@media screen {
+  html[data-theme="dark"] body.blog-article:not(.data-page) #full-article {
+    --editorial-quote-bg:#2c3738;
+    --editorial-quote-ink:#f3f0e9;
+    --editorial-gold:#c6ab73;
+    --editorial-note-bg:#29332f;
+    --editorial-note-line:#526157;
+    --editorial-note-ink:#e0e6df;
+    --editorial-close-bg:#26394d;
+    --editorial-close-ink:#fffaf0;
+  }
+  /* The legacy population reading rule uses !important on paragraphs.
+     Restrict the override to intentionally selected editorial components. */
+  html[data-theme="dark"] body.blog-article:not(.data-page) #full-article .editorial-pullquote {color:var(--editorial-quote-ink)!important}
+  html[data-theme="dark"] body.blog-article:not(.data-page) #full-article :is(.editorial-insight,.editorial-research-note) {color:var(--editorial-note-ink)!important}
+  html[data-theme="dark"] body.blog-article:not(.data-page) #full-article .editorial-closing-statement {color:var(--editorial-close-ink)!important}
+}
+@media print {
+  body.blog-article:not(.data-page) #full-article :is(.editorial-pullquote,.editorial-insight,.editorial-research-note,.editorial-closing-statement),
+  body.blog-article:not(.data-page) main .editorial-data-highlight {
+    background:#fff!important;
+    color:#222!important;
+    border:1px solid #b7b0a4!important;
+    border-inline-start:2pt solid #85764f!important;
+    padding:3mm!important;
+    margin-block:4mm!important;
+    box-shadow:none!important;
+    break-inside:avoid-page;
+    font-size:11pt!important;
+    line-height:1.65!important;
+  }
+  body.blog-article:not(.data-page) #full-article :is(.editorial-pullquote,.editorial-insight,.editorial-research-note,.editorial-closing-statement) :is(strong,p),
+  body.blog-article:not(.data-page) main .editorial-data-highlight :is(.editorial-data-value,.editorial-data-label,.editorial-data-source) {color:#222!important}
+  body.blog-article:not(.data-page) #full-article .editorial-closing-statement::before {display:none}
+  body.blog-article:not(.data-page) #full-article figure {break-inside:avoid-page}
+}
