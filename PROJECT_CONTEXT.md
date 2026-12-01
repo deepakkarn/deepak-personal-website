@@ -23,7 +23,7 @@ The former `context.md`'s mandatory requirements are preserved in this file: one
 - Every published article uses `<body class="blog-article">` (or `class="blog-article bhangaha-article"` when specialized data components exist).
 - New posts **MUST** start from the rewritten `/blog/posts/_template.html`, NOT fresh ad-hoc HTML. Read `/blog/README.md` for the complete publishing contract/checklist.
 - Unified design: warm paper `#fbf7f0`, deep green-black typography, subtle warm brown accents, Noto Sans Devanagari / DM Sans, 1100px shared outer frame across homepage, Blog, mastheads and covers, **790px maximum prose measure; preserve article-specific alignment**, consistent section heading rhythm; shared side gutter `clamp(17px,4vw,44px)` on every viewport.
-- Shared article anatomy: consistent six-link DK navigation (About, Focus, Journey, Blog, Data, Connect) and theme/language controls, `← सबै लेखहरू`, neutral category, large heading, optional subtitle, author/date/type, optional real cover, reading-column text, shared expandable Share menu, shared Like/Comments, `← अरू लेखहरू` / `मुख्य पृष्ठ`, standard footer.
+- Shared article anatomy: consistent six-link DK navigation (Home, About, Blog, Data, Gallery, Connect) and theme/language controls, `← सबै लेखहरू`, neutral category, large heading, optional subtitle, author/date/type, optional real cover, reading-column text, shared expandable Share menu, shared Like/Comments, `← अरू लेखहरू` / `मुख्य पृष्ठ`, standard footer.
 - Specialized content (Bhangaha demographics data tables/charts, Shreenagar photographs/split layouts) may keep distinct visualizations, **but cannot change the overall layout or theme**. Bhangaha chart cards should align to the 790px reading width, not extend to 990px next to narrower paragraphs. Prevent page-wide overflow; keep table overflow inside scrollable containers.
 - Shreenagar uses independently centered 790px narrative and 1100px photo frames, with paired rows stacking at 800px. Bhangaha retains its protected left-aligned 790px research column. Never apply universal nested left-edge reflow. Preserve unified mobile gutters, typography, section headings and navigation.
 - All five public articles have been attached to the same design sheet: `bhangaha-population-analysis.html`, `vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html`, `eutai-palika-dui-nirwachan-kshetra.html`, `shreenagar-tin-mudha-ek-khola.html`, `rsp-naya-netritwa.html`. The obsolete `_template.html` was replaced; do not revert it.
@@ -41,6 +41,8 @@ The former `context.md`'s mandatory requirements are preserved in this file: one
 **deepakkarn.com** is Deepak Kumar Karn's personal website: an approachable, credible, bilingual home for his background, software-testing career, writing, ideas, and connection with the community in Bhangaha, Mahottari, Nepal.
 
 It is a **personal website, not an election campaign website**. Civic subjects can be covered thoughtfully and independently, using observation, questions, sources, and respect for people.
+
+Editorial scope: LinkedIn covers professional experience; LifeOfQA covers technical thinking; deepakkarn.com covers personal and public life, observations, civic writing and independent research. Do not present the site as a campaign or official service portal.
 
 Primary goals:
 - Introduce Deepak as an engineer, software-testing professional, writer, and engaged community member.
@@ -212,3 +214,5 @@ When returning to the project:
 - 2026-11-29: Completed education opinion thumbnail, article cover and Open Graph/Twitter large-image metadata using the original supplied 1536×864 JPEG. Repository blob SHA matched the original byte-for-byte (397,704 bytes). Updated blog/posts.js and listing cache version; original article body and previous posts unchanged. Live browser deployment remains unverified.
 
 - 2026-12-01: Refocused bilingual homepage on factual biography, six supplied career milestones (no current employer assertion), three platform roles, technology-to-society perspective, six interests, recent writing and independent research, existing gallery captions and pause, simplified contact. Preserved old #focus and #journey anchors and assets. Navigation change follows separately. Static translation and anchor checks passed; browser verification outstanding.
+
+- 2026-12-01: Unified desktop and mobile navigation on homepage, Blog, seven articles, template and four Data pages. Home/About/Blog/Data/Gallery/Connect; existing Focus/Journey anchors still work. Homepage scrolling highlights the corresponding navigation section. Updated header controllers and regression expectations together.

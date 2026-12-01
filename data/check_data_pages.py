@@ -57,7 +57,7 @@ def main():
 
     for path in PUBLIC:
         html = read(path)
-        check("nav-current.js?v=20261127-nav-current1" in html,
+        check("nav-current.js?v=20261201-nav1" in html,
               path + ": missing shared active navigation script")
         if path != "index.html":
             key = "navData" if path.startswith("data/") else "navBlog"
@@ -161,7 +161,7 @@ def main():
     check("bhangaha-theme" not in election and
           'theme.js?v=20261126-theme1' in election,
           "Election Explorer must use shared theme controller")
-    check("/blog/article-header.js?v=20261126-data-nav1" in election,
+    check("/blog/article-header.js?v=20261201-nav1" in election,
           "Election Explorer must use shared header controls")
     check("data/elections/explorer.css" in election,
           "Election Explorer dedicated color overrides missing")

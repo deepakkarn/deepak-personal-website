@@ -25,7 +25,7 @@ POST_NAMES = (
 VERSION = "20261126-story-restore1"
 BLOG_LISTING_VERSION = "20261126-site-grid2"
 EDITORIAL_VERSION = "20261127-blog-accent1"
-ARTICLE_HEADER_VERSION = "20261126-data-nav1"
+ARTICLE_HEADER_VERSION = "20261201-nav1"
 THEME_SCRIPT_VERSION = "20261126-theme1"
 THEME_CSS_VERSION = "20261126-theme3"
 PDF_VERSION = "20261124-article-pdf1"
@@ -82,8 +82,8 @@ def inspect_page(filename: str, failures: list[str]) -> None:
     check(bool(header and mobile_match), note + "shared header/mobile nav missing", failures)
     check('class="header-actions"' in desktop, note + "missing shared header actions", failures)
     for key, dest in (
-        ("navAbout", "/#about"), ("navFocus", "/#focus"),
-        ("navJourney", "/#journey"), ("navBlog", "/blog/"),
+        ("navHome", "/"), ("navAbout", "/#about"),
+        ("navGallery", "/#gallery"), ("navBlog", "/blog/"),
         ("navData", "/data/"), ("navConnect", "/#connect"),
     ):
         for section, label in ((desktop, "desktop"), (mobile_text, "mobile")):
@@ -373,8 +373,8 @@ def main() -> int:
           "navData:" in read("blog/blog.js") and
           "navData:" in article_nav,
           "Missing bilingual shared Data navigation label", failures)
-    check("script.js?v=20261126-data-nav1" in read("index.html") and
-          "blog.js?v=20261126-data-nav1" in read("blog/index.html"),
+    check("script.js?v=20261201-home1" in read("index.html") and
+          "blog.js?v=20261201-nav1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     for filename in POST_NAMES:
