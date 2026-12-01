@@ -2,6 +2,7 @@
 """Chromium smoke checks against a local checkout. No third-party tracking requests."""
 from pathlib import Path
 import subprocess
+import json
 import sys
 import time
 from urllib.request import urlopen
@@ -110,17 +111,21 @@ def main():
                         check(page.locator("#research-record").count()==1,route+" research record")
             page.set_viewport_size({"width":390,"height":844})
             visit(page,"/expressions/")
-            check(page.locator("#expression-empty").is_visible(),"Expressions empty collection")
-            check(page.locator(".expression-card").count()==0,"no placeholder writings")
+            inventory = json.loads((ROOT / "expressions/entries.js").read_text(encoding="utf-8").split("window.DK_EXPRESSIONS = ", 1)[1].strip().removesuffix(";"))
+            page.wait_for_function("(n) => document.querySelectorAll('.expression-card').length === n", arg=len(inventory))
+            check(page.locator(".expression-text").all_text_contents()==[e["text"] for e in inventory],"published writings preserve original text and order")
+            check(page.locator("#expression-empty").is_visible()==(len(inventory)==0),"collection empty state")
             check(page.locator("#expression-languages button").count()==5,"four languages plus All")
             check(page.locator("#expression-categories button").count()==3,"two categories plus All")
             page.locator('[data-language="hi"]').click()
             page.locator('[data-category="poetry"]').click()
             check(page.locator('[data-language="hi"]').get_attribute("aria-pressed")=="true","language selected")
             check(page.locator('[data-category="poetry"]').get_attribute("aria-pressed")=="true","category selected")
+            check(page.locator(".expression-card").count()==sum(e["language"]=="hi" and e["category"]=="poetry" for e in inventory),"published Hindi poetry filter")
             page.locator("#expression-reset").click()
             check(page.locator('[data-language="all"]').get_attribute("aria-pressed")=="true","reset language")
             check(page.locator('[data-category="all"]').get_attribute("aria-pressed")=="true","reset category")
+            check(page.locator(".expression-card").count()==len(inventory),"reset published collection")
             # Exercise real card rendering with synthetic test-only entries (not published).
             fixture = 'window.DK_EXPRESSIONS = [{id:"test-a",language:"hi",category:"poetry",text:"Line one\\nLine two"},{id:"test-b",language:"ne",category:"thoughts",text:"Test reflection"}];'
             context.route("**/expressions/entries.js?*", lambda route: route.fulfill(status=200, content_type="application/javascript", body=fixture))
