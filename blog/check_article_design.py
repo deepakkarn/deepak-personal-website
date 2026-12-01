@@ -22,7 +22,7 @@ POST_NAMES = (
     "shreenagar-tin-mudha-ek-khola.html",
     "rsp-naya-netritwa.html",
 )
-VERSION = "20261126-story-restore1"
+VERSION = "20261201-editorial-reading1"
 BLOG_LISTING_VERSION = "20261126-site-grid2"
 EDITORIAL_VERSION = "20261201-expressions1"
 ARTICLE_HEADER_VERSION = "20261201-expressions1"
@@ -158,6 +158,15 @@ def main() -> int:
           "blog/article-standard.css has unbalanced CSS braces", failures)
     check("--blog-reading: 790px" in stylesheet and "--blog-wide: var(--editorial-wide, 1100px)" in stylesheet,
           "canonical reading/hero widths changed unexpectedly", failures)
+    for component in ("editorial-pullquote", "editorial-insight", "editorial-research-note", "editorial-data-highlight", "editorial-closing-statement"):
+        check("." + component in stylesheet, "Missing shared reading component: " + component, failures)
+    pilot = read("blog/posts/shiksha-bikas-ko-baliyo-aadhar.html")
+    for fragment in (
+        '<strong>सोच्न, प्रश्न गर्न, परिस्थितिलाई बुझ्न र आफ्नो जीवनसम्बन्धी निर्णय आफैँ लिन सक्षम बनाउनुपर्छ।</strong>',
+        '<p class="editorial-pullquote">विद्यालय हुनु र शिक्षा प्राप्त हुनु एउटै कुरा होइन। साक्षर हुनु र सचेत हुनु पनि एउटै कुरा होइन।</p>',
+        '<p class="editorial-closing-statement">सडकले मानिसलाई गन्तव्यसम्म पुर्‍याउन सक्छ, तर शिक्षाले मानिसलाई आफ्नो गन्तव्य आफैँ निर्धारण गर्न सक्षम बनाउँछ।</p>',
+    ):
+        check(pilot.count(fragment) == 1, "Pilot highlight missing or duplicated: " + fragment, failures)
     site_css = read("styles.css")
     blog_css = read("blog/blog.css")
     listing = read("blog/index.html")
