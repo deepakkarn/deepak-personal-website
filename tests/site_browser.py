@@ -92,7 +92,7 @@ def main():
             check(not page.locator("#mobile-nav").is_visible(),"mobile navigation closes")
             visit(page,"/data/")
             page.locator("#language-toggle").click()
-            page.wait_for_function("document.querySelector('[data-portal-en]').textContent.includes('भंगाहा')")
+            page.wait_for_function("document.querySelector('[data-portal-en]').textContent.includes('Understanding Bhangaha')")
             check(page.locator(".data-library-metric").count()==3,"three dataset summaries")
             visit(page,"/data/child-marriage/")
             page.locator('[data-cm-tab="limitations"]').click()
