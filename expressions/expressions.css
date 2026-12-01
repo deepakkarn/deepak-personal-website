@@ -9,7 +9,7 @@
 .expressions-intro-ne{border-top:1px solid var(--ex-border);padding-top:18px;margin:22px 0 0;font:500 clamp(15px,2vw,19px)/1.8 'Noto Sans Devanagari',sans-serif}
 .expressions-library{margin-top:28px}.expressions-filters{display:grid;gap:18px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .expressions-filters fieldset{border:0;padding:0;margin:0;min-width:0}.expressions-filters legend{font-size:13px;font-weight:700;color:var(--muted);padding:0;margin-bottom:9px}
-.expressions-pills{display:flex;flex-wrap:wrap;gap:8px}.expressions-pills button,.expression-empty button{appearance:none;min-height:44px;max-width:100%;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink);font:600 14px/1.5 'DM Sans','Noto Sans Devanagari',sans-serif;cursor:pointer}
+.expressions-pills{display:flex;flex-wrap:wrap;gap:8px}.expressions-pills button,.expressions-filters #expression-reset{appearance:none;min-height:44px;max-width:100%;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink);font:600 14px/1.5 'DM Sans','Noto Sans Devanagari',sans-serif;cursor:pointer}
 .expressions-pills button[aria-pressed="true"]{background:var(--ex-navy);border-color:var(--ex-navy);color:#fff}.expressions-pills button:hover:not([aria-pressed="true"]){border-color:var(--ex-gold)}
 .expressions-page button:focus-visible{outline:3px solid var(--ex-gold);outline-offset:3px}
 .expression-count{font-size:13px;color:var(--muted);margin:20px 0 15px}.expression-list{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
@@ -19,7 +19,7 @@
 .expression-text{white-space:pre-wrap;overflow-wrap:anywhere;font:500 clamp(17px,2vw,21px)/1.95 'Noto Sans Devanagari','DM Sans',sans-serif;margin:10px 0 24px}.expression-text:lang(en){font-family:'DM Sans',sans-serif}
 .expression-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--ex-border);color:var(--ex-muted);font-size:13px}
 .expression-copy{background:transparent;color:var(--ex-navy);border:1px solid var(--ex-border);border-radius:9px;min-height:44px;padding:8px 12px;font:650 13px/1.5 'DM Sans','Noto Sans Devanagari',sans-serif;cursor:pointer}.expression-copy:hover{background:var(--ex-paper)}
-.expression-empty{text-align:center;padding:clamp(28px,5vw,50px) 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.expression-empty-icon{font-size:28px;color:var(--ex-gold)}.expression-empty h2{font:700 21px/1.6 'Noto Sans Devanagari','DM Sans',sans-serif;color:var(--ink);margin:9px 0}.expression-empty p{max-width:520px;margin:0 auto;font-size:15px;line-height:1.8}.expression-empty button{margin-top:18px}.expressions-page [hidden]{display:none!important}
+.expression-empty{text-align:center;padding:clamp(28px,5vw,50px) 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.expression-empty-icon{font-size:28px;color:var(--ex-gold)}.expression-empty h2{font:700 21px/1.6 'Noto Sans Devanagari','DM Sans',sans-serif;color:var(--ink);margin:9px 0}.expression-empty p{max-width:520px;margin:0 auto;font-size:15px;line-height:1.8}.expressions-filters #expression-reset{margin-top:18px}.expressions-page [hidden]{display:none!important}
 .expressions-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-theme="dark"] .expressions-page .expressions-pills button[aria-pressed="true"]{background:#c9b17b;border-color:#c9b17b;color:#202b3d}
 @media(max-width:550px){.expressions-main{padding-block:22px 40px}.expressions-intro{border-radius:16px}.expressions-pills button{padding:8px 12px;font-size:13px}.expression-card{border-radius:15px}}
@@ -30,3 +30,5 @@ html[data-theme="dark"] .expressions-page .expressions-pills button[aria-pressed
 .expression-like[aria-pressed="true"] svg{fill:currentColor}
 .expression-like:hover{background:#e8edf4}
 .expression-like:disabled{opacity:.65;cursor:wait}
+
+.expressions-filters #expression-reset{justify-self:start;margin-top:0}

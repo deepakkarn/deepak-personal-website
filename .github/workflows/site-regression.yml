@@ -12,6 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Blog design regression
         run: python3 blog/check_article_design.py
+      - name: Expression likes API regression
+        if: always()
+        run: node --test tests/expression_likes.mjs
       - name: Data integrity regression
         if: always()
         run: python3 data/check_data_pages.py

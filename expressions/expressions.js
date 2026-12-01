@@ -6,7 +6,7 @@ const raw=Array.isArray(window.DK_EXPRESSIONS)?window.DK_EXPRESSIONS:[],seen=new
 let language='all',category='all',ui='en';
 const node=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el};
 // One shared state per page: serializing writes also avoids first-reader cookie races.
-const likes=new Map();let likesReady=false,likesPending=false,likesLoad=null;
+const likes=new Map();let likesReady=false,likesPending=false,likesLoad=null,likeError=null;
 const likeKey=id=>'/expressions/'+id;
 function updateLikeButtons(){
   const t=dictionary[ui];
@@ -14,7 +14,7 @@ function updateLikeButtons(){
     const active=likes.get(likeKey(button.dataset.expressionId))===true;
     button.setAttribute('aria-pressed',String(active));
     button.setAttribute('aria-label',active?t.unlike:t.like);
-    button.title=active?t.unlike:t.like;
+    button.title=button.dataset.expressionId===likeError?t.likeFailed:active?t.unlike:t.like;
     button.disabled=likesPending;
   });
 }
@@ -34,7 +34,7 @@ async function loadLikes(){
 }
 async function toggleLike(id){
   if(likesPending)return;
-  likesPending=true;updateLikeButtons();
+  likeError=null;likesPending=true;updateLikeButtons();
   try{
     await loadLikes();
     const key=likeKey(id),action=likes.get(key)?'unlike':'like';
@@ -47,8 +47,7 @@ async function toggleLike(id){
   }catch(_){
     likesReady=false;
     status.textContent=dictionary[ui].likeFailed;
-    const button=list.querySelector('.expression-like[data-expression-id="'+id+'"]');
-    if(button)button.title=dictionary[ui].likeFailed;
+    likeError=id;
   }finally{likesPending=false;updateLikeButtons();}
 }
 function likeButton(entry,t){
@@ -59,7 +58,7 @@ function likeButton(entry,t){
   path.setAttribute('d','M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z');
   svg.append(path);button.append(svg);
   const active=likes.get(likeKey(entry.id))===true;
-  button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?t.unlike:t.like);button.title=active?t.unlike:t.like;button.disabled=likesPending;
+  button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?t.unlike:t.like);button.title=entry.id===likeError?t.likeFailed:active?t.unlike:t.like;button.disabled=likesPending;
   button.addEventListener('click',()=>toggleLike(entry.id));
   return button;
 }
