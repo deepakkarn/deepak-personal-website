@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Chromium smoke checks against a local checkout. No third-party tracking requests."""
+from pathlib import Path
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "http://127.0.0.1:8765"
+WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
+CORE = ("/", "/blog/", "/data/")
+SLUGS = ("shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
+EXPLORERS = ("/data/population/", "/data/elections/", "/data/child-marriage/")
+errors = []
+
+def check(ok, label):
+    if not ok:
+        errors.append(label)
+        print("FAIL:", label, flush=True)
+
+def visit(page, route):
+    response = page.goto(BASE + route, wait_until="domcontentloaded", timeout=15000)
+    check(response is not None and response.ok, route + " HTTP response")
+    page.wait_for_selector(".site-header", state="attached")
+    page.wait_for_function("document.querySelectorAll('.desktop-nav a').length === 6")
+    return page
+
+def layout(page, route, width, theme):
+    visit(page, route)
+    if route == "/":
+        page.wait_for_selector(".home-writing-card", state="attached")
+    if route == "/blog/":
+        page.wait_for_selector(".blog-card", state="attached")
+    page.evaluate("document.documentElement.dataset.theme = " + repr(theme))
+    dims = page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
+    check(dims["scroll"] <= dims["client"] + 2, f"{route} {width}px {theme} overflow {dims}")
+    check(page.locator(".desktop-nav a").count() == 6 and page.locator("#mobile-nav a").count() == 6, route + " six links in both menus")
+    key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navBlog"
+    page.wait_for_function("(key) => document.querySelector('.desktop-nav a[data-i18n='+key+']')?.hasAttribute('aria-current')", arg=key)
+    print("Checked", route, width, theme, flush=True)
+
+def main():
+    server = subprocess.Popen([sys.executable, "-m", "http.server", "8765", "--bind", "127.0.0.1"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(40):
+            try:
+                with urlopen(BASE, timeout=1): break
+            except Exception: time.sleep(.1)
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(viewport={"width":1440,"height":900}, reduced_motion="reduce")
+            context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
+            context.add_init_script("try { localStorage.setItem('dk-language','ne'); } catch(e) {}")
+            page = context.new_page()
+            for width in WIDTHS:
+                page.set_viewport_size({"width":width,"height":900})
+                for route in CORE:
+                    for theme in ("light","dark"):
+                        layout(page, route, width, theme)
+            for width in (390,1440):
+                page.set_viewport_size({"width":width,"height":900})
+                for route in EXPLORERS + tuple("/blog/posts/"+slug+".html" for slug in SLUGS):
+                    layout(page,route,width,"light")
+                    if route.startswith("/blog/posts/"):
+                        check(page.locator(".article-reading-time").count()==1, route+" reading time")
+                        check(page.locator(".discovery-related a").count()==2, route+" related links")
+                        check(page.locator(".site-header .desktop-nav a[data-i18n='navBlog'][aria-current]").count()==1,route+" active Blog")
+                    else:
+                        check(page.locator("#research-record").count()==1,route+" research record")
+            page.set_viewport_size({"width":390,"height":844})
+            visit(page,"/blog/")
+            for kind,count in (("all",7),("community",1),("opinion",2),("research",1),("analysis",3)):
+                page.locator("#blog-filters [data-kind='"+kind+"']").click()
+                check(page.locator(".blog-card").count()==count,"Blog filter "+kind)
+                check(page.locator("#blog-filters [data-kind='"+kind+"']").get_attribute("aria-pressed")=="true","Blog active filter "+kind)
+            page.locator("#blog-filters [data-kind='all']").click()
+            page.evaluate("document.querySelectorAll('.blog-card-cover').forEach(i=>i.loading='eager')")
+            page.wait_for_function("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.complete)")
+            check(page.locator(".blog-card-cover").count()==7,"seven article covers")
+            check(page.evaluate("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.naturalWidth>0)"),"all listing covers load")
+            page.locator("#language-toggle").click()
+            check("All articles" in page.locator("#blog-filters").inner_text(),"English filter labels")
+            visit(page,"/")
+            page.locator("#gallery-pause").click()
+            check(page.locator("#gallery-pause").get_attribute("aria-pressed")=="true","gallery pause")
+            check(page.locator("#gallery .band-photo:not([aria-hidden])").count()==8,"eight original gallery photographs")
+            page.locator("#menu-toggle").click()
+            check(page.locator("#mobile-nav").is_visible(),"mobile navigation opens")
+            page.keyboard.press("Escape")
+            check(not page.locator("#mobile-nav").is_visible(),"mobile navigation closes")
+            visit(page,"/data/")
+            page.locator("#language-toggle").click()
+            page.wait_for_function("document.querySelector('[data-portal-en]').textContent.includes('भंगाहा')")
+            check(page.locator(".data-library-metric").count()==3,"three dataset summaries")
+            visit(page,"/data/child-marriage/")
+            page.locator('[data-cm-tab="limitations"]').click()
+            check(page.locator("#limitations").is_visible(),"child-marriage limitations tab")
+            page.locator("#research-record a[href='#sources']").click()
+            check(page.locator("#sources").is_visible(),"child-marriage source link")
+            browser.close()
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+    if errors:
+        print("\n".join(errors),file=sys.stderr)
+        return 1
+    print("PASS: local Chromium layout and discovery smoke checks.")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

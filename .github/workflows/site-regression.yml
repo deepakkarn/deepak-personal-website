@@ -15,3 +15,14 @@ jobs:
       - name: Data integrity regression
         if: always()
         run: python3 data/check_data_pages.py
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Chromium responsive and discovery regression
+        run: python3 tests/site_browser.py

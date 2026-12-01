@@ -75,8 +75,9 @@ def main():
     for label, text in (("home", read("script.js")),
                         ("blog", read("blog/blog.js")),
                         ("article", read("blog/article-header.js"))):
-        check("navData:" in text or "navData :" in text,
-              label + ": missing bilingual Data label")
+        for key in ("navHome", "navAbout", "navBlog", "navData", "navGallery", "navConnect"):
+            check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', text)),
+                  label + ": missing bilingual navigation key " + key)
 
     check('href="/data/population/"' in home and
           'href="/data/elections/"' in home,

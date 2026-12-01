@@ -372,10 +372,10 @@ def main() -> int:
         page = read(path)
         check(page.count('data-i18n="navData"') == 2,
               path + " missing Data navigation on desktop/mobile", failures)
-    check("navData:" in read("script.js") and
-          "navData:" in read("blog/blog.js") and
-          "navData:" in article_nav,
-          "Missing bilingual shared Data navigation label", failures)
+    for path, source in (("homepage", read("script.js")), ("Blog", read("blog/blog.js")), ("article", article_nav)):
+        for key in ("navHome", "navAbout", "navBlog", "navData", "navGallery", "navConnect"):
+            check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
+                  path + ": missing bilingual navigation key " + key, failures)
     check("script.js?v=20261201-home1" in read("index.html") and
           "blog.js?v=20261201-discovery1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
