@@ -44,7 +44,9 @@ def geometry(page, route, width, mode):
       })};
     }""", SELECTOR)
     require(result["page"]<=2,f"{route} {width} {mode} page overflow {result}")
-    require(result["components"],"Missing components "+route)
+    # Future articles may legitimately contain no callouts.
+    if route == PILOT:
+        require(len(result["components"]) == 2,"Pilot must contain exactly its two approved boxes")
     for c in result["components"]:
         require(c["visible"] and c["overflow"]<=2 and c["left"]>=-2 and c["right"]<=width+2,f"{route} {width} {mode}: {c}")
         require(c["contrast"]>=4.5,f"{route} {mode}: contrast {c}")
@@ -83,6 +85,11 @@ def main():
                         geometry(page,route,width,mode)
                     page.reload(wait_until="load")
                     require(page.locator("html").get_attribute("data-theme")=="dark","Theme restored after reload "+route)
+            # Inline strong must not trigger legacy automatic callout styling.
+            visit(page,PILOT)
+            for mode in ("light","dark"):
+                theme(page,mode)
+                require(page.locator("#full-article p").nth(2).evaluate("e=>getComputedStyle(e).backgroundColor")== "rgba(0, 0, 0, 0)","Selective emphasis has no background "+mode)
             # Pilot screenshots of actual article DOM at representative sizes.
             for width in (390,1440):
                 page.set_viewport_size({"width":width,"height":900})

@@ -713,6 +713,20 @@ body.blog-article:not(.data-page) #full-article {
 body.blog-article:not(.data-page) #full-article p strong {
   font-weight:700;
 }
+/* Legacy :has(> strong:only-child) rules also match inline emphasis when
+   the surrounding text consists of text nodes. Keep unclassified prose
+   genuinely plain; editorial boxes must be explicitly selected in markup. */
+body.blog-article:not(.data-page) #full-article p:not([class]):has(> strong:only-child) {
+  background:none;
+  border:0;
+  padding:0;
+  margin-block:0 27px;
+}
+@media(max-width:700px) {
+  body.blog-article:not(.data-page) #full-article p:not([class]):has(> strong:only-child) {
+    margin-block-end:24px;
+  }
+}
 body.blog-article:not(.data-page) #full-article :is(.editorial-pullquote,.editorial-insight,.editorial-research-note,.editorial-closing-statement) {
   box-sizing:border-box;
   max-width:100%;
