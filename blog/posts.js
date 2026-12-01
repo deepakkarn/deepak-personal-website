@@ -16,6 +16,8 @@
 window.DK_BLOG_POSTS = [
   {
     "url": "posts/shiksha-bikas-ko-baliyo-aadhar.html",
+    kind: 'opinion',
+    readingMinutes: 2,
     "date": "2026-11-29",
       "image": "assets/education-development-cover.jpg",
     "category": {
@@ -34,6 +36,8 @@ window.DK_BLOG_POSTS = [
 
   {
     url: 'posts/balbibah-maile-dekheko-wastawikata.html',
+    kind: 'analysis',
+    readingMinutes: 12,
     date: '2026-11-27',
     image: 'assets/child-marriage-cover.jpg',
     category: { ne: 'सामाजिक विश्लेषण · बाल अधिकार', en: 'Social analysis · Child rights' },
@@ -43,6 +47,8 @@ window.DK_BLOG_POSTS = [
 
   {
     url: 'posts/bhangaha-population-analysis.html',
+    kind: 'research',
+    readingMinutes: 16,
     date: '2026-11-24',
     image: 'assets/bhangaha-population-story-hq.jpg?v=20261125-hq2',
     category: { ne: 'अनुसन्धान · तथ्याङ्क', en: 'Research · Demographics' },
@@ -58,10 +64,12 @@ window.DK_BLOG_POSTS = [
 
   {
     url: 'posts/vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html',
+    kind: 'analysis',
+    readingMinutes: 20,
     date: '2026-11-21',
     image: 'assets/vidyalaya-sikai-cover.avif',
     category: { ne: 'शिक्षा · सार्वजनिक प्रश्न', en: 'Education · Public Questions' },
-    title: { ne: 'विद्यालय छ, तर सिक्ने वातावरण कस्तो छ?', en: 'विद्यालय छ, तर सिक्ने वातावरण कस्तो छ?' },
+    title: { ne: 'विद्यालय छ, तर सिक्ने वातावरण कस्तो छ?', en: "There are schools, but what is the learning environment like?" },
     excerpt: {
       ne: 'मधेशका सामुदायिक विद्यालय, आधारभूत सुविधाको अभाव, सिकाइको गुणस्तर र बालबालिकाको भविष्यबारे केही प्रश्न।',
       en: 'Questions about learning, school facilities, educational inequality and children\'s futures in Madhesh.'
@@ -70,27 +78,31 @@ window.DK_BLOG_POSTS = [
 
   {
     url: 'posts/eutai-palika-dui-nirwachan-kshetra.html',
+    kind: 'analysis',
+    readingMinutes: 21,
     date: '2026-11-20',
     image: 'assets/dui-nirwachan-kshetra-cover.webp',
     category: { ne: 'विश्लेषण · स्थानीय शासन', en: 'Analysis · Local Governance' },
     title: {
       ne: 'एउटै पालिका, दुई निर्वाचन क्षेत्र: विकासको जिम्मेवारी कसको?',
-      en: 'एउटै पालिका, दुई निर्वाचन क्षेत्र: विकासको जिम्मेवारी कसको?'
+      en: "One municipality, two constituencies: who is responsible for development?"
     },
     excerpt: {
       ne: 'संघीय सांसद, प्रदेश सांसद र स्थानीय सरकारका भूमिका, अधिकार र जवाफदेहितालाई भंगाहा नगरपालिकाको सन्दर्भमा बुझ्ने प्रयास।',
-      en: 'संघीय सांसद, प्रदेश सांसद र स्थानीय सरकारका भूमिका, अधिकार र जवाफदेहितालाई भंगाहा नगरपालिकाको सन्दर्भमा बुझ्ने प्रयास।'
+      en: 'An explanation of the roles, powers and accountability of federal and provincial lawmakers and local government in Bhangaha.'
     }
   },
 
   {
     url: 'posts/shreenagar-tin-mudha-ek-khola.html',
+    kind: 'community',
+    readingMinutes: 8,
     date: '2026-11-20',
     image: 'assets/shreenagar/bridge-article-cover.avif',
     category: { ne: 'स्थानीय अनुभव · नागरिक प्रश्न', en: 'Community · Field Notes' },
     title: {
       ne: 'तीनवटा मुढा, एउटा खोला र श्रीनगरका प्रश्नहरू',
-      en: 'तीनवटा मुढा, एउटा खोला र श्रीनगरका प्रश्नहरू'
+      en: "Three logs, a stream and Shreenagar’s questions"
     },
     excerpt: {
       ne: 'भंगाहा–६ को एउटा सानो बस्तीमा बालबालिकाको विद्यालय जाने बाटो, तीनवटा मुढा र सामूहिक पहलले उठाएका प्रश्नहरू।',
@@ -99,16 +111,18 @@ window.DK_BLOG_POSTS = [
   },
   {
     url: 'posts/rsp-naya-netritwa.html',
+    kind: 'opinion',
+    readingMinutes: 2,
     date: '2026-11-19',
     image: 'assets/rsp-naya-netritwa-cover.webp?v=20261119-hq',
     category: { ne: 'विचार · नेतृत्व', en: 'Opinion · Leadership' },
     title: {
       ne: 'राष्ट्रिय स्वतन्त्र पार्टी (RSP) ले नयाँ नेतृत्व खोज्नुपर्छ, पुरानै अनुहार होइन',
-      en: 'राष्ट्रिय स्वतन्त्र पार्टी (RSP) ले नयाँ नेतृत्व खोज्नुपर्छ, पुरानै अनुहार होइन'
+      en: "RSP should seek new leadership, not simply familiar faces"
     },
     excerpt: {
       ne: 'स्थानीय तहको उम्मेदवार छनोटमा पुरानै राजनीतिक समीकरणभन्दा नयाँ सोच, क्षमता, इमानदारी र जिम्मेवारीलाई प्राथमिकता दिनुपर्छ।',
-      en: 'स्थानीय तहको उम्मेदवार छनोटमा पुरानै राजनीतिक समीकरणभन्दा नयाँ सोच, क्षमता, इमानदारी र जिम्मेवारीलाई प्राथमिकता दिनुपर्छ।'
+      en: 'A personal view on prioritising fresh thinking, competence, integrity and responsibility when selecting local candidates.'
     }
   }
 ];

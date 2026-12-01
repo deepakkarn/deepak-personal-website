@@ -118,6 +118,9 @@ def inspect_page(filename: str, failures: list[str]) -> None:
           note + "obsolete article-only Up button would duplicate shared control", failures)
     check(".site-header{position:relative}" not in html,
           note + "article-only mobile header must not override shared sticky navigation", failures)
+    if filename != "_template.html":
+        check("article-reading-time" in html, note + "missing approximate reading time", failures)
+        check('class="discovery-related read-column"' in html, note + "missing related reading", failures)
     if filename in ("vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html", "eutai-palika-dui-nirwachan-kshetra.html", "shreenagar-tin-mudha-ek-khola.html", "rsp-naya-netritwa.html"):
         check("editorial-components.css?v=20261127-consistency1" in head, note + "missing common editorial components", failures)
         check('id="full-article"' in html, note + "missing common article anchor", failures)
@@ -374,7 +377,7 @@ def main() -> int:
           "navData:" in article_nav,
           "Missing bilingual shared Data navigation label", failures)
     check("script.js?v=20261201-home1" in read("index.html") and
-          "blog.js?v=20261201-nav1" in read("blog/index.html"),
+          "blog.js?v=20261201-discovery1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     for filename in POST_NAMES:

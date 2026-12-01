@@ -2,17 +2,17 @@ const translations = {
   ne: {
     skip:'मुख्य सामग्रीमा जानुहोस्', navHome:'मुख्य पृष्ठ', navAbout:'मेरो बारेमा', navGallery:'तस्वीरहरू', navBlog:'ब्लग', navData:'तथ्याङ्क', navConnect:'सम्पर्क',
     eyebrow:'विचार · अनुभव · लेखन', title:'लेखहरू<span class="blog-accent">.</span>',
-    intro:'समाज, स्थानीय जीवन, प्रविधि र अनुभवबाट उठेका प्रश्नहरूबारे मेरा लेखहरू।', viewArticles:'नयाँ लेखहरू पढ्नुहोस् <span aria-hidden="true">↓</span>',
-    back:'← मुख्य पृष्ठ', sectionLabel:'लेखन', sectionTitle:'नयाँ लेखहरू', sectionHint:'समयसँगै थपिँदै जाने विचार र अनुभवहरू।',
+    intro:'समाज, स्थानीय जीवन, सार्वजनिक विषय र अनुभवबाट उठेका प्रश्नहरूबारे मेरा लेखहरू।', viewArticles:'नयाँ लेखहरू पढ्नुहोस् <span aria-hidden="true">↓</span>',
+    back:'← मुख्य पृष्ठ', sectionLabel:'लेखन', sectionTitle:'लेख तथा विचार', sectionHint:'समाज, स्थानीय अनुभव, अध्ययन र व्यक्तिगत दृष्टिकोण।',
     emptyTitle:'यहाँ लेखहरू आउँदैछन्।', emptyText:'अहिले यो नयाँ ठाउँ तयार गरेको छु। चाँडै आफ्ना लेख, परियोजनाका अनुभव र विचारहरू यहीँ साझा गर्नेछु।',
-    noteLabel:'अरू लेखन', noteTitle:'सफ्टवेयर परीक्षणबारे मेरा लेखहरू', noteText:'Testing, engineering र सोच्ने तरिकाबारे मैले LifeOfQA मा पनि लेख्दै आएको छु।',
+    noteLabel:'अरू लेखन', noteTitle:'सफ्टवेयर परीक्षणबारे मेरा लेखहरू', noteText:'सफ्टवेयर परीक्षण, इन्जिनियरिङ र सोच्ने तरिकाबारे मेरा प्राविधिक लेख LifeOfQA मा छन्।',
     lifeofqa:'LifeOfQA हेर्नुहोस्', footerNote:'सुन्ने। बुझ्ने। काम गर्ने।', read:'पूरा पढ्नुहोस् ↗'
   },
   en: {
     skip:'Skip to content',navHome:'Home',navAbout:'About',navGallery:'Gallery',navBlog:'Blog',navData:'Data',navConnect:'Connect',
     eyebrow:'IDEAS · EXPERIENCES · WRITING',title:'The blog<span class="blog-accent">.</span>',
-    intro:'Essays on community, public life, technology and questions shaped by experience.', viewArticles:'Explore latest articles <span aria-hidden="true">↓</span>',
-    back:'← Home',sectionLabel:'Writing',sectionTitle:'Latest articles',sectionHint:'A growing collection of reflections and experiences.',
+    intro:'Essays on community, public life and questions shaped by experience.', viewArticles:'Explore latest articles <span aria-hidden="true">↓</span>',
+    back:'← Home',sectionLabel:'Writing',sectionTitle:'Articles and perspectives',sectionHint:'Community observations, research and personal reflections.',
     emptyTitle:'Stories are on their way.',emptyText:'This new space is ready. I will be sharing articles, project experiences, and ideas here soon.',
     noteLabel:'Elsewhere',noteTitle:'My writing about software testing',noteText:'I also write about testing, engineering, and the way we think at LifeOfQA.',
     lifeofqa:'Explore LifeOfQA',footerNote:'Listen. Understand. Act.',read:'Read article ↗'
@@ -25,19 +25,25 @@ const mobile = document.getElementById('mobile-nav');
 const list = document.getElementById('blog-list');
 const empty = document.getElementById('blog-empty');
 
+const labels={ne:{all:'सबै लेख',community:'स्थानीय अनुभव',opinion:'विचार',research:'अनुसन्धान',analysis:'सामाजिक विश्लेषण'},en:{all:'All articles',community:'Community Notes',opinion:'Opinion',research:'Research',analysis:'Social analysis'}};
+const filterOrder=['all','community','opinion','research','analysis'];
+let activeKind=new URLSearchParams(location.search).get('category')||'all';if(!filterOrder.includes(activeKind))activeKind='all';
+function drawFilters(lang,posts){const root=document.getElementById('blog-filters');if(!root)return;root.setAttribute('aria-label',lang==='ne'?'लेखको प्रकार':'Article category');const focusKey=root.contains(document.activeElement)?document.activeElement.dataset.kind:null;root.replaceChildren();for(const kind of filterOrder){const b=document.createElement('button');b.type='button';b.dataset.kind=kind;b.setAttribute('aria-pressed',String(activeKind===kind));const count=kind==='all'?posts.length:posts.filter(p=>p.kind===kind).length;b.textContent=labels[lang][kind]+' ('+new Intl.NumberFormat(lang==='ne'?'ne-NP':'en-GB').format(count)+')';b.addEventListener('click',()=>{activeKind=kind;const url=new URL(location.href);if(kind==='all')url.searchParams.delete('category');else url.searchParams.set('category',kind);history.replaceState(null,'',url);renderPosts(lang)});root.append(b);if(focusKey===kind)b.focus({preventScroll:true})}}
 function renderPosts(lang) {
   list.replaceChildren();
   const posts = Array.isArray(window.DK_BLOG_POSTS) ? window.DK_BLOG_POSTS : [];
-  const safePosts = posts.filter(post => post && typeof post.url === 'string' && /^posts\/[a-z0-9_-]+\.html$/.test(post.url));
-  empty.hidden = safePosts.length > 0;
+  const safePosts = posts.filter(post => post && typeof post.url === 'string' && /^posts\/[a-z0-9_-]+\.html$/.test(post.url) && (activeKind === 'all' || post.kind === activeKind));
+  drawFilters(lang, posts);
+  document.getElementById('blog-result-count').textContent = lang==='ne' ? new Intl.NumberFormat('ne-NP').format(safePosts.length)+' लेख · मूल लेख नेपालीमा' : safePosts.length+' articles · Original articles in Nepali';
+  empty.hidden = safePosts.length > 0; if(!safePosts.length){empty.querySelector('h3').textContent=lang==='ne'?'यस प्रकारका लेख उपलब्ध छैनन्।':'No articles in this category.';empty.querySelector('p').textContent=lang==='ne'?'अरू प्रकार वा सबै लेख छान्नुहोस्।':'Choose another category or All articles.';}
   safePosts.sort((a,b) => (b.date || '').localeCompare(a.date || '')).forEach((post, index) => {
     const card = document.createElement('a'); card.className = index === 0 ? 'blog-card blog-card--featured' : 'blog-card'; card.href = post.url;
     const meta = document.createElement('div'); meta.className = 'blog-card-meta';
-    const category = document.createElement('span'); category.textContent = post.category?.[lang] || post.category?.en || '';
+    const category = document.createElement('span'); category.textContent = labels[lang][post.kind] || post.category?.[lang] || '';
     const date = document.createElement('time'); date.dateTime = post.date || ''; 
     const d = new Date((post.date || '2026-01-01') + 'T00:00:00');
     date.textContent = Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat(lang === 'ne' ? 'ne-NP' : 'en-GB',{year:'numeric',month:'short',day:'numeric'}).format(d);
-    meta.append(category, date);
+    const duration = document.createElement('span'); duration.className = 'blog-reading-time'; duration.textContent = post.readingMinutes ? (lang==='ne' ? 'करिब '+new Intl.NumberFormat('ne-NP').format(post.readingMinutes)+' मिनेट' : '~'+post.readingMinutes+' min read') : ''; meta.append(category, date); if(duration.textContent)meta.append(duration);
     const title = document.createElement('h3'); title.textContent = post.title?.[lang] || post.title?.en || '';
     const excerpt = document.createElement('p'); excerpt.textContent = post.excerpt?.[lang] || post.excerpt?.en || '';
     const read = document.createElement('span'); read.className = 'blog-card-link'; read.textContent = translations[lang].read;
