@@ -23,3 +23,10 @@
 .expressions-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-theme="dark"] .expressions-page .expressions-pills button[aria-pressed="true"]{background:#c9b17b;border-color:#c9b17b;color:#202b3d}
 @media(max-width:550px){.expressions-main{padding-block:22px 40px}.expressions-intro{border-radius:16px}.expressions-pills button{padding:8px 12px;font-size:13px}.expression-card{border-radius:15px}}
+
+/* Like only: a blue outline heart fills on confirmed server state. No count or comments. */
+.expression-like{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;padding:10px;border:0;border-radius:10px;background:transparent;color:#2563a6;cursor:pointer}
+.expression-like svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.expression-like[aria-pressed="true"] svg{fill:currentColor}
+.expression-like:hover{background:#e8edf4}
+.expression-like:disabled{opacity:.65;cursor:wait}

@@ -72,10 +72,10 @@ async function publicEngagement(request, env, url) {
   }
   return json({ ...likes, comments: rows, commentsEnabled: Boolean(env.TURNSTILE_SECRET_KEY) });
 }
-async function changeLike(request, env) {
+async function changeLike(request, env, validate = validPost) {
   if (!allowMutation(request)) return json({ error: 'Request origin not allowed' }, 403);
   const input = await bodyJson(request);
-  if (!input || !validPost(input.post) || !['like','unlike'].includes(input.action)) return json({ error: 'Invalid request' }, 400);
+  if (!input || !['like','unlike'].includes(input.action) || !(await validate(input.post))) return json({ error: 'Invalid request' }, 400);
   let id = browserId(request);
   let cookie = {};
   if (input.action === 'like') {
@@ -92,6 +92,29 @@ async function changeLike(request, env) {
   const result = await likeSnapshot(env.BLOG_DB, input.post, id);
   return json(result, 200, cookie);
 }
+// Expressions reuse the existing reader cookie and likes table, with isolated keys.
+const EXPRESSION_RE = /^\/expressions\/[a-z0-9][a-z0-9-]{0,90}$/;
+async function publishedExpression(request, env, key) {
+  if (typeof key !== 'string' || !EXPRESSION_RE.test(key)) return false;
+  const response = await env.ASSETS.fetch(new Request(new URL('/expressions/entries.js', request.url)));
+  if (!response.ok) throw new Error('Expression inventory unavailable');
+  const source = await response.text();
+  const marker = 'window.DK_EXPRESSIONS = ';
+  const at = source.lastIndexOf(marker);
+  if (at < 0) throw new Error('Expression inventory invalid');
+  const entries = JSON.parse(source.slice(at + marker.length).trim().replace(/;$/, ''));
+  return Array.isArray(entries) && entries.some(entry => '/expressions/' + entry.id === key);
+}
+async function expressionLikes(request, env) {
+  const rows = await env.BLOG_DB.prepare(
+    "SELECT post_slug, COUNT(*) AS total, COALESCE(MAX(visitor_id = ?), 0) AS liked FROM blog_likes WHERE post_slug LIKE '/expressions/%' GROUP BY post_slug"
+  ).bind(browserId(request) || '').all();
+  const entries = Object.fromEntries((rows.results || []).filter(row => EXPRESSION_RE.test(row.post_slug)).map(row => [
+    row.post_slug, { likes: Number(row.total || 0), liked: Boolean(row.liked) }
+  ]));
+  return json({ entries });
+}
+
 async function verifyTurnstile(env, token, request) {
   if (!env.TURNSTILE_SECRET_KEY) return { ready: false, success: false };
   try {
@@ -470,6 +493,8 @@ export default {
         if (url.pathname === '/api/pageview' && request.method === 'POST') return await recordPageView(request, env);
         if (url.pathname === '/api/engagement' && request.method === 'GET') return await publicEngagement(request, env, url);
         if (url.pathname === '/api/likes' && request.method === 'POST') return await changeLike(request, env);
+        if (url.pathname === '/api/expression-likes' && request.method === 'GET') return await expressionLikes(request, env);
+        if (url.pathname === '/api/expression-likes' && request.method === 'POST') return await changeLike(request, env, key => publishedExpression(request, env, key));
         if (url.pathname === '/api/comments' && request.method === 'POST') return await addComment(request, env, ctx);
         return json({ error: 'Not found' }, 404);
       } catch (error) {

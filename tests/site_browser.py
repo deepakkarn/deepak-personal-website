@@ -126,6 +126,37 @@ def main():
             check(page.locator('[data-language="all"]').get_attribute("aria-pressed")=="true","reset language")
             check(page.locator('[data-category="all"]').get_attribute("aria-pressed")=="true","reset category")
             check(page.locator(".expression-card").count()==len(inventory),"reset published collection")
+            # Mock the shared persistent API without touching production data.
+            liked_keys = set()
+            def expression_like_api(route):
+                if route.request.method == "POST":
+                    payload = route.request.post_data_json
+                    key = payload["post"]
+                    if payload["action"] == "like":
+                        liked_keys.add(key)
+                    else:
+                        liked_keys.discard(key)
+                    route.fulfill(json={"liked": key in liked_keys, "likes": int(key in liked_keys)})
+                else:
+                    route.fulfill(json={"entries": {key: {"liked": True, "likes": 1} for key in liked_keys}})
+            context.route("**/api/expression-likes", expression_like_api)
+            visit(page,"/expressions/")
+            if inventory:
+                heart = page.locator(".expression-like").first
+                key = "/expressions/" + inventory[0]["id"]
+                check(page.locator(".expression-like").count()==len(inventory),"one heart per expression")
+                check(page.locator(".expression-card-foot").first.inner_text().strip() in ("प्रतिलिपि","Copy"),"icon-only heart with Copy")
+                heart.click()
+                page.wait_for_function("document.querySelector('.expression-like').getAttribute('aria-pressed')==='true'")
+                check(key in liked_keys,"like uses stable expression key")
+                visit(page,"/expressions/")
+                page.wait_for_function("document.querySelector('.expression-like').getAttribute('aria-pressed')==='true'")
+                if len(inventory)>1:
+                    check(page.locator(".expression-like").nth(1).get_attribute("aria-pressed")=="false","likes independent per card")
+                page.locator(".expression-like").first.click()
+                page.wait_for_function("document.querySelector('.expression-like').getAttribute('aria-pressed')==='false'")
+                check(key not in liked_keys,"unlike persisted")
+            context.unroute("**/api/expression-likes")
             # Exercise real card rendering with synthetic test-only entries (not published).
             fixture = 'window.DK_EXPRESSIONS = [{id:"test-a",language:"hi",category:"poetry",text:"Line one\\nLine two"},{id:"test-b",language:"ne",category:"thoughts",text:"Test reflection"}];'
             context.route("**/expressions/entries.js?*", lambda route: route.fulfill(status=200, content_type="application/javascript", body=fixture))
