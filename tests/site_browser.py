@@ -145,17 +145,25 @@ def main():
                 heart = page.locator(".expression-like").first
                 key = "/expressions/" + inventory[0]["id"]
                 check(page.locator(".expression-like").count()==len(inventory),"one heart per expression")
-                check(page.locator(".expression-card-foot").first.inner_text().strip() in ("प्रतिलिपि","Copy"),"icon-only heart with Copy")
+                page.wait_for_function("document.querySelector('.expression-like-count').textContent==='0 likes'")
+                check(heart.inner_text()=="Like","Blog-style Like label")
+                check(page.locator(".expression-card-foot .expression-copy").count()==len(inventory),"Copy remains on every card")
+                check(page.locator(".expression-like-count").count()==len(inventory),"one visible count per expression")
                 heart.click()
                 page.wait_for_function("document.querySelector('.expression-like').getAttribute('aria-pressed')==='true'")
                 check(key in liked_keys,"like uses stable expression key")
+                check(heart.inner_text()=="Liked","liked label")
+                check(page.locator(".expression-like-count").first.inner_text()=="1 likes","count updates on like")
                 visit(page,"/expressions/")
                 page.wait_for_function("document.querySelector('.expression-like').getAttribute('aria-pressed')==='true'")
+                check(page.locator(".expression-like-count").first.inner_text()=="1 likes","count restored on reload")
                 if len(inventory)>1:
                     check(page.locator(".expression-like").nth(1).get_attribute("aria-pressed")=="false","likes independent per card")
+                    check(page.locator(".expression-like-count").nth(1).inner_text()=="0 likes","counts independent per card")
                 page.locator(".expression-like").first.click()
                 page.wait_for_function("document.querySelector('.expression-like').getAttribute('aria-pressed')==='false'")
                 check(key not in liked_keys,"unlike persisted")
+                check(page.locator(".expression-like-count").first.inner_text()=="0 likes","count updates on unlike")
             context.unroute("**/api/expression-likes")
             # Exercise real card rendering with synthetic test-only entries (not published).
             fixture = 'window.DK_EXPRESSIONS = [{id:"test-a",language:"hi",category:"poetry",text:"Line one\\nLine two"},{id:"test-b",language:"ne",category:"thoughts",text:"Test reflection"}];'

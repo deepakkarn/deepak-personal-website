@@ -24,11 +24,19 @@
 html[data-theme="dark"] .expressions-page .expressions-pills button[aria-pressed="true"]{background:#c9b17b;border-color:#c9b17b;color:#202b3d}
 @media(max-width:550px){.expressions-main{padding-block:22px 40px}.expressions-intro{border-radius:16px}.expressions-pills button{padding:8px 12px;font-size:13px}.expression-card{border-radius:15px}}
 
-/* Like only: a blue outline heart fills on confirmed server state. No count or comments. */
-.expression-like{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;padding:10px;border:0;border-radius:10px;background:transparent;color:#2563a6;cursor:pointer}
-.expression-like svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Match the Blog's rounded Like button and adjacent live count.
+   Expression cards remain ivory in both themes. */
+.expression-likes{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.expression-like{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 17px;border:1px solid #bd9e85;border-radius:999px;background:#fff;color:#774d3d;font:700 14px/1.4 'DM Sans','Noto Sans Devanagari',sans-serif;cursor:pointer;white-space:nowrap}
+.expression-like svg{display:block;width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.expression-like-count{font-size:13px;color:#64716b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.expression-like:hover:not(:disabled){background:#f2ebe1}
+.expression-like[aria-pressed="true"]{background:#ad6252;color:#fff;border-color:#ad6252}
 .expression-like[aria-pressed="true"] svg{fill:currentColor}
-.expression-like:hover{background:#e8edf4}
+html[data-theme="dark"] .expressions-page .expression-like{background:#303c34;color:#f3f0e9;border-color:#789487}
+html[data-theme="dark"] .expressions-page .expression-like:hover:not(:disabled){background:#3d4b41}
+html[data-theme="dark"] .expressions-page .expression-like[aria-pressed="true"]{background:#ab685a;color:#fff;border-color:#c07f70}
 .expression-like:disabled{opacity:.65;cursor:wait}
+@media(max-width:550px){.expression-like{padding:9px 13px}.expression-likes{gap:7px}.expression-card-foot{gap:8px}}
 
 .expressions-filters #expression-reset{justify-self:start;margin-top:0}
