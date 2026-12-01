@@ -42,7 +42,7 @@ window.DK_BLOG_POSTS = [
     image: 'assets/child-marriage-cover.jpg',
     category: { ne: 'सामाजिक विश्लेषण · बाल अधिकार', en: 'Social analysis · Child rights' },
     title: { ne: 'छोरीको विवाहअघि, उसको भविष्यबारे कति सोच्यौँ?', en: 'Before a daughter’s marriage, how much do we think about her future?' },
-    excerpt: { ne: 'भंगाहाका व्यक्तिगत अनुभव, बालविवाहसम्बन्धी प्रकाशित अनुसन्धान, शिक्षा, असमानता र सार्वजनिक जिम्मेवारीबारे सामाजिक विश्लेषण।', en: 'Personal observations from Bhangaha, published research on child marriage, education, inequality and public responsibility.' }
+    excerpt: { ne: 'भंगहाका व्यक्तिगत अनुभव, बालविवाहसम्बन्धी प्रकाशित अनुसन्धान, शिक्षा, असमानता र सार्वजनिक जिम्मेवारीबारे सामाजिक विश्लेषण।', en: 'Personal observations from Bhangaha, published research on child marriage, education, inequality and public responsibility.' }
   },
 
   {
@@ -57,7 +57,7 @@ window.DK_BLOG_POSTS = [
       en: '55,354 people. But do we understand how they live?'
     },
     excerpt: {
-      ne: 'भंगाहाको जनसंख्या, शिक्षा, रोजगारी, वैदेशिक बसाइँ र आर्थिक अवस्थाका तथ्याङ्कले देखाएका केही वास्तविकता र अझै उत्तर खोज्न बाँकी प्रश्नहरू।',
+      ne: 'भंगहाको जनसंख्या, शिक्षा, रोजगारी, वैदेशिक बसाइँ र आर्थिक अवस्थाका तथ्याङ्कले देखाएका केही वास्तविकता र अझै उत्तर खोज्न बाँकी प्रश्नहरू।',
       en: 'A story-led reading of Bhangaha’s 55,354 residents: education, livelihoods, migration and poverty, with original data tables and all sources.'
     }
   },
@@ -88,7 +88,7 @@ window.DK_BLOG_POSTS = [
       en: "One municipality, two constituencies: who is responsible for development?"
     },
     excerpt: {
-      ne: 'संघीय सांसद, प्रदेश सांसद र स्थानीय सरकारका भूमिका, अधिकार र जवाफदेहितालाई भंगाहा नगरपालिकाको सन्दर्भमा बुझ्ने प्रयास।',
+      ne: 'संघीय सांसद, प्रदेश सांसद र स्थानीय सरकारका भूमिका, अधिकार र जवाफदेहितालाई भंगहा नगरपालिकाको सन्दर्भमा बुझ्ने प्रयास।',
       en: 'An explanation of the roles, powers and accountability of federal and provincial lawmakers and local government in Bhangaha.'
     }
   },
@@ -105,7 +105,7 @@ window.DK_BLOG_POSTS = [
       en: "Three logs, a stream and Shreenagar’s questions"
     },
     excerpt: {
-      ne: 'भंगाहा–६ को एउटा सानो बस्तीमा बालबालिकाको विद्यालय जाने बाटो, तीनवटा मुढा र सामूहिक पहलले उठाएका प्रश्नहरू।',
+      ne: 'भंगहा–६ को एउटा सानो बस्तीमा बालबालिकाको विद्यालय जाने बाटो, तीनवटा मुढा र सामूहिक पहलले उठाएका प्रश्नहरू।',
       en: 'A firsthand Nepali story from Shreenagar, Bhangaha-6: a difficult school route, three logs across a stream, and a community-led temporary crossing.'
     }
   },

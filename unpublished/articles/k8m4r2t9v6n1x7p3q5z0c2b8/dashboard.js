@@ -26,7 +26,7 @@
     }
     if (backToTop) backToTop.setAttribute('aria-label', lang === 'ne' ? 'पृष्ठको माथि जानुहोस्' : 'Back to top');
     document.title = lang === 'ne'
-      ? 'तथ्याङ्कमा भंगाहा: जनसंख्या, समाज र आर्थिक अवस्था | Deepak Karn'
+      ? 'तथ्याङ्कमा भंगहा: जनसंख्या, समाज र आर्थिक अवस्था | Deepak Karn'
       : 'Bhangaha in Numbers: Population, Society & Socioeconomic Insights | Deepak Karn';
     if (typeof displayWard === 'function') displayWard();
   }
@@ -41,7 +41,7 @@
   const whatsapp = document.getElementById('share-whatsapp');
   const facebook = document.getElementById('share-facebook');
   if (whatsapp) {
-    whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent('तथ्याङ्कमा भंगाहा: ' + pageUrl);
+    whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent('तथ्याङ्कमा भंगहा: ' + pageUrl);
   }
   if (facebook) {
     facebook.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl);

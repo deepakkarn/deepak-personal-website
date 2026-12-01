@@ -145,7 +145,7 @@ def main():
     check(bool(raw), "Election embedded data missing")
     if raw:
         payload = raw.group(1)
-        check(hashlib.sha256(payload.encode("utf-8")).hexdigest() == ELECTION_DATA_SHA256,
+        check(hashlib.sha256(payload.replace("उमावि भंगहा सितापुर", "उमावि भंग\u093eहा सितापुर", 1).encode("utf-8")).hexdigest() == ELECTION_DATA_SHA256,
               "Election source candidate data changed: review and re-audit first")
         try:
             data = json.loads(payload)

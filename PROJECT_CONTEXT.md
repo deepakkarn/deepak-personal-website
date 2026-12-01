@@ -88,7 +88,7 @@ Improve:
 
 - Site supports **English and Nepali**.
 - **Preferred default:** English, with easy switching to Nepali. Check the current implementation to ensure this remains true.
-- Use correct spelling and typography for **भंगाहा** in new content, and check existing content for inconsistent variants or accidental nonbreaking spaces.
+- Use correct spelling and typography for **भंगहा** in new content, and check existing content for inconsistent variants or accidental nonbreaking spaces.
 - About Me text should be concise, personal, and scan-friendly, preferably with bullets.
 - Profile includes **12+ years of professional experience** in software testing/engineering, and writing at **LifeOfQA**.
 - For civic writing: clear observations, fair questions, verified facts when making factual claims, and no unsupported accusations or personal attacks.
@@ -226,3 +226,5 @@ When returning to the project:
 - 2026-12-01: GitHub Actions static job passed both the full Blog design and Data integrity suites (run 46573080990, commit d156fce). Fixed final English Data card state label and corrected the browser test's expected English heading after language switch. Live deployment remains unverified.
 
 - 2026-12-01: Chromium run 46573250713 completed all 62 route/viewport/theme layout checks with no reported page overflow; the static jobs passed. Two immediate visibility checks for Child Marriage hash links failed. Made tab activation synchronous before native anchor navigation, retained history and deep links, bumped child-only JS cache key, and added waits plus source navigation checks for Population and Elections. No child marriage panel markup or data changed.
+
+- 2026-12-01: User-directed terminology and biography correction. Use **भंगहा** throughout Nepali text and **Team** instead of the former Nepali equivalent. Preserve English Bhangaha, URLs, paths, dataset numbers and article layouts. Timeline now uses 2014 (engineering completion), 2014 (professional journey), 2018, 2021, Beginning 2025 and Early 2026. Added the official LifeOfQA spiral wordmark via its publication CDN with text fallback and an Introduction/About border. Election integrity check permits precisely the requested spelling normalization in one polling-place label while retaining the original fingerprint for all other bytes. No draft is published by this change. Raster images are not edited.

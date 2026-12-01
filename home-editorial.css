@@ -7,3 +7,10 @@
 @media(max-width:800px){.personal-home .hero{grid-template-columns:1fr}.personal-home .hero-visual{max-width:420px;width:100%;margin-inline:auto}.home-writing-grid,.home-data-grid,.home-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}.home-timeline ol{grid-template-columns:1fr}}
 @media(max-width:550px){.home-bio{grid-template-columns:1fr}.home-bio figure{max-width:145px}.home-platforms,.home-writing-grid,.home-data-grid{grid-template-columns:1fr}.home-interest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-interest-grid>div{padding:14px 8px}.personal-home .hero-actions a{padding:12px 15px}.home-timeline li{grid-template-columns:76px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.personal-home .photo-track{animation:none}.personal-home .photo-marquee-row{overflow:auto}}
+
+/* 2026-12-01: matching divider between Introduction and About, milestone labels and official wordmark. */
+.personal-home #about{border-top:1px solid var(--line)}
+.personal-home .home-timeline li{grid-template-columns:minmax(100px,116px) minmax(0,1fr)}
+.personal-home .milestone-date{line-height:1.5;overflow-wrap:normal}
+.home-platforms .lifeofqa-brand{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-height:30px}.home-platforms .lifeofqa-brand img{width:min(145px,calc(100% - 22px));height:auto;object-fit:contain;background:#fff;padding:4px 6px;border-radius:5px}.home-platforms .lifeofqa-brand img[hidden],.home-platforms .lifeofqa-brand-fallback[hidden]{display:none}.home-platforms .lifeofqa-brand>span:last-child{color:var(--accent);font-size:15px}
+@media(max-width:550px){.personal-home .home-timeline li{grid-template-columns:minmax(80px,92px) minmax(0,1fr);gap:10px}}
