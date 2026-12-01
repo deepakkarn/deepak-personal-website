@@ -13,7 +13,7 @@
 
 **Before any future development:** read this file, inspect the latest `main` branch and relevant implementation, then follow the applicable technical references. **After substantial changes:** update this same file with what changed, why, how it was checked, and what remains unverified. Keep decisions current without deleting useful historical context or rewriting facts as production verification.
 
-The former `context.md`'s mandatory requirements are preserved in this file: one shared design across all published Blog posts; the 1100px hero/790px reading-column contract; equal mobile gutters without page-wide overflow; a shared, accessible and high-contrast floating Back-to-top/Reactions stack; no one-off article language switch; shared article template and regression checks; and truthful separation of static tests from live Cloudflare/device validation. Full specifications are in section 0 and the dated implementation records below. `blog/README.md`, `blog/article-standard.css`, `blog/posts/_template.html` and `blog/check_article_design.py` remain **implementation resources**, not competing project-wide context documents.
+The former `context.md`'s mandatory requirements are preserved in this file: one shared design across all published Blog posts; the 1100px hero/790px Blog reading-column contract (standalone Data Explorers use the full 1100px frame); equal mobile gutters without page-wide overflow; a shared, accessible and high-contrast floating Back-to-top/Reactions stack; no one-off article language switch; shared article template and regression checks; and truthful separation of static tests from live Cloudflare/device validation. Full specifications are in section 0 and the dated implementation records below. `blog/README.md`, `blog/article-standard.css`, `blog/posts/_template.html` and `blog/check_article_design.py` remain **implementation resources**, not competing project-wide context documents.
 
 ## 0. MANDATORY BLOG DESIGN RULE (read before any article change)
 
@@ -32,7 +32,7 @@ The former `context.md`'s mandatory requirements are preserved in this file: one
 - Every published article must provide the shared **PDF / प्रिन्ट** action using `/blog/share.js` and `/blog/share.css`; A4 print styles live in the last-loaded `/blog/article-standard.css`. PDFs must include complete article text, figures and sources. Population article PDF links to the standalone nine-tab explorer instead of embedding its tables. Do not create separate page-level print handlers or a homepage-only PDF button.
 - Automated static regression guard: run `python3 blog/check_article_design.py` from the repository root whenever changing any published post or its stylesheet. This command is documented in `blog/README.md`; it is a source validation aid, not a substitute for real responsive/browser screenshots.
 - QA viewport matrix: **320, 375, 390, 430, 768, 1024, 1440px**, check full-page horizontal overflow, equal horizontal gutters, centered content, legible headings and chart labels, image cropping, share/comments, links, table scrolling, contrast and keyboard navigation. Preserve content and references.
-- GitHub source/static tests were run on 24 November 2026: five posts + template each import shared style last; duplicate IDs 0, broken internal anchors 0, structural tag imbalance 0, sharing/comments/navigation present. Shared CSS braces matched; Bhangaha nine tabs and ten references intact. **Live Cloudflare page and real-device screenshot verification could not be completed from the available tools. Never claim it has been completed.**
+- Current regression status is maintained in section 12. The seven published posts and shared template are covered by the static design guard. **Live Cloudflare and real-device screenshot verification remain outstanding; never infer them from local Chromium or a GitHub commit.**
 
 **Canonical instructions:** `blog/README.md` + `blog/article-standard.css` + `blog/posts/_template.html`. Read these and inspect existing posts BEFORE editing, even for small fixes. No standalone reinvention of the article format.
 
@@ -58,7 +58,9 @@ Primary goals:
 - **DNS/domain:** domain managed through Namecheap; deployment uses Cloudflare.
 - **Technology confirmed:** HTML, CSS, and JavaScript (see `README.md`, `index.html`). Do not assume React, Next.js, or a `package.json`-based build.
 - **Verified root files:** `README.md`, `index.html`.
-- **Homepage assets/scripts referenced from `index.html`:** `styles.css`, `script.js`, `home-writing.js`, `blog/posts.js`, `analytics.js`, and `assets/`.
+- **Homepage:** `index.html`, `styles.css`, `home-editorial.css`, `script.js`, `home-writing.js`, `blog/posts.js`, `analytics.js`, `assets/`. Shared theme and active navigation: `theme.js`, `theme.css`, `nav-current.js`; Blog/Data headers use `blog/article-header.js` or `blog/blog.js` as applicable.
+- **Data:** `/data/` library and three standalone Explorers; `data/explorer-standard.css` is the final shared Explorer stylesheet. See section 11.
+- **Regression:** `.github/workflows/site-regression.yml`, `blog/check_article_design.py`, `data/check_data_pages.py`, `tests/site_browser.py`.
 - **Blog:** available at `/blog/`, with individual article routes under `/blog/posts/`.
 - **Cloudflare Workers/Wrangler:** indicated by recent GitHub commit messages. Inspect deployment configuration and worker code before changing this part.
 - **Private portal:** recent commits mention separate Comment Management and Web Analytics tabs. Verify its routes, access controls, storage, and configuration in actual source before editing.
@@ -88,44 +90,43 @@ Improve:
 
 - Site supports **English and Nepali**.
 - **Preferred default:** English, with easy switching to Nepali. Check the current implementation to ensure this remains true.
-- Use correct spelling and typography for **भंगहा** in new content, and check existing content for inconsistent variants or accidental nonbreaking spaces.
-- About Me text should be concise, personal, and scan-friendly, preferably with bullets.
-- Profile includes **12+ years of professional experience** in software testing/engineering, and writing at **LifeOfQA**.
+- Use **भंगहा** throughout Nepali text and **Team** in place of the former Nepali equivalent. Retain English Bhangaha, URL slugs, original source links and numeric values. Text embedded in existing raster images was not changed.
+- About Me is a concise bilingual personal narrative about roots, professional experience, habits of inquiry and present interests; retain its six-milestone timeline rather than duplicating a CV.
+- Homepage introduction uses Engineer and Writer / इन्जिनियर तथा लेखक and states over a decade in technology. Do not assert a current employer without confirmation. Technical career detail belongs on LinkedIn and LifeOfQA.
 - For civic writing: clear observations, fair questions, verified facts when making factual claims, and no unsupported accusations or personal attacks.
 - Do not conflate software testing with automated checking. Focus on learning, exploring, questioning, observation, risk, and judgment when relevant.
 
 ## 5. Homepage content and photography
 
-Current homepage sections visible in `index.html` include:
-- Header/navigation, hero, introduction or memory strip, About, Focus/Ideas, Journey, and Connect (plus other elements to confirm from the remainder of the file).
-- Links into `/blog/`.
-- Social/contact links and gallery elements should be preserved where implemented.
+Current homepage has seven numbered sections in this order:
 
-**Photo selections approved on 2026-11-21:**
-1. **Photo 3:** main hero photo.
-2. **Photo 1:** About Me photo.
-3. **Photo 12:** Journey/Community photo featuring interaction with locals.
+1. Introduction (`#introduction`): Engineer and Writer, simple bilingual introduction and links to About and Blog; existing hero portrait.
+2. About (`#about`): My story, personal biography, `#professional-journey` timeline and three platform cards.
+3. Perspective (`#journey`): From technology to society; retain “बनेको देखिनु र काम लाग्नु फरक हो।” Six areas of inquiry at `#focus`: education, health, infrastructure, agriculture, economic opportunity and governance.
+4. Writing (`#latest-writing`): three recent articles from `blog/posts.js`, actual cover images and Blog link.
+5. Data & Research (`#home-data`): Population 55,354 (2021 Census total residents), Elections 2074/2079 BS (partial historical records), Child Marriage 35.5% (2021 Census, women aged 20–24 married before 18; not current incidence).
+6. Gallery (`#gallery`): existing eight community photographs, two-row animation, bilingual captions, pause control and enlarged view.
+7. Connect (`#connect`): personal feedback, correspondence and social links; not an official complaint channel.
 
-The historical photo-selection commit `8eda453` is titled **“Use selected hero, about, and community photos on homepage.”**
+Desktop/mobile navigation: Home, About, Blog, Data, Gallery, Connect. Preserve legacy `#journey` and `#focus` anchors, active-section highlighting, text-only emphasis for inactive Blog, and working DK top/home link. Introduction/About separator is required.
 
-The homepage code examined points to:
-- Hero image: `assets/outdoor.webp`
-- About thumbnail: `assets/about-thumb.avif`
-- Journey/community image: `assets/comm-4.webp`
+**Professional timeline:** 2014 completion of Computer Engineering (Pokhara University); 2014 beginning professional journey; 2018 Cyber Security and Team leadership (LogPoint); 2021 international engineering experience (ReaQta and IBM Security, complex Cyber Security Products); Beginning 2025 sharing experiences and thoughts through LifeOfQA (software testing, critical thinking, engineering and Team leadership); Early 2026 stepping into society and public life. These are user-supplied milestones, not independently verified employment history.
 
-Before replacing these assets, confirm their actual visual contents and mappings, not just filenames. Photo numbering belongs to the selection conversation and might not match asset filenames.
+**Platform cards:** LinkedIn = career and professional connections; LifeOfQA = technical thinking/writing; deepakkarn.com = personal/public life. Use the locally hosted user-supplied `assets/lifeofqa-spiral.webp` (176×176) as a 32px icon on the same line as LifeOfQA text, with aligned title rows and dark-mode contrast. Do not revert to the external wordmark.
+
+**Approved photography (2026-11-21):** Photo 3 hero (`assets/outdoor.webp`), Photo 1 About (`assets/about-thumb.avif`), Photo 12 community (`assets/comm-4.webp`). Preserve assets and gallery mapping; inspect visual contents before replacement. Photo numbers refer to the selection conversation, not filenames. Do not invent dates or events for captions.
+
+Homepage-specific layout belongs in `home-editorial.css`; bilingual content and controls in `script.js`; recent writing in `home-writing.js`. Preserve shared palette and responsive gutters.
 
 ## 6. Blog and editorial features
 
-- There is a separate blog index at `/blog/`, with article pages at `/blog/posts/...`.
-- The latest development history includes a more compact blog index, featured writing above the fold, article-view analytics, comments management, and analytics UI work.
-- Recent articles/topics include:
-  - “विद्यालय छ, तर सिक्ने वातावरण कस्तो छ?”
-  - “म राजनीतितिर किन आएँ?”
-  - “एउटै पालिका, दुई निर्वाचन क्षेत्र”
-- Blog content should be thoughtful, readable, evidence-based when factual, and natural in Nepali.
-- Articles may have thumbnails or social-sharing images. Ensure the actual thumbnail and social preview work rather than assuming a commit means a successful deployment.
-- Confirm the current comment moderation, public visibility, analytics counting, and clean article URL behavior by inspecting the relevant code and performing tests.
+- Public Blog at `/blog/`; canonical inventory in `blog/posts.js`. Seven published articles currently: education opinion, child marriage, population, school learning environment, two constituencies, Shreenagar field story, RSP opinion. Do not treat drafts as published or publish without explicit authorization.
+- Each listing entry includes URL, date, bilingual title/category/excerpt, actual cover image, `kind`, and `readingMinutes` (approximately 180 words/minute). Filters: All, Community Notes, Opinion, Research, Social analysis; URL parameter `category` retains selection. Current counts are derived from the inventory, not a hard-coded rule.
+- Every published article has a reading-time label and two relevant related-reading links. Preserve Nepali article text, source links, figures and author-approved thumbnails. No invented data, references or translation of article bodies.
+- Research articles use numbered headings, appropriate contents navigation, source rows, citations and responsive tables/charts. Short opinions remain concise; Shreenagar keeps its photo-story layout and clearly historical Community Note. Detailed interactive datasets belong in standalone Explorers, linked from relevant articles.
+- Shared design: `blog/article-standard.css` (last stylesheet), `blog/editorial-components.css`, `blog/discovery.css`, existing research-specific styles where needed. Publishing contract and template in `blog/README.md` and `blog/posts/_template.html`. Keep changes scoped and run the regression checks.
+- Cover images must work in the Blog listing, article cover and Open Graph/Twitter preview. Verify repository image bytes and metadata; test live deployment and social scrape separately. Do not substitute images or ask for re-upload without first checking available transfer methods.
+- Preserve shared Share/PDF, likes, comments, moderation, analytics, clean article URLs and portal behavior; inspect relevant implementation before changing it.
 
 ## 7. Revision and asset policy
 
@@ -172,16 +173,25 @@ When returning to the project:
 
 ## 11. Current data architecture and integrity
 
-- /data/ is the public dataset library; /data/population/ and /data/elections/ are separate explorers. Blog remains the narrative area. Data cards use neutral decorative SVG artwork, not quantitative graphs or the author's portrait.
-- Population: the standalone /data/population/ page owns all nine interactive tabs and ten source references. The article retains its narrative, figures, KPI summary and references, with a compact new-tab link instead of duplicated explorer markup.
-- Elections: 148 published candidate records, 15 reported polling places in 2074, 28 matched repeated-candidate records, eight tabs. Master audit reportedly has 161 rows; the difference is unresolved until the actual master records are compared. Preserve original JSON hash, noindex, and partial archive notice. Never infer missing turnout or convert unknowns to zero.
+**Canonical Data Explorer design:** all three standalone Explorers use `/data/explorer-standard.css`, loaded last and scoped by `explorer-unified`. The shared outer width is 1100px with `clamp(17px,4vw,44px)` gutters; the 790px article reading width is for Blog prose, not standalone Explorer content. Hero, workspace, topic rail, active panel and research records align. Shared panel padding, rounded sticky tab rail, teal active state, filter controls, KPI cards, table typography, sticky table headings and internal scrolling (480px maximum table viewport) apply across pages. Full-width election table groups must not introduce a second inset. Preserve mobile usability, light/dark modes, print behavior and existing dataset-specific interactions. Do not modify Blog reading widths to fix an Explorer.
+
+- `/data/`: independent bilingual library with three dataset cards, original reference years/definitions, neutral decorative artwork and research/corrections policy; not an official government portal. No empty future dashboards.
+- `/data/population/`: nine interactive topics, ten source entries, census and poverty-estimate distinctions; 2026 projections are illustrative, not official. The Population article retains its prose, figures, KPI summary and references, with a new-tab link to the standalone Explorer; do not duplicate its tab shell.
+- `/data/elections/`: eight topics, 148 published candidate records, 15 reported 2074 polling places, 28 repeat-candidate records. Master audit reportedly has 161 rows; reconciliation remains unresolved. Preserve JSON integrity fingerprint (guard permits precisely the authorized spelling change to one polling-place label), noindex and partial archive notice. Never infer missing turnout or convert unknowns to zero.
+- `/data/child-marriage/`: nine topics, 15 local-government rows, seven provinces, five wealth groups, education/programme evidence, limitations and 14 sources. Historical cohort measure is not current incidence. Conflicting male estimates (6.3%/12.8%) and out-of-school counts (1,254/1,255) remain unresolved; original report verification is not implied. Tab activation reveals the target panel before native anchor navigation and preserves hash/history behavior.
+- Every Explorer has an explicit research record (reference years, definitions, method, limitations, original source links, corrections log beginning 2026-12-01). Preserve original data and source URLs; log any substantiated correction with date, reason and impact. No numerical corrections were made by the design changes.
+
+`data/data.css` covers the landing/library and original data theme; `data/research-notes.css` covers records; existing Explorer-specific CSS and JS provide specialized functionality. Shared Explorer geometry and components belong in `data/explorer-standard.css`. Update its cache key in all three pages and matching regression guard together.
 
 ## 12. Verification and unresolved work
 
-- Run both `python3 blog/check_article_design.py` and `python3 data/check_data_pages.py` on a checkout. Static source parity and isolated Chromium checks were previously reported; neither proves production rendering.
-- Verify live Cloudflare routes in both themes at 320, 375, 390, 430, 768, 1024 and 1440px; check navigation, layout, tabs, filtering, CSV, PDF and interactions. No completed live browser pass is recorded.
-- Reconcile election records with the master audit and original sources before changing counts or indexing policy.
-- Verify the standalone Population Explorer and article link in a real browser; do not reintroduce duplicated explorer markup.
+**Latest verified implementation baseline:** commit `c6090f4312d8c32b8ac6f80ea013e0774293dac5` (Explorer table alignment). [GitHub Actions run 46578994763](https://github.com/deepakkarn/deepak-personal-website/actions/runs/46578994763) completed successfully on 2026-12-01; both static and browser jobs passed. This is historical evidence, not a pinned development baseline: always inspect current main.
+
+- PASS: `python3 blog/check_article_design.py`, `python3 data/check_data_pages.py`, and `python3 tests/site_browser.py` (Chromium against local checkout).
+- Browser checks: core pages at 320/375/390/430/768/1024/1440px, light and dark; articles and Explorers at 390/1440px; all three Explorer widths, hero/tab/panel/table alignment at 320/390/768/1440px in both themes; Blog filtering, covers, related reading, gallery, language controls and source navigation. These are targeted smoke/regression checks, not an exhaustive accessibility or functional audit.
+- **Still open:** live Cloudflare rendering and real-device verification, deployed social previews, actual PDF output, comprehensive accessibility, CSV/interaction edge cases and external source link validity. GitHub Actions success does not establish production behavior.
+- **Data quality:** reconcile election master records against the published subset and original sources; resolve the disclosed child marriage discrepancies only with evidence. Population ward-level direct reconciliation and original report verification remain outstanding. Preserve all caveats.
+- Keep regression commands and tests current; update this section with confirmed results, and distinguish source checks, local browser checks and live production checks.
 
 ## 13. Maintenance summary
 
@@ -234,3 +244,5 @@ When returning to the project:
 - 2026-12-01: Unified all three standalone Data Explorers with /data/explorer-standard.css, loaded last and scoped to explorer-unified. Population no longer inherits the 790px article reading width; all explorer heroes, workspaces, tab rails, panels and research records share the 1100px wide layout and common responsive gutters. Standardized sticky topic rails, active states, filter controls, card typography/spacing and table styling, preserving original table contents, election JSON and topic/ward/search/export logic. Election hero moved ahead of its existing warnings for consistent hierarchy; no information removed. Blog article CSS unchanged. Added static checks and actual cross-explorer geometry checks in Chromium at 320/390/768/1440px, both themes; live verification pending.
 
 - 2026-12-01: Removed extra inset from full-width election table groups so the overview tables align with the same panel padding as Population and Child Marriage. Common table scroll height and sticky headings. Added explicit overview table bounding-box assertions and bumped shared stylesheet cache key.
+
+- 2026-12-01: Confirmed successful static and Chromium regression jobs for Explorer alignment (run 46578994763). Synchronized active project rules, homepage/timeline/branding, Blog inventory and discovery, all three Explorer designs and research records, and outstanding verification. Retained dated history; earlier notes describe their own historical state, not current instructions. Documentation-only change.
