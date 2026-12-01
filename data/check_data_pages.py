@@ -176,6 +176,13 @@ def main():
     check("data/elections/explorer.css" not in population,
           "Election styles must not leak into population article")
 
+    for label, explorer in (("population", population), ("elections", election), ("child marriage", child)):
+        check('explorer-unified' in explorer and '/data/explorer-standard.css?v=20261201-layout1' in explorer,
+              label + ": missing shared explorer layout")
+    shared_explorer = read("data/explorer-standard.css")
+    check("--explorer-width:var(--editorial-wide,1100px)" in shared_explorer,
+          "Explorer width must use shared wide layout, not blog reading width")
+
     css = read("data/data.css")
     election_css = read("data/elections/explorer.css")
     for label, value in (("data", css), ("election", election_css)):

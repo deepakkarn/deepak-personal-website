@@ -59,6 +59,32 @@ def main():
                 for route in CORE:
                     for theme in ("light","dark"):
                         layout(page, route, width, theme)
+            # Verify actual layout geometry across all three data explorers, not merely lack of overflow.
+            for width in (320,390,768,1440):
+                page.set_viewport_size({"width":width,"height":900})
+                bounds = []
+                for route, selectors in zip(EXPLORERS, (
+                    (".data-hero", ".data-explorer-wrap", ".dx-tab-controls", ".dx-panel[data-active='true']"),
+                    ("main.wrap", "main.wrap", "#tabs", ".panel:not([hidden])"),
+                    (".data-hero", ".cm-explorer", ".cm-tabs", ".cm-panel:not([hidden])"),
+                )):
+                    for theme in ("light","dark"):
+                        layout(page,route,width,theme)
+                        boxes = [page.locator(s).first.bounding_box() for s in selectors]
+                        check(all(b is not None for b in boxes), route+" visible explorer layout")
+                        if any(b is None for b in boxes):
+                            continue
+                        x, w = boxes[0]["x"], boxes[0]["width"]
+                        check(all(abs(b["x"]-x)<=2 and abs(b["width"]-w)<=2 for b in boxes[1:]),
+                              route+f" {width}px aligned hero, workspace, tabs and panel: {boxes}")
+                        check(abs(w-min(1100,width-2*max(17,min(width*.04,44))))<=2,
+                              route+f" {width}px canonical width {w}")
+                        if theme=="light":
+                            bounds.append((x,w))
+                        tab = page.locator(selectors[2]).first
+                        check(tab.evaluate("el => el.scrollWidth >= el.clientWidth"),route+" scrollable tab rail")
+                check(len(bounds)==3 and all(abs(x-bounds[0][0])<=2 and abs(w-bounds[0][1])<=2 for x,w in bounds),
+                      f"All explorer widths align at {width}px: {bounds}")
             for width in (390,1440):
                 page.set_viewport_size({"width":width,"height":900})
                 for route in EXPLORERS + tuple("/blog/posts/"+slug+".html" for slug in SLUGS):
