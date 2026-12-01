@@ -70,11 +70,13 @@ body.explorer-unified main :is(.kpi-label,.dx-metric-name,.cm-kpis>article>span,
 body.explorer-unified main :is(.kpi-value,.dx-metric strong,.cm-kpis>article>strong,.grid>.kpi strong){display:block;font:800 clamp(23px,2.7vw,34px)/1.3 'DM Sans','Noto Sans Devanagari',sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--explorer-active);margin:8px 0;white-space:normal;overflow-wrap:anywhere}
 body.explorer-unified main :is(.kpi-source,.dx-metric small,.cm-kpis small,.grid>.kpi .sub){font-size:12px;line-height:1.55;color:var(--explorer-muted)}
 body.explorer-unified main :is(.two,.cm-evidence){grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--explorer-gap)}
+/* A full-width table group inside an election panel must not add a second inset. */
+body.explorer-unified main .panel > .card:has(.tablewrap){padding:0;border:0;background:transparent;box-shadow:none;margin-block:16px}
 /* Consistent table boundaries; very wide tables scroll internally only. */
-body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap){box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:auto;border:1px solid var(--explorer-line);border-radius:12px;margin:14px 0;scrollbar-width:thin;scrollbar-color:var(--explorer-line) transparent}
+body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap){box-sizing:border-box;width:100%;max-width:100%;min-width:0;max-height:480px;overflow:auto;border:1px solid var(--explorer-line);border-radius:12px;margin:14px 0;scrollbar-width:thin;scrollbar-color:var(--explorer-line) transparent}
 body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) table{width:100%;min-width:440px;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums;color:var(--explorer-ink);background:var(--explorer-surface)}
 body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) :is(th,td){padding:11px 13px;border-bottom:1px solid var(--explorer-line);vertical-align:top;font-size:13px;line-height:1.6;color:var(--explorer-ink)}
-body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) thead th{background:var(--explorer-soft);color:var(--explorer-ink);font-size:12px;font-weight:750}
+body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) thead th{position:sticky;top:0;z-index:1;background:var(--explorer-soft);color:var(--explorer-ink);font-size:12px;font-weight:750}
 body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) tbody tr:last-child :is(th,td){border-bottom:0}
 body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) caption{padding:11px 13px;color:var(--explorer-muted);background:var(--explorer-soft);text-align:left;font-size:12px;border-bottom:1px solid var(--explorer-line)}
 body.explorer-unified main :is(.dx-ward-chip,.wardgrid button,.controls button,.controls select,.controls input){box-sizing:border-box;min-height:44px;border:1px solid var(--explorer-line);border-radius:9px;background:var(--explorer-surface);color:var(--explorer-ink);font-size:13px;padding:8px 12px;max-width:100%}
@@ -93,5 +95,6 @@ body.explorer-unified main .data-reference-section{max-width:none}
   body.explorer-unified main :is(.dx-panel,.cm-panel,.panel)[hidden]{display:block!important}
   body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap){overflow:visible;max-height:none}
   body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) table{min-width:0;table-layout:auto}
+  body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) thead th{position:static}
   body.explorer-unified main :is(.dx-table-scroll,.cm-table-scroll,.tablewrap) :is(th,td){white-space:normal;overflow-wrap:anywhere;font-size:10px}
 }

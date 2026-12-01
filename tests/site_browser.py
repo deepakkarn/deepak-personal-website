@@ -81,6 +81,19 @@ def main():
                               route+f" {width}px canonical width {w}")
                         if theme=="light":
                             bounds.append((x,w))
+                        # The overview table must share the same inset as the panel contents.
+                        table_selector = {EXPLORERS[0]: ".dx-panel[data-active='true'] .dx-table-scroll",
+                                          EXPLORERS[1]: "#overview #municipalTable .tablewrap",
+                                          EXPLORERS[2]: "#overview .cm-table-scroll"}[route]
+                        table = page.locator(table_selector).first
+                        if table.count():
+                            table_box = table.bounding_box()
+                            panel = page.locator(selectors[3]).first
+                            inset = panel.evaluate("el => parseFloat(getComputedStyle(el).paddingLeft) + parseFloat(getComputedStyle(el).borderLeftWidth)")
+                            check(table_box is not None and abs(table_box["x"]-boxes[3]["x"]-inset)<=2 and abs(table_box["width"]-(boxes[3]["width"]-2*inset))<=2,
+                                  route+f" {width}px overview table aligned with panel")
+                        else:
+                            check(False,route+" overview table missing")
                         tab = page.locator(selectors[2]).first
                         check(tab.evaluate("el => el.scrollWidth >= el.clientWidth"),route+" scrollable tab rail")
                 check(len(bounds)==3 and all(abs(x-bounds[0][0])<=2 and abs(w-bounds[0][1])<=2 for x,w in bounds),
