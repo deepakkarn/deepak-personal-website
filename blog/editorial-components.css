@@ -21,3 +21,10 @@ html[data-theme="dark"] body.blog-article.editorial-consistent .editorial-source
 html[data-theme="dark"] body.blog-article.editorial-consistent :is(.editorial-reference a,.editorial-source-note a,.editorial-section-index,.ref-no,.contents summary){color:#e0b189}
 @media(max-width:550px){body.blog-article.editorial-consistent .contents ol{columns:1}body.blog-article.editorial-consistent .editorial-reference{grid-template-columns:26px minmax(0,1fr)}}
 @media print{body.blog-article.editorial-consistent .editorial-reference,body.blog-article.editorial-consistent .editorial-source-note{break-inside:avoid;background:#fff;color:#222}body.blog-article.editorial-consistent .editorial-story-toc{display:none}}
+
+/* Inline source anchors: match the existing child-marriage S01–S14 citation style.
+   Keep labels compact and baseline-aligned, with a real in-page link to the source. */
+body.blog-article.editorial-consistent #full-article a.editorial-citation{display:inline-block;font:750 11px/1.6 'DM Sans',sans-serif;color:#956344;text-decoration:underline;text-underline-offset:3px;vertical-align:baseline;white-space:nowrap}
+body.blog-article.editorial-consistent #full-article a.editorial-citation:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+@media screen{html[data-theme="dark"] body.blog-article.editorial-consistent #full-article a.editorial-citation{color:#e0b189}}
+@media print{body.blog-article.editorial-consistent #full-article a.editorial-citation{color:#333!important}}

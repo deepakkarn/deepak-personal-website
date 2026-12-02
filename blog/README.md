@@ -352,3 +352,6 @@ mock likes, print CSS and PDF creation; `--baseline BASE_COMMIT` also captures
 before/after pilot images in `artifacts/editorial/`. This is not production
 verification. Review the PR before merging/deploying; do not publish new
 articles as part of a presentation-only task.
+
+### Inline research citations
+For new articles use compact, underlined Latin source labels S01, S02, etc., matching the existing child-marriage article. In an `editorial-consistent` article load the shared `blog/editorial-components.css?v=20261202-citations1` before the last-loaded article-standard.css. Example: `<a class="editorial-citation" href="#ref1" aria-label="स्रोत 1">S01</a>`. Link to the matching numbered source row, preserve the original external source URL, and use separate space-delimited anchors for multiple citations. Do not use bracketed Devanagari digits for new inline citations. Light, dark and print colors follow the shared citation treatment.

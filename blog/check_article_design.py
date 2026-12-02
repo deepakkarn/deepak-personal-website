@@ -123,7 +123,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check("article-reading-time" in html, note + "missing approximate reading time", failures)
         check('class="discovery-related read-column"' in html, note + "missing related reading", failures)
     if filename in ("vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html", "eutai-palika-dui-nirwachan-kshetra.html", "shreenagar-tin-mudha-ek-khola.html", "rsp-naya-netritwa.html"):
-        check("editorial-components.css?v=20261127-consistency1" in head, note + "missing common editorial components", failures)
+        check("editorial-components.css?v=20261202-citations1" in head, note + "missing common editorial components", failures)
         check('id="full-article"' in html, note + "missing common article anchor", failures)
     if filename == "vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html":
         check(html.count('class="editorial-section-index"') == 13, note + "education section numbering missing", failures)
@@ -137,6 +137,10 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check('property="og:image" content="https://deepakkarn.com/blog/assets/citizen-empowerment-cover.jpg"' in head, note + "citizen empowerment social image missing", failures)
         check((ROOT / "blog/assets/citizen-empowerment-cover.jpg").is_file(), note + "citizen empowerment image asset missing", failures)
         check(len(re.findall(r'id="ref[1-7]"', html)) == 7, note + "seven original source entries required", failures)
+        check("editorial-components.css?v=20261202-citations1" in head, note + "shared citation stylesheet version", failures)
+        for n in range(1, 8):
+            citation = f'<a class="editorial-citation" href="#ref{n}" aria-label="स्रोत {n}">S{n:02d}</a>'
+            check(html.count(citation) == 1, note + f"source S{n:02d} must link to matching reference", failures)
         check('id="loop-left"' in html and 'id="loop-right"' in html, note + "feedback diagram missing", failures)
     if filename == "shiksha-bikas-ko-baliyo-aadhar.html":
         check('src="/blog/assets/education-development-cover.jpg"' in html, note + "education cover missing", failures)
