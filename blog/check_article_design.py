@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "blog" / "posts"
 POST_NAMES = (
+    "nagarik-sashaktikaran.html",
     "shiksha-bikas-ko-baliyo-aadhar.html",
     "balbibah-maile-dekheko-wastawikata.html",
     "bhangaha-population-analysis.html",
@@ -131,6 +132,12 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check(html.count('class="editorial-section-index"') == 13, note + "governance section numbering missing", failures)
     if filename == "shreenagar-tin-mudha-ek-khola.html":
         check('class="contents read-column editorial-story-toc"' in html, note + "photo-story contents missing", failures)
+    if filename == "nagarik-sashaktikaran.html":
+        check('src="/blog/assets/citizen-empowerment-cover.jpg"' in html, note + "citizen empowerment cover missing", failures)
+        check('property="og:image" content="https://deepakkarn.com/blog/assets/citizen-empowerment-cover.jpg"' in head, note + "citizen empowerment social image missing", failures)
+        check((ROOT / "blog/assets/citizen-empowerment-cover.jpg").is_file(), note + "citizen empowerment image asset missing", failures)
+        check(len(re.findall(r'id="ref[1-7]"', html)) == 7, note + "seven original source entries required", failures)
+        check('id="loop-left"' in html and 'id="loop-right"' in html, note + "feedback diagram missing", failures)
     if filename == "shiksha-bikas-ko-baliyo-aadhar.html":
         check('src="/blog/assets/education-development-cover.jpg"' in html, note + "education cover missing", failures)
         check('property="og:image" content="https://deepakkarn.com/blog/assets/education-development-cover.jpg"' in head, note + "education social image missing", failures)

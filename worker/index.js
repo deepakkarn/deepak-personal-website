@@ -132,6 +132,7 @@ async function verifyTurnstile(env, token, request) {
 
 // Email notifications are optional: leave disabled until Resend and Cloudflare secrets are configured.
 const COMMENT_EMAIL_SUBJECTS = {
+  '/blog/posts/nagarik-sashaktikaran.html': 'नागरिक सशक्तीकरण : सुशासन र विकासको एक महत्त्वपूर्ण आधार',
   '/blog/posts/rsp-naya-netritwa.html': 'RSP ले नयाँ नेतृत्व खोज्नुपर्छ',
   '/blog/posts/shreenagar-tin-mudha-ek-khola.html': 'तीनवटा मुढा, एउटा खोला र श्रीनगरका प्रश्नहरू',
   '/blog/posts/vidyalaya-chha-tara-sikne-batawaran-kasto-chha.html': 'विद्यालय छ, तर सिक्ने वातावरण कस्तो छ?',

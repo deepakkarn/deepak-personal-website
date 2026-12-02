@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 FAILURES = []
 PUBLIC = (
+    "blog/posts/nagarik-sashaktikaran.html",
     "blog/posts/shiksha-bikas-ko-baliyo-aadhar.html",
     "blog/posts/balbibah-maile-dekheko-wastawikata.html",
     "index.html", "blog/index.html", "expressions/index.html",

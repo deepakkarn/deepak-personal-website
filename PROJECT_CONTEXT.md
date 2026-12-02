@@ -2,7 +2,7 @@
 
 > Living project handoff for deepakkarn.com. Read this file and inspect the current repository before making changes.
 >
-> Last reviewed: 2026-12-01  
+> Last reviewed: 2026-12-02  
 > Repository: https://github.com/deepakkarn/deepak-personal-website  
 > Default branch: `main`  
 > Latest revision: follow the current `main` branch (do not rely on a stale pinned SHA)
@@ -32,7 +32,7 @@ The former `context.md`'s mandatory requirements are preserved in this file: one
 - Every published article must provide the shared **PDF / प्रिन्ट** action using `/blog/share.js` and `/blog/share.css`; A4 print styles live in the last-loaded `/blog/article-standard.css`. PDFs must include complete article text, figures and sources. Population article PDF links to the standalone nine-tab explorer instead of embedding its tables. Do not create separate page-level print handlers or a homepage-only PDF button.
 - Automated static regression guard: run `python3 blog/check_article_design.py` from the repository root whenever changing any published post or its stylesheet. This command is documented in `blog/README.md`; it is a source validation aid, not a substitute for real responsive/browser screenshots.
 - QA viewport matrix: **320, 375, 390, 430, 768, 1024, 1440px**, check full-page horizontal overflow, equal horizontal gutters, centered content, legible headings and chart labels, image cropping, share/comments, links, table scrolling, contrast and keyboard navigation. Preserve content and references.
-- Current regression status is maintained in section 12. The seven published posts and shared template are covered by the static design guard. **Live Cloudflare and real-device screenshot verification remain outstanding; never infer them from local Chromium or a GitHub commit.**
+- Current regression status is maintained in section 12. The eight published posts and shared template are covered by the static design guard. **Live Cloudflare and real-device screenshot verification remain outstanding; never infer them from local Chromium or a GitHub commit.**
 
 **Canonical instructions:** `blog/README.md` + `blog/article-standard.css` + `blog/posts/_template.html`. Read these and inspect existing posts BEFORE editing, even for small fixes. No standalone reinvention of the article format.
 
@@ -121,7 +121,7 @@ Homepage-specific layout belongs in `home-editorial.css`; bilingual content and 
 
 ## 6. Blog and editorial features
 
-- Public Blog at `/blog/`; canonical inventory in `blog/posts.js`. Seven published articles currently: education opinion, child marriage, population, school learning environment, two constituencies, Shreenagar field story, RSP opinion. Do not treat drafts as published or publish without explicit authorization.
+- Public Blog at `/blog/`; canonical inventory in `blog/posts.js`. Eight published articles currently: citizen empowerment (research-informed opinion), education opinion, child marriage, population, school learning environment, two constituencies, Shreenagar field story, RSP opinion. Do not treat drafts as published or publish without explicit authorization.
 - Each listing entry includes URL, date, bilingual title/category/excerpt, actual cover image, `kind`, and `readingMinutes` (approximately 180 words/minute). Filters: All, Community Notes, Opinion, Research, Social analysis; URL parameter `category` retains selection. Current counts are derived from the inventory, not a hard-coded rule.
 - Every published article has a reading-time label and two relevant related-reading links. Preserve Nepali article text, source links, figures and author-approved thumbnails. No invented data, references or translation of article bodies.
 - Research articles use numbered headings, appropriate contents navigation, source rows, citations and responsive tables/charts. Short opinions remain concise; Shreenagar keeps its photo-story layout and clearly historical Community Note. Detailed interactive datasets belong in standalone Explorers, linked from relevant articles.
@@ -129,7 +129,7 @@ Homepage-specific layout belongs in `home-editorial.css`; bilingual content and 
 - Cover images must work in the Blog listing, article cover and Open Graph/Twitter preview. Verify repository image bytes and metadata; test live deployment and social scrape separately. Do not substitute images or ask for re-upload without first checking available transfer methods.
 - Preserve shared Share/PDF, likes, comments, moderation, analytics, clean article URLs and portal behavior; inspect relevant implementation before changing it.
 
-## 6B. Editorial Reading Design System (review branch, 2026-12-01)
+## 6B. Editorial Reading Design System (merged into main, 2026-12-02)
 
 Purpose: improve scanning and reading hierarchy without changing the author's
 words, meaning, facts, references, publication dates, titles, URLs, original
@@ -165,8 +165,7 @@ Review mobile/desktop, both themes, zoom/keyboard/accessibility as available,
 and actual print/PDF output. Do not equate smoke tests with accessibility
 certification or verified live deployment.
 
-Review branch policy for this iteration: **no merge or production deployment
-without author approval.** Education pilot commit b09a24f passed the existing
+Editorial review PR #3 was approved and merged into main on 2026-12-02 (a772f5c). Future changes must follow the author's applicable authorization. Education pilot commit b09a24f passed the existing
 GitHub Actions regression suite (46661946464). Subsequent article edits were
 verified by exact reversal of permitted presentation changes. Dedicated
 browser/print checks and screenshots are included in the branch; their
@@ -322,3 +321,5 @@ When returning to the project:
 - 2026-12-01 (review branch): Existing static content-integrity, Blog, Data and Expression API checks passed in run 46662649016; previous complete standard regression passed for all seven article updates (46662135139). Neutralized legacy automatic strong-only background rules on plain paragraphs so inline emphasis never creates an unintended card; browser checks no longer require future articles to contain highlights. Final branch regression and live production verification remain separate.
 
 - 2026-12-01 (review branch verification): Final implementation commit `874dcdce321584f0cc102addd78b217c3139564c` passed both static and browser jobs in [GitHub Actions run 46662917991](https://github.com/deepakkarn/deepak-personal-website/actions/runs/46662917991). All 84 editorial article/viewport/theme checks passed (seven articles × six viewport widths × two themes), along with the existing site smoke suite, exact formatting-only integrity comparison, actual theme switching/reload persistence, selected block contrast and overflow checks, mock Like/Unlike, Share menu, back-to-top and PDF control. Chromium produced both education and population PDFs without background graphics; print DOM text was preserved and selected blocks remained visible with dark print text. Before/after education screenshots at 390/1440px in both themes and two PDFs are in the `editorial-browser-evidence` artifact (https://github.com/deepakkarn/deepak-personal-website/actions/runs/46662917991/artifacts/15496011638). No manual real-device/assistive-technology audit, external link audit, 200% browser text zoom audit, manual visual PDF pagination review, or live production verification is claimed. External requests were blocked during tests; likes were mocked, not written to production. Draft PR #3 awaits author review. This verification record is documentation-only and does not modify the tested implementation.
+
+- 2026-12-02: Published the author-supplied article “नागरिक सशक्तीकरण : सुशासन र विकासको एक महत्त्वपूर्ण आधार” as a research-informed Opinion / Governance post at /blog/posts/nagarik-sashaktikaran.html (clean Cloudflare URL /blog/posts/nagarik-sashaktikaran). Source wording, ordering, all seven reference entries and their URLs, conceptual model and qualifications preserved, except 5 instances of the previously authorized भंगाहा → भंगहा spelling normalization. Adapted supplied emphasis to the shared semantic components and added a contents list and two related reading links. Original 1536×864 cover composition preserved and JPEG optimized to 240,798 bytes (verified Git blob 2b087b206f7c3fd676169e6dba912499da7aec06); the same image is used for article, listing, homepage and social metadata. Newest-first registry, cache versions, comment notification title and regression coverage updated. No existing article body or dataset changed. Source preservation checked before commit; CI, production rendering and external sources not independently verified in this publishing task.

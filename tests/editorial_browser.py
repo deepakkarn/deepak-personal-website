@@ -130,7 +130,7 @@ def main():
             require(page.evaluate("window.__printCalled===true"),"PDF control calls native print")
             # Real Chromium-generated PDFs without background graphics, in dark preference.
             page.set_viewport_size({"width":1440,"height":900})
-            for route in (PILOT,"/blog/posts/bhangaha-population-analysis.html"):
+            for route in (PILOT,"/blog/posts/bhangaha-population-analysis.html","/blog/posts/nagarik-sashaktikaran.html"):
                 visit(page,route)
                 theme(page,"dark")
                 page.evaluate("document.querySelectorAll('main img').forEach(i=>i.loading='eager')")

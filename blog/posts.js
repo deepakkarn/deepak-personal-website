@@ -15,6 +15,26 @@
  */
 window.DK_BLOG_POSTS = [
   {
+    "url": "posts/nagarik-sashaktikaran.html",
+    "kind": "opinion",
+    "readingMinutes": 8,
+    "date": "2026-12-02",
+    "image": "assets/citizen-empowerment-cover.jpg",
+    "category": {
+      "ne": "विचार · सुशासन",
+      "en": "Opinion · Governance"
+    },
+    "title": {
+      "ne": "नागरिक सशक्तीकरण : सुशासन र विकासको एक महत्त्वपूर्ण आधार",
+      "en": "Citizen empowerment: an important foundation for good governance and development"
+    },
+    "excerpt": {
+      "ne": "नागरिक सशक्तीकरण, सामूहिक नागरिक पहल, सार्वजनिक जवाफदेहिता र उत्तरदायी स्थानीय शासनबारे अनुसन्धानमा आधारित विचार।",
+      "en": "A research-informed opinion on citizen empowerment, collective civic action, public accountability and responsive local governance."
+    }
+  },
+
+  {
     "url": "posts/shiksha-bikas-ko-baliyo-aadhar.html",
     kind: 'opinion',
     readingMinutes: 2,

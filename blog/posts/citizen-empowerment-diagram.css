@@ -1,0 +1,54 @@
+
+/* Civic empowerment conceptual diagram only. Article geometry is inherited. */
+body.citizen-empowerment-article #full-article .civic-model-figure {
+  --civic-bg:#f7f5ef;--civic-line:#d5ddd6;--civic-green:#e7f0eb;--civic-green-ink:#244b40;--civic-blue:#e7edf5;--civic-blue-ink:#364f6c;--civic-arrow:#62847c;
+  box-sizing:border-box;width:100%;margin:30px 0 36px;padding:22px 16px;border:1px solid var(--civic-line);border-radius:12px;background:var(--civic-bg);color:var(--blog-ink)
+}
+body.citizen-empowerment-article #full-article .civic-model-figure h3{text-align:center;margin:0 0 4px;font-size:clamp(18px,2vw,23px);line-height:1.6}
+body.citizen-empowerment-article #full-article .civic-model-figure .subtitle{font-size:13px;text-align:center;color:var(--blog-muted);margin:0 0 22px}
+.citizen-empowerment-article .civic-model-figure .model{position:relative;padding:0 19px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;isolation:isolate;min-width:0}
+.citizen-empowerment-article .civic-model-figure .node{border:1px solid #91aaa0;border-radius:10px;padding:14px 9px;text-align:center;line-height:1.5;background:var(--civic-green);color:var(--civic-green-ink);min-width:0;display:flex;flex-direction:column;justify-content:center;z-index:1;overflow-wrap:break-word}
+.citizen-empowerment-article .civic-model-figure .node b{font-size:16px;line-height:1.55;color:inherit}
+.citizen-empowerment-article .civic-model-figure .node .en{font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.45;margin:4px 0 8px;color:inherit}
+.citizen-empowerment-article .civic-model-figure .node .desc{font-size:13px;line-height:1.65;color:inherit}
+.citizen-empowerment-article .civic-model-figure .institution{background:var(--civic-blue);border-color:#9aadc3;color:var(--civic-blue-ink)}
+.citizen-empowerment-article .civic-model-figure .full{grid-column:1/-1;width:82%;justify-self:center}
+.citizen-empowerment-article .civic-model-figure .arrow{height:32px;display:flex;align-items:center;justify-content:center;position:relative}
+.citizen-empowerment-article .civic-model-figure .arrow::before{content:'';position:absolute;height:21px;top:0;border-left:2px dashed var(--civic-arrow)}
+.citizen-empowerment-article .civic-model-figure .arrow::after{content:'';width:8px;height:8px;border-right:2px solid var(--civic-arrow);border-bottom:2px solid var(--civic-arrow);transform:rotate(45deg);position:absolute;top:15px}
+.citizen-empowerment-article .civic-model-figure .arrow.full{width:100%}
+.citizen-empowerment-article .civic-model-figure .action-row{grid-row:3}
+.citizen-empowerment-article .civic-model-figure .left-action{grid-column:1}
+.citizen-empowerment-article .civic-model-figure .right-action{grid-column:2}
+.citizen-empowerment-article .civic-model-figure .interaction{position:absolute;left:50%;top:0;width:24px;transform:translateX(-50%);height:100%;display:grid;place-items:center;z-index:2;pointer-events:none}
+.citizen-empowerment-article .civic-model-figure .interaction span{color:var(--civic-arrow);font:700 24px/1 system-ui;background:var(--civic-bg)}
+.citizen-empowerment-article .civic-model-figure .join{grid-column:1/-1;height:42px;position:relative}
+.citizen-empowerment-article .civic-model-figure .join::before{content:'';position:absolute;left:calc(25% - 6px);right:calc(25% - 6px);height:15px;top:0;border:2px dashed var(--civic-arrow);border-top:0}
+.citizen-empowerment-article .civic-model-figure .join::after{content:'';position:absolute;left:50%;height:20px;top:15px;border-left:2px dashed var(--civic-arrow)}
+.citizen-empowerment-article .civic-model-figure .join i{position:absolute;left:calc(50% - 4px);top:27px;width:9px;height:9px;border-right:2px solid var(--civic-arrow);border-bottom:2px solid var(--civic-arrow);transform:rotate(45deg)}
+.citizen-empowerment-article .civic-model-figure .development{background:#31594e;color:#fff;border-color:#31594e}
+.citizen-empowerment-article .civic-model-figure .feedback{position:absolute;inset:0;pointer-events:none;z-index:0;width:100%;height:100%;overflow:visible}
+.citizen-empowerment-article .civic-model-figure .feedback path[id^="loop-"]{stroke:var(--civic-arrow)}
+.citizen-empowerment-article .civic-model-figure .feedback marker path{fill:var(--civic-arrow)}
+body.citizen-empowerment-article #full-article .civic-model-figure .legend{margin:16px 0 12px;font-size:13px;color:var(--blog-muted);line-height:1.75}
+body.citizen-empowerment-article #full-article .civic-model-figure figcaption{border-top:1px solid var(--civic-line);padding-top:12px;font-size:13px;line-height:1.75;color:var(--blog-muted)}
+body.citizen-empowerment-article #full-article .references{border-top:1px solid var(--line);margin-top:36px}
+body.citizen-empowerment-article #full-article .references ol{list-style:none;padding:0;margin:0}
+body.citizen-empowerment-article #full-article .references li{margin:0}
+@media screen{html[data-theme="dark"] body.citizen-empowerment-article #full-article .civic-model-figure{--civic-bg:#26322d;--civic-line:#526157;--civic-green:#304b40;--civic-green-ink:#e2f1e6;--civic-blue:#304357;--civic-blue-ink:#e1ebf6;--civic-arrow:#a9c2b4}}
+@media(max-width:600px){
+  body.citizen-empowerment-article #full-article .civic-model-figure{padding:16px 5px}
+  .citizen-empowerment-article .civic-model-figure .model{padding:0 11px;column-gap:18px}
+  .citizen-empowerment-article .civic-model-figure .node{padding:11px 5px}
+  .citizen-empowerment-article .civic-model-figure .node b{font-size:13px}
+  .citizen-empowerment-article .civic-model-figure .node .en{font-size:11px}
+  .citizen-empowerment-article .civic-model-figure .node .desc{font-size:12px}
+  .citizen-empowerment-article .civic-model-figure .full{width:84%}
+  .citizen-empowerment-article .civic-model-figure .interaction{width:18px}
+  .citizen-empowerment-article .civic-model-figure .interaction span{font-size:18px}
+  body.citizen-empowerment-article #full-article .civic-model-figure :is(figcaption,.legend){padding-inline:8px}
+}
+@media print{
+  body.citizen-empowerment-article #full-article .civic-model-figure{--civic-bg:#fff;--civic-green:#fff;--civic-blue:#fff;--civic-green-ink:#222;--civic-blue-ink:#222;--civic-arrow:#526b5c;--civic-line:#bbb;background:#fff!important;break-inside:avoid-page}
+  .citizen-empowerment-article .civic-model-figure .development{background:#fff!important;color:#222!important}
+}

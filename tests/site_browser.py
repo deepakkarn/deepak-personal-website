@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://127.0.0.1:8765"
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
 CORE = ("/", "/blog/", "/data/", "/expressions/")
-SLUGS = ("shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
+SLUGS = ("nagarik-sashaktikaran", "shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
 EXPLORERS = ("/data/population/", "/data/elections/", "/data/child-marriage/")
 errors = []
 
@@ -105,6 +105,12 @@ def main():
                     layout(page,route,width,"light")
                     if route.startswith("/blog/posts/"):
                         check(page.locator(".article-reading-time").count()==1, route+" reading time")
+                        if route.endswith("/nagarik-sashaktikaran.html"):
+                            page.wait_for_function("document.querySelector('.longform-cover img').naturalWidth===1536")
+                            check(page.locator(".civic-model-figure .node").count()==7, "all conceptual diagram nodes")
+                            page.wait_for_function("Boolean(document.querySelector('#loop-left').getAttribute('d') && document.querySelector('#loop-right').getAttribute('d'))")
+                            check(page.locator(".references .editorial-reference").count()==7, "seven source entries")
+                            check(page.locator(".civic-model-figure").evaluate("e=>e.scrollWidth<=e.clientWidth+2"), "diagram fits reading column")
                         check(page.locator(".discovery-related a").count()==2, route+" related links")
                         check(page.locator(".site-header .desktop-nav a[data-i18n='navBlog'][aria-current]").count()==1,route+" active Blog")
                     else:
@@ -182,14 +188,14 @@ def main():
             context.unroute("**/expressions/entries.js?*")
 
             visit(page,"/blog/")
-            for kind,count in (("all",7),("community",1),("opinion",2),("research",1),("analysis",3)):
+            for kind,count in (("all",8),("community",1),("opinion",3),("research",1),("analysis",3)):
                 page.locator("#blog-filters [data-kind='"+kind+"']").click()
                 check(page.locator(".blog-card").count()==count,"Blog filter "+kind)
                 check(page.locator("#blog-filters [data-kind='"+kind+"']").get_attribute("aria-pressed")=="true","Blog active filter "+kind)
             page.locator("#blog-filters [data-kind='all']").click()
             page.evaluate("document.querySelectorAll('.blog-card-cover').forEach(i=>i.loading='eager')")
             page.wait_for_function("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.complete)")
-            check(page.locator(".blog-card-cover").count()==7,"seven article covers")
+            check(page.locator(".blog-card-cover").count()==8,"eight article covers")
             check(page.evaluate("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.naturalWidth>0)"),"all listing covers load")
             page.locator("#language-toggle").click()
             check("All articles" in page.locator("#blog-filters").inner_text(),"English filter labels")
