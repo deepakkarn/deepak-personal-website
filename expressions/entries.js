@@ -5,6 +5,12 @@
    Add new entries first; never invent content, dates or translations. */
 window.DK_EXPRESSIONS = [
   {
+    "id": "uddeshya-ra-yatra",
+    "language": "ne",
+    "category": "thoughts",
+    "text": "हरेक यात्रा पूर्ण नक्साबाट सुरु हुँदैन। कहिलेकाहीँ स्पष्ट उद्देश्य लिएर हिँड्दा अनुभव र सिकाइसँगै योजना पनि सुध्रिँदै जान्छ।\n\nउद्देश्य स्पष्ट हुनु र त्यससम्म पुग्ने बाटो निश्चित हुनु एउटै कुरा होइन।"
+  },
+  {
     "id": "kavi-aur-kavita",
     "language": "hi",
     "category": "poetry",
