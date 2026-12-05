@@ -181,6 +181,17 @@ def main() -> int:
     site_css = read("styles.css")
     blog_css = read("blog/blog.css")
     listing = read("blog/index.html")
+    for tag in (
+        'property="og:image" content="https://deepakkarn.com/blog/social-preview.png"',
+        'property="og:image:width" content="1200"',
+        'property="og:image:height" content="630"',
+        'property="og:url" content="https://deepakkarn.com/blog/"',
+        'name="twitter:card" content="summary_large_image"',
+        'name="twitter:image" content="https://deepakkarn.com/blog/social-preview.png"',
+        'rel="canonical" href="https://deepakkarn.com/blog/"',
+    ):
+        check(tag in listing, "Blog landing social preview metadata missing: " + tag, failures)
+
     home = read("index.html")
     # ONE 1100px outer grid governs homepage, Blog listing, mastheads,
     # covers, headers and footers. Reading text remains 790px, left-aligned
