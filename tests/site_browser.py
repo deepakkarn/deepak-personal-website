@@ -193,14 +193,14 @@ def main():
             context.unroute("**/expressions/entries.js?*")
 
             visit(page,"/blog/")
-            for kind,count in (("all",8),("community",1),("opinion",3),("research",1),("analysis",3)):
+            for kind,count in (("all",9),("community",1),("opinion",3),("research",1),("analysis",3),("conference",1)):
                 page.locator("#blog-filters [data-kind='"+kind+"']").click()
                 check(page.locator(".blog-card").count()==count,"Blog filter "+kind)
                 check(page.locator("#blog-filters [data-kind='"+kind+"']").get_attribute("aria-pressed")=="true","Blog active filter "+kind)
             page.locator("#blog-filters [data-kind='all']").click()
             page.evaluate("document.querySelectorAll('.blog-card-cover').forEach(i=>i.loading='eager')")
             page.wait_for_function("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.complete)")
-            check(page.locator(".blog-card-cover").count()==8,"eight article covers")
+            check(page.locator(".blog-card-cover").count()==9,"nine article covers")
             check(page.evaluate("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.naturalWidth>0)"),"all listing covers load")
             page.locator("#language-toggle").click()
             check("All articles" in page.locator("#blog-filters").inner_text(),"English filter labels")

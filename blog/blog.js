@@ -25,8 +25,8 @@ const mobile = document.getElementById('mobile-nav');
 const list = document.getElementById('blog-list');
 const empty = document.getElementById('blog-empty');
 
-const labels={ne:{all:'सबै लेख',community:'स्थानीय अनुभव',opinion:'विचार',research:'अनुसन्धान',analysis:'सामाजिक विश्लेषण'},en:{all:'All articles',community:'Community Notes',opinion:'Opinion',research:'Research',analysis:'Social analysis'}};
-const filterOrder=['all','community','opinion','research','analysis'];
+const labels={ne:{all:'सबै लेख',community:'स्थानीय अनुभव',opinion:'विचार',research:'अनुसन्धान',analysis:'सामाजिक विश्लेषण',conference:'सम्मेलन विशेष'},en:{all:'All articles',community:'Community Notes',opinion:'Opinion',research:'Research',analysis:'Social analysis',conference:'Conference Recap'}};
+const filterOrder=['all','community','opinion','research','analysis','conference'];
 let activeKind=new URLSearchParams(location.search).get('category')||'all';if(!filterOrder.includes(activeKind))activeKind='all';
 function drawFilters(lang,posts){const root=document.getElementById('blog-filters');if(!root)return;root.setAttribute('aria-label',lang==='ne'?'लेखको प्रकार':'Article category');const focusKey=root.contains(document.activeElement)?document.activeElement.dataset.kind:null;root.replaceChildren();for(const kind of filterOrder){const b=document.createElement('button');b.type='button';b.dataset.kind=kind;b.setAttribute('aria-pressed',String(activeKind===kind));const count=kind==='all'?posts.length:posts.filter(p=>p.kind===kind).length;b.textContent=labels[lang][kind]+' ('+new Intl.NumberFormat(lang==='ne'?'ne-NP':'en-GB').format(count)+')';b.addEventListener('click',()=>{activeKind=kind;const url=new URL(location.href);if(kind==='all')url.searchParams.delete('category');else url.searchParams.set('category',kind);history.replaceState(null,'',url);renderPosts(lang)});root.append(b);if(focusKey===kind)b.focus({preventScroll:true})}}
 function renderPosts(lang) {

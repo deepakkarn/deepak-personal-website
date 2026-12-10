@@ -1,0 +1,46 @@
+/* Scoped to the conference recap; shared article layout and theme remain canonical. */
+body.summit-article #full-article{--nis-surface:#f3efe6;--nis-border:#ded7ca;--nis-accent:#8c7138}
+html[data-theme="dark"] body.summit-article #full-article{--nis-surface:#293330;--nis-border:#526057;--nis-accent:#e0c48e}
+body.summit-article #full-article :is(.section,.session,.speaker,.editorial-reference){scroll-margin-top:125px;min-width:0}
+body.summit-article #full-article :is(.section+.section,.session+.session){border-top:1px solid var(--nis-border);margin-top:32px}
+body.summit-article #full-article .toc{border:1px solid var(--nis-border);padding:18px 22px;border-radius:9px;margin:24px 0;overflow-wrap:anywhere}
+body.summit-article #full-article .toc h3{margin:0 0 10px}
+body.summit-article #full-article .toc ol{padding-left:23px;margin:0}
+body.summit-article #full-article .toc ul{padding-left:18px;margin:4px 0 10px}
+body.summit-article #full-article .toc li{font-size:14px;line-height:1.9}
+body.summit-article #full-article .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+body.summit-article #full-article #sec6 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.summit-article #full-article .metrics>div{min-width:0;background:var(--nis-surface);border:1px solid var(--nis-border);padding:14px;border-radius:8px;overflow-wrap:anywhere}
+body.summit-article #full-article .metrics strong{display:block;font-size:clamp(23px,4vw,35px);line-height:1.4}
+body.summit-article #full-article .metrics span{display:block;font-size:14px;line-height:1.7;color:var(--blog-muted);margin-top:5px}
+body.summit-article #full-article .speaker{padding:12px 0;border-bottom:1px solid var(--nis-border)}
+body.summit-article #full-article .speaker:last-child{border-bottom:0}
+body.summit-article #full-article .speaker :is(h3,h4){margin:10px 0 5px}
+body.summit-article #full-article :is(.role,.source,.note,.english){color:var(--blog-muted);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+body.summit-article #full-article .source a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+body.summit-article #full-article .note{border-left:2px solid var(--nis-accent);padding-left:12px}
+body.summit-article #full-article .day{font-size:13px;letter-spacing:.06em;font-weight:700;color:var(--nis-accent)}
+body.summit-article #full-article .idea{margin:20px 0;padding:18px;background:var(--nis-surface);border:1px solid var(--nis-border);border-radius:9px;overflow-wrap:anywhere}
+body.summit-article #full-article .idea h4{margin:8px 0 13px}
+body.summit-article #full-article :is(.compare,.hamlabels){display:flex;justify-content:space-between;align-items:center;gap:10px}
+body.summit-article #full-article :is(.compare,.hamlabels)>*{min-width:0}
+body.summit-article #full-article :is(.compare,.hamlabels) strong{font-size:clamp(23px,4vw,34px)}
+body.summit-article #full-article .hamlabels small{display:block;font-size:13px;color:var(--blog-muted)}
+body.summit-article #full-article .hamlabels>div:last-child{text-align:right}
+body.summit-article #full-article .ham{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:12px 0}
+body.summit-article #full-article .ham span:first-child{width:40%;background:#526d86}
+body.summit-article #full-article .ham span:last-child{width:60%;background:#bea66e}
+body.summit-article #full-article .road{display:block;width:100%;height:auto;background:#f3efe6;border-radius:5px}
+body.summit-article #full-article .roadlabels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;text-align:center;gap:6px}
+body.summit-article #full-article details{border:1px solid var(--nis-border);border-radius:7px;padding:10px 14px;margin:12px 0}
+body.summit-article #full-article summary{cursor:pointer;color:var(--blog-accent);font-size:15px}
+body.summit-article #full-article .tablewrap{max-width:100%;overflow-x:auto}
+body.summit-article #full-article .tablewrap table{width:100%;border-collapse:collapse;font-size:14px}
+body.summit-article #full-article .tablewrap :is(th,td){padding:8px;text-align:left;border-bottom:1px solid var(--nis-border)}
+body.summit-article #full-article .tablewrap th{background:var(--nis-surface)}
+body.summit-article #full-article .tablewrap :is(th,td):last-child{text-align:right;white-space:nowrap}
+body.summit-article #full-article .agreement{padding:12px 0;border-bottom:1px solid var(--nis-border)}
+body.summit-article #full-article .refs{padding:0;margin:0;list-style:none}
+body.summit-article #full-article :is(a,summary,[tabindex]):focus-visible{outline:2px solid var(--blog-accent);outline-offset:3px}
+@media(max-width:550px){body.summit-article #full-article .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body.summit-article #full-article :is(.idea,.toc){padding:14px}body.summit-article #full-article .metrics>div{padding:11px}body.summit-article #full-article .roadlabels{font-size:11px}}
+@media print{body.summit-article #full-article{--nis-surface:#f5f2eb;--nis-border:#bdb8ae;--nis-accent:#645126}body.summit-article #full-article .toc{display:none}body.summit-article #full-article :is(.idea,.metrics>div,.agreement){break-inside:avoid}body.summit-article #full-article .tablewrap{overflow:visible}body.summit-article #full-article details::details-content{content-visibility:visible!important;display:block!important}}

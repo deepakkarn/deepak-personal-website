@@ -15,6 +15,26 @@
  */
 window.DK_BLOG_POSTS = [
   {
+    "url": "posts/nepal-infrastructure-summit-2026.html",
+    "kind": "conference",
+    "readingMinutes": 16,
+    "date": "2026-12-10",
+    "image": "assets/nepal-infrastructure-summit-2026-cover.jpg",
+    "category": {
+      "ne": "सम्मेलन विशेष",
+      "en": "Conference Recap"
+    },
+    "title": {
+      "ne": "नेपाल पूर्वाधार सम्मेलन २०२६ : के बहस भयो, कसले के भने?",
+      "en": "Nepal Infrastructure Summit 2026: what was discussed, and who said what?"
+    },
+    "excerpt": {
+      "ne": "दुई दिनका प्रमुख छलफल, वक्ताहरूका विचार, विकासका नयाँ सम्भावना र महत्त्वपूर्ण प्रस्तावहरूको एकीकृत अभिलेख।",
+      "en": "A consolidated recap of two days of discussion, speakers’ key ideas, development opportunities and significant proposals."
+    }
+  },
+
+  {
     "url": "posts/nagarik-sashaktikaran.html",
     "kind": "opinion",
     "readingMinutes": 8,

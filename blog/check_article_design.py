@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "blog" / "posts"
 POST_NAMES = (
+    "nepal-infrastructure-summit-2026.html",
     "nagarik-sashaktikaran.html",
     "shiksha-bikas-ko-baliyo-aadhar.html",
     "balbibah-maile-dekheko-wastawikata.html",
@@ -408,7 +409,7 @@ def main() -> int:
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
                   path + ": missing bilingual navigation key " + key, failures)
     check("script.js?v=20261201-expressions1" in read("index.html") and
-          "blog.js?v=20261201-expressions1" in read("blog/index.html"),
+          "blog.js?v=20261210-summit1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     for filename in POST_NAMES:
