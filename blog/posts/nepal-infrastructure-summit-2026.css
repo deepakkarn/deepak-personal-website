@@ -9,7 +9,7 @@ body.summit-article #full-article .toc ol{padding-left:23px;margin:0}
 body.summit-article #full-article .toc ul{padding-left:18px;margin:4px 0 10px}
 body.summit-article #full-article .toc li{font-size:14px;line-height:1.9}
 body.summit-article #full-article .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-body.summit-article #full-article #sec6 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.summit-article #full-article #outcomes .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.summit-article #full-article .metrics>div{min-width:0;background:var(--nis-surface);border:1px solid var(--nis-border);padding:14px;border-radius:8px;overflow-wrap:anywhere}
 body.summit-article #full-article .metrics strong{display:block;font-size:clamp(23px,4vw,35px);line-height:1.4}
 body.summit-article #full-article .metrics span{display:block;font-size:14px;line-height:1.7;color:var(--blog-muted);margin-top:5px}
