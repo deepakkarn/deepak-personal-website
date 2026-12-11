@@ -35,6 +35,25 @@ def layout(page, route, width, theme):
     if route == "/blog/":
         page.wait_for_selector(".blog-card", state="attached")
     page.evaluate("document.documentElement.dataset.theme = " + repr(theme))
+    if route == "/blog/":
+        # Compare actual text positions, not just container alignment.
+        for lang in ("ne", "en"):
+            if page.locator("html").get_attribute("lang") != lang:
+                page.locator("#language-toggle").click()
+            rows = page.evaluate("""() => Array.from(document.querySelectorAll('.blog-card')).map(card => {
+                const meta = card.querySelector('.blog-card-meta');
+                const first = meta.firstElementChild;
+                const title = card.querySelector('h3');
+                return {
+                    offset: Math.abs(first.getBoundingClientRect().left - title.getBoundingClientRect().left),
+                    overflow: meta.scrollWidth - meta.clientWidth,
+                    featured: card.classList.contains('blog-card--featured')
+                };
+            })""")
+            check(bool(rows) and all(row["offset"] <= 2 and row["overflow"] <= 2 for row in rows),
+                  f"Blog metadata alignment {width}px {theme} {lang}: {rows}")
+        if page.locator("html").get_attribute("lang") != "ne":
+            page.locator("#language-toggle").click()
     dims = page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
     check(dims["scroll"] <= dims["client"] + 2, f"{route} {width}px {theme} overflow {dims}")
     check(page.locator(".desktop-nav a").count() == 7 and page.locator("#mobile-nav a").count() == 7, route + " seven links in both menus")

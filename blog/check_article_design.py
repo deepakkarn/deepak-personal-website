@@ -25,7 +25,7 @@ POST_NAMES = (
     "rsp-naya-netritwa.html",
 )
 VERSION = "20261201-editorial-reading1"
-BLOG_LISTING_VERSION = "20261126-site-grid2"
+BLOG_LISTING_VERSION = "20261211-card-meta1"
 EDITORIAL_VERSION = "20261201-expressions1"
 ARTICLE_HEADER_VERSION = "20261201-expressions1"
 THEME_SCRIPT_VERSION = "20261126-theme1"
@@ -230,6 +230,9 @@ def main() -> int:
           "A4 print gutter contract changed", failures)
     check(("blog.css?v=" + BLOG_LISTING_VERSION) in listing,
           "Blog listing still using stale site-grid CSS", failures)
+    check("justify-content:flex-start;text-align:left;min-width:0" in blog_css and
+          ".blog-card--featured .blog-card-meta{align-self:stretch;" in blog_css,
+          "Blog card metadata must stay left-aligned on mobile, including featured cards", failures)
     check(("styles.css?v=" + EDITORIAL_VERSION) in listing and
           ("styles.css?v=" + EDITORIAL_VERSION) in home,
           "homepage/Blog common stylesheet cache key is outdated", failures)
