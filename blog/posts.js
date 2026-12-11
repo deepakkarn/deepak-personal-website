@@ -18,8 +18,8 @@ window.DK_BLOG_POSTS = [
     "url": "posts/nepal-infrastructure-summit-2026.html",
     "kind": "conference",
     "readingMinutes": 9,
-    "date": "2026-12-10",
-    "image": "assets/nepal-infrastructure-summit-2026-cover.jpg",
+    "date": "2026-12-11",
+    "image": "assets/nepal-infrastructure-summit-2026-cover-dec11.jpg",
     "category": {
       "ne": "सम्मेलन विशेष",
       "en": "Conference Recap"
