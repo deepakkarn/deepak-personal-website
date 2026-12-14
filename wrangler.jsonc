@@ -16,6 +16,11 @@
       "binding": "BLOG_DB",
       "database_name": "deepakkarn-blog",
       "database_id": "88cb1855-2b0b-4d56-8308-2d630c13b9cd"
+    },
+    {
+      "binding": "SURVEY_DB",
+      "database_name": "deepakkarn-survey",
+      "database_id": "3c26c85d-a7ae-4314-85ca-e949525a097e"
     }
   ],
   "keep_vars": true

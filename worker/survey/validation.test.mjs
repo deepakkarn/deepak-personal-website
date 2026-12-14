@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const schema=JSON.parse(readFileSync(new URL('../../survey/bhangaha/questions.json',import.meta.url)));
+const source=readFileSync(new URL('./routes.js',import.meta.url),'utf8');
+const {validateAnswers,surveyApi}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+test('question IDs unique',()=>assert.equal(new Set(schema.questions.map(q=>q.id)).size,schema.questions.length));
+test('valid conditional answers',()=>assert.ok(validateAnswers(schema,{A01:'6',C01:['education','health'],C02:'education',C03:'health',D01:['o1'],D03:['o1']})));
+test('unknown question rejected',()=>assert.equal(validateAnswers(schema,{unknown:'x'}),null));
+test('hidden answer rejected',()=>assert.equal(validateAnswers(schema,{D01:['o1']}),null));
+test('invalid priority rejected',()=>assert.equal(validateAnswers(schema,{C01:['education'],C02:'health'}),null));
+test('duplicate ranked priority rejected',()=>assert.equal(validateAnswers(schema,{C01:['education','health'],C02:'education',C03:'education'}),null));
+test('too many selections rejected',()=>assert.equal(validateAnswers(schema,{C01:['education','health','roads','water','jobs','digital']}),null));
+test('exclusive option rejected in combination',()=>assert.equal(validateAnswers(schema,{C01:['education','unknown']}),null));
+test('duplicate choices rejected',()=>assert.equal(validateAnswers(schema,{C01:['education','education']}),null));
+test('oversized text rejected',()=>assert.equal(validateAnswers(schema,{J02:'x'.repeat(501)}),null));
+test('empty response rejected',()=>assert.equal(validateAnswers(schema,{}),null));
+test('draft API refuses writes',async()=>{const env={SURVEY_DB:{prepare:()=>({bind:()=>({first:async()=>({status:'draft',version_id:null})})})}};const req=new Request('https://example.test/api/survey/bhangaha/submit',{method:'POST'});const res=await surveyApi(req,env,new URL(req.url),{json:(body,status=200)=>new Response(JSON.stringify(body),{status})});assert.equal(res.status,409)});
+test('missing database fails closed',async()=>{const req=new Request('https://example.test/api/survey/bhangaha');const res=await surveyApi(req,{},new URL(req.url),{json:(body,status=200)=>new Response(JSON.stringify(body),{status})});assert.equal(res.status,503)});
+
+test('valid budget allocation',()=>assert.ok(validateAnswers(schema,{G01:{b1:100,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}})));
+test('incomplete budget rejected',()=>assert.equal(validateAnswers(schema,{G01:{b1:95,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}}),null));
+test('service not used accepted',()=>assert.ok(validateAnswers(schema,{B04_1:'na'})));

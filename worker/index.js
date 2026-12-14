@@ -1,3 +1,5 @@
+import { surveySummary } from './survey/admin.js';
+import { surveyApi } from './survey/routes.js';
 // Cloudflare Worker for the static website and blog engagement API.
 // Only /api/* reaches this script before static asset routing.
 const POST_RE = /^\/blog\/posts\/[a-z0-9][a-z0-9-]{0,90}\.html$/;
@@ -458,6 +460,7 @@ async function portalApi(request, env, url) {
   if (!portalConfigured(env)) return json({ error: 'Portal credentials not configured' }, 503);
   const session = await sessionFromRequest(request, env);
   if (!session) return json({ error: 'Please sign in to the portal.' }, 401);
+  if (url.pathname === '/api/portal/survey/summary' && request.method === 'GET') return surveySummary(env,json);
   if (url.pathname === '/api/portal/comments' && request.method === 'GET') return portalList(env);
   if (url.pathname === '/api/portal/traffic' && request.method === 'GET') return portalTrafficStats(env);
   if (!['POST', 'PATCH', 'DELETE'].includes(request.method) || !allowMutation(request)) {
@@ -486,6 +489,10 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/health' && request.method === 'GET') {
       return json({ ok: true, service: 'deepakkarn-blog', databaseBound: Boolean(env.BLOG_DB) });
+    }
+    if (url.pathname.startsWith('/api/survey/')) {
+      try { return await surveyApi(request, env, url, { json, allowMutation, verifyTurnstile }); }
+      catch (error) { console.error('Survey request failed'); return json({ error: 'Survey temporarily unavailable' }, 503); }
     }
     if (url.pathname.startsWith('/api/')) {
       if (!env.BLOG_DB) return json({ error: 'Database unavailable' }, 503);

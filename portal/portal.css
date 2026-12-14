@@ -126,3 +126,6 @@ footer{border-top:1px solid var(--line);padding:25px;text-align:center;font-size
   .portal-analytics-heading{align-items:flex-start;flex-wrap:wrap}
 }
 @media(max-width:360px){.portal-tab-description{display:none}.portal-tab{min-height:55px}.portal-analytics-heading .secondary-button{width:100%}}
+
+.portal-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#survey-results .traffic-panel{margin-top:1rem}#panel-survey .actions{flex-wrap:wrap}@media(max-width:650px){.portal-tabs{grid-template-columns:1fr}}
