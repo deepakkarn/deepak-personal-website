@@ -12,13 +12,13 @@
   const texts = {
     ne: {
       navHome: 'मुख्य पृष्ठ', navAbout: 'मेरो बारेमा', navGallery: 'तस्वीरहरू',
-      navBlog: 'ब्लग', navExpressions: 'अभिव्यक्ति', navData: 'तथ्याङ्क', navConnect: 'सम्पर्क',
+      navBlog: 'ब्लग', navExpressions: 'अभिव्यक्ति', navData: 'तथ्याङ्क', navEngagement: 'नागरिक सहभागिता', navConnect: 'सम्पर्क',
       open: 'मेनु खोल्नुहोस्', close: 'मेनु बन्द गर्नुहोस्',
       switchLanguage: 'Switch navigation to English (article remains in Nepali)'
     },
     en: {
       navHome: 'Home', navAbout: 'About', navGallery: 'Gallery',
-      navBlog: 'Blog', navExpressions: 'Expressions', navData: 'Data', navConnect: 'Connect',
+      navBlog: 'Blog', navExpressions: 'Expressions', navData: 'Data', navEngagement: 'Citizen Engagement', navConnect: 'Connect',
       open: 'Open menu', close: 'Close menu',
       switchLanguage: 'नेभिगेसन नेपालीमा बदल्नुहोस् (लेख नेपालीमै रहनेछ)'
     }
