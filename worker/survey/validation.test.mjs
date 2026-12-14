@@ -17,3 +17,7 @@ test('oversized text rejected',()=>assert.equal(validateAnswers(schema,{J02:'x'.
 test('empty response rejected',()=>assert.equal(validateAnswers(schema,{}),null));
 test('draft API refuses writes',async()=>{const env={SURVEY_DB:{prepare:()=>({bind:()=>({first:async()=>({status:'draft',version_id:null})})})}};const req=new Request('https://example.test/api/survey/bhangaha/submit',{method:'POST'});const res=await surveyApi(req,env,new URL(req.url),{json:(body,status=200)=>new Response(JSON.stringify(body),{status})});assert.equal(res.status,409)});
 test('missing database fails closed',async()=>{const req=new Request('https://example.test/api/survey/bhangaha');const res=await surveyApi(req,{},new URL(req.url),{json:(body,status=200)=>new Response(JSON.stringify(body),{status})});assert.equal(res.status,503)});
+
+test('valid budget allocation',()=>assert.ok(validateAnswers(schema,{G01:{b1:100,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}})));
+test('incomplete budget rejected',()=>assert.equal(validateAnswers(schema,{G01:{b1:95,b2:0,b3:0,b4:0,b5:0,b6:0,b7:0,b8:0}}),null));
+test('service not used accepted',()=>assert.ok(validateAnswers(schema,{B04_1:'na'})));
