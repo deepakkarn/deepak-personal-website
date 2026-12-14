@@ -1,0 +1,1 @@
+(()=>{function sync(){let lang='en';try{if(localStorage.getItem('dk-language')==='ne')lang='ne'}catch{}document.documentElement.lang=lang;document.querySelectorAll('[data-eng-ne]').forEach(el=>{el.textContent=lang==='ne'?el.dataset.engNe:el.dataset.engEn})}sync();document.getElementById('language-toggle')?.addEventListener('click',sync)})();
