@@ -39,20 +39,57 @@
     el.classList.toggle('success', Boolean(success));
   }
   function setSignedIn(signedIn) {
+    if (!signedIn) clearSurvey();
     loginPanel.hidden = signedIn;
     dashboard.hidden = !signedIn;
   }
-  function showTab(section) {
-    const analytics = section === 'analytics';
-    commentTab.classList.toggle('is-active', !analytics);
-    analyticsTab.classList.toggle('is-active', analytics);
-    commentTab.setAttribute('aria-selected', String(!analytics));
-    analyticsTab.setAttribute('aria-selected', String(analytics));
-    commentTab.tabIndex = analytics ? -1 : 0;
-    analyticsTab.tabIndex = analytics ? 0 : -1;
-    commentPanel.hidden = analytics;
-    analyticsPanel.hidden = !analytics;
-    if (analytics && !trafficLoaded) void loadTraffic();
+  const surveyTab=document.querySelector('#tab-survey'), surveyPanel=document.querySelector('#panel-survey');
+  const surveyStatus=document.querySelector('#survey-status'), surveyResults=document.querySelector('#survey-results');
+  const surveyCSV=document.querySelector('#survey-csv'), surveyJSON=document.querySelector('#survey-json');
+  let surveyData=null, surveyGeneration=0;
+  const tabs=[['comments',commentTab,commentPanel],['analytics',analyticsTab,analyticsPanel],['survey',surveyTab,surveyPanel]];
+  function clearSurvey(){surveyGeneration++;surveyData=null;surveyResults.replaceChildren();surveyStatus.textContent='';surveyCSV.disabled=true;surveyJSON.disabled=true}
+  async function loadSurvey(){
+    clearSurvey();const generation=surveyGeneration;surveyStatus.textContent='Loading survey statistics…';
+    try{
+      const info=await api('/api/portal/survey/summary');
+      if(generation!==surveyGeneration||dashboard.hidden)return;
+      surveyData=info;surveyStatus.textContent='Status: '+info.status;
+      surveyResults.append(node('h3','',info.title),node('p','traffic-disclaimer',info.note));
+      for(const version of info.versions||[]){
+        const section=node('section','traffic-panel');
+        section.append(node('h3','','Version '+version.version+(version.published?' · Published':' · Draft')));
+        const metrics=node('div','traffic-metrics');
+        for(const [label,value] of [['Total responses',version.total],['Priority respondents',version.priorityRespondents]]){
+          const tile=node('div','traffic-metric');tile.append(node('strong','',value),node('span','',label));metrics.append(tile)
+        }
+        section.append(metrics);
+        if(!version.priorityRespondents)section.append(node('p','empty','No priority responses yet.'));
+        else for(const p of version.priorities||[]){
+          const line=node('div','traffic-article');
+          line.append(node('span','',p.label),node('strong','',p.count+' · '+(100*p.count/version.priorityRespondents).toFixed(1)+'%'));section.append(line);
+        }
+        surveyResults.append(section);
+      }
+      surveyCSV.disabled=false;surveyJSON.disabled=false;
+    }catch(error){if(generation===surveyGeneration)surveyStatus.textContent=error.message}
+  }
+  function exportSurvey(format){
+    if(!surveyData||dashboard.hidden)return;
+    const csvCell=value=>{let s=String(value??'');if(/^[=+@\\-\\t\\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+    const rows=[['version','published','survey_status','total_responses','priority_respondents','option_id','option_label','count','percent']];
+    for(const v of surveyData.versions||[])for(const p of v.priorities||[])rows.push([v.version,v.published,surveyData.status,v.total,v.priorityRespondents,p.id,p.label,p.count,v.priorityRespondents?(100*p.count/v.priorityRespondents).toFixed(2):'']);
+    const data=format==='csv'?'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'):JSON.stringify(surveyData,null,2);
+    const url=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
+    const link=node('a');link.href=url;link.download='bhangaha-aggregate.'+format;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  surveyCSV.addEventListener('click',()=>exportSurvey('csv'));surveyJSON.addEventListener('click',()=>exportSurvey('json'));
+  document.querySelector('#survey-refresh').addEventListener('click',()=>void loadSurvey());
+  surveyTab.addEventListener('click',()=>showTab('survey'));
+  function showTab(section){
+    for(const [name,tab,panel] of tabs){const active=name===section;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panel.hidden=!active}
+    if(section==='analytics'&&!trafficLoaded)void loadTraffic();
+    if(section==='survey')void loadSurvey();else clearSurvey();
   }
   async function api(path, method, data) {
     const options = { method: method || 'GET', credentials: 'same-origin', cache: 'no-store' };
@@ -318,18 +355,10 @@
     trafficStatus.textContent = 'Refreshing website statistics…';
     void loadTraffic();
   });
-  tablist.addEventListener('keydown', event => {
-    const current = document.activeElement === analyticsTab ? 1 : 0;
-    let next;
-    if (event.key === 'ArrowRight') next = (current + 1) % 2;
-    else if (event.key === 'ArrowLeft') next = (current + 1) % 2;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = 1;
-    else return;
-    event.preventDefault();
-    const target = next ? analyticsTab : commentTab;
-    target.focus();
-    showTab(next ? 'analytics' : 'comments');
+  tablist.addEventListener('keydown',event=>{
+    const current=tabs.findIndex(([,tab])=>tab===document.activeElement);if(current<0)return;
+    let next;if(event.key==='ArrowRight')next=(current+1)%tabs.length;else if(event.key==='ArrowLeft')next=(current+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;
+    event.preventDefault();tabs[next][1].focus();showTab(tabs[next][0]);
   });
   search.addEventListener('input', render);
   filter.addEventListener('change', render);
