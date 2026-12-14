@@ -19,6 +19,9 @@ export function validateAnswers(schema,input){
     else if(q.type==='multi'){
       if(!Array.isArray(v)||v.length>q.max||new Set(v).size!==v.length||v.some(x=>typeof x!=='string'||!allowed.has(x))||((q.exclusive||[]).some(x=>v.includes(x))&&v.length>1))return null;
       if(v.length)result[q.id]=v;
+    }else if(q.type==='allocation'){
+      if(!object(v)||Object.keys(v).length!==allowed.size||Object.keys(v).some(k=>!allowed.has(k))||Object.values(v).some(n=>!Number.isInteger(n)||n<0||n>q.total||n%q.step!==0)||Object.values(v).reduce((a,b)=>a+b,0)!==q.total)return null;
+      result[q.id]=Object.fromEntries(options.map(o=>[o.id,v[o.id]]));
     }else if(q.type==='text'){
       if(typeof v!=='string'||v.length>(q.maxLength||500))return null;
       if(v.trim())result[q.id]=v.trim();
