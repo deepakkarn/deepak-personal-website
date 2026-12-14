@@ -1,3 +1,4 @@
+import { surveySummary } from './survey/admin.js';
 import { surveyApi } from './survey/routes.js';
 // Cloudflare Worker for the static website and blog engagement API.
 // Only /api/* reaches this script before static asset routing.
@@ -459,6 +460,7 @@ async function portalApi(request, env, url) {
   if (!portalConfigured(env)) return json({ error: 'Portal credentials not configured' }, 503);
   const session = await sessionFromRequest(request, env);
   if (!session) return json({ error: 'Please sign in to the portal.' }, 401);
+  if (url.pathname === '/api/portal/survey/summary' && request.method === 'GET') return surveySummary(env,json);
   if (url.pathname === '/api/portal/comments' && request.method === 'GET') return portalList(env);
   if (url.pathname === '/api/portal/traffic' && request.method === 'GET') return portalTrafficStats(env);
   if (!['POST', 'PATCH', 'DELETE'].includes(request.method) || !allowMutation(request)) {
