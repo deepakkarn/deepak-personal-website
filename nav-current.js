@@ -1,6 +1,14 @@
 /* Shared navigation location indicator. Subpage semantics are also in HTML. */
 (() => {
   'use strict';
+  // Supply the shared link on older article and data templates too.
+  for(const nav of document.querySelectorAll('.desktop-nav, #mobile-nav')){
+    if(nav.querySelector('a[href="/engagement/"]'))continue;
+    const after=nav.querySelector('a[data-i18n="navData"]');if(!after)continue;
+    const link=document.createElement('a');link.href='/engagement/';link.dataset.i18n='navEngagement';after.after(link);
+  }
+  function translateEngagement(){let lang='en';try{if(localStorage.getItem('dk-language')==='ne')lang='ne'}catch{}document.querySelectorAll('a[data-i18n="navEngagement"]').forEach(a=>a.textContent=lang==='ne'?'नागरिक सहभागिता':'Citizen Engagement')}
+  translateEngagement();document.getElementById('language-toggle')?.addEventListener('click',translateEngagement);document.addEventListener('dk:languagechange',translateEngagement);
   const links = [...document.querySelectorAll('.desktop-nav a[data-i18n], #mobile-nav a[data-i18n]')];
   const logo = document.querySelector('.site-header .wordmark');
   const path = location.pathname.replace(/\/index\.html$/, '/');
@@ -17,8 +25,9 @@
   if (/^\/blog(?:\/|$)/.test(path)) { set('navBlog', /^\/blog\/?$/.test(path) ? 'page' : 'location'); return; }
   if (/^\/data(?:\/|$)/.test(path)) { set('navData', /^\/data\/?$/.test(path) ? 'page' : 'location'); return; }
   if (/^\/expressions(?:\/|$)/.test(path)) { set('navExpressions', 'page'); return; }
+  if (/^\/engagement(?:\/|$)/.test(path)) { set('navEngagement', 'page'); return; }
   if (path !== '/') return;
-  const sections = [['about','navAbout'], ['journey','navAbout'], ['latest-writing','navBlog'], ['home-data','navData'], ['gallery','navGallery'], ['connect','navConnect']].map(([id,key])=>({el:document.getElementById(id),key})).filter(s=>s.el);
+  const sections = [['home-engagement','navEngagement'], ['about','navAbout'], ['journey','navAbout'], ['latest-writing','navBlog'], ['home-data','navData'], ['gallery','navGallery'], ['connect','navConnect']].map(([id,key])=>({el:document.getElementById(id),key})).filter(s=>s.el);
   let pending = false;
   function sync() {
     pending = false;
