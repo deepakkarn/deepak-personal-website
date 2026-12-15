@@ -12,8 +12,9 @@ export function aggregate(schema,rows){
  const themes=new Map(questions.filter(q=>q.type==='text').map(q=>[q.id,themeRules.map(([label])=>({label,count:0}))]));
  for(const row of rows){let a;try{a=JSON.parse(row.answers_json);if(!a||typeof a!=='object'||Array.isArray(a))throw Error()}catch{invalidRows++;continue}
  const utc=Date.parse(String(row.submitted_at||'').replace(' ','T')+'Z');if(Number.isFinite(utc)){const day=new Date(utc+345*60000).toISOString().slice(0,10);days.set(day,(days.get(day)||0)+1);}
- for(const q of questions){const options=optionsFor(q,a),v=a[q.id];if(!visible(q,a,options)){if(v!==undefined)q.hiddenAnswers++;continue}q.eligible++;for(const o of options)o.eligible++;
- if(v===undefined)continue;if(!valid(q,v,options)){q.invalid++;continue}q.answered++;
+ const accepted=Object.create(null);
+ for(const q of questions){const options=optionsFor(q,accepted),v=a[q.id];if(!visible(q,accepted,options)){if(v!==undefined)q.hiddenAnswers++;continue}q.eligible++;for(const o of options)o.eligible++;
+ if(v===undefined)continue;if(!valid(q,v,options)){q.invalid++;continue}q.answered++;accepted[q.id]=v;
  if(q.type==='allocation'){for(const o of options)o.values.push(v[o.id]);continue}
  if(q.type==='text'){themeRules.forEach(([,re],i)=>{if(re.test(v))themes.get(q.id)[i].count++});continue}
  const selected=q.type==='multi'?v:[v];for(const o of options)if(selected.includes(o.id))o.count++;
