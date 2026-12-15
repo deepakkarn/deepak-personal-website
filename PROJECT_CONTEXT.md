@@ -360,3 +360,5 @@ When returning to the project:
 - 2026-12-15: Expanded LISA, FRA and LED in the LGPAS article and restored national category percentages. Existing charts and scores retained. Exact earlier chat visualization and full original prose not recovered; visual parity and live deployment unverified.
 
 - 2026-12-15: LGPAS visual revision based on author screenshot: rounded theme-adaptive chart cards, prominent right-aligned scores, proportional rounded HTML progress tracks, red Bhangaha emphasis and two ratio cards with mini bars. All existing chart values retained. Browser and deployment verification outstanding.
+
+- 2026-12-15: Mobile screenshot follow-up: enforce two-column KPI grid, compact spacing, rounded chart tracks and card styling using article-scoped CSS after shared stylesheets. Desktop three-column KPI grid; comparison ratios remain two columns. Live browser verification pending.
