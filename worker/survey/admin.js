@@ -13,5 +13,5 @@ export async function surveySummary(env,json){
   const tests=await db.prepare('SELECT COUNT(*) AS count FROM survey_responses WHERE survey_version_id=? AND is_test=1').bind(v.id).first();
   summaries.push({version:v.version_number,published:Boolean(v.published_at),excludedTests:Number(tests.count),...aggregate(schema,rows)});
  }
- return json({analyticsVersion:2,title:survey.title,status:survey.status,versions:summaries,note:'Voluntary responses are not necessarily representative. Percentages use valid answers to each question. Conditional eligibility follows the published schema. Multiple selections may exceed 100%. Free text is counted but never disclosed. Dates are UTC.'});
+ return json({analyticsVersion:2,title:survey.title,status:survey.status,versions:summaries,note:'Voluntary responses are not necessarily representative. Percentages use valid answers to each question. Conditional eligibility follows the published schema. Multiple selections may exceed 100%. Free text is counted but never disclosed. Dates are Nepal Standard Time.'});
 }
