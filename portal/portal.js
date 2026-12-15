@@ -46,44 +46,23 @@
   const surveyTab=document.querySelector('#tab-survey'), surveyPanel=document.querySelector('#panel-survey');
   const surveyStatus=document.querySelector('#survey-status'), surveyResults=document.querySelector('#survey-results');
   const surveyCSV=document.querySelector('#survey-csv'), surveyJSON=document.querySelector('#survey-json');
+  const surveyXLSX=document.querySelector('#survey-xlsx'),surveyPrint=document.querySelector('#survey-print');
   let surveyData=null, surveyGeneration=0;
   const tabs=[['comments',commentTab,commentPanel],['analytics',analyticsTab,analyticsPanel],['survey',surveyTab,surveyPanel]];
-  function clearSurvey(){surveyGeneration++;surveyData=null;surveyResults.replaceChildren();surveyStatus.textContent='';surveyCSV.disabled=true;surveyJSON.disabled=true}
+  function clearSurvey(){surveyGeneration++;surveyData=null;surveyResults.replaceChildren();surveyStatus.textContent='';surveyCSV.disabled=true;surveyJSON.disabled=true;surveyXLSX.disabled=true;surveyPrint.disabled=true}
   async function loadSurvey(){
     clearSurvey();const generation=surveyGeneration;surveyStatus.textContent='Loading survey statistics…';
     try{
       const info=await api('/api/portal/survey/summary');
       if(generation!==surveyGeneration||dashboard.hidden)return;
       surveyData=info;surveyStatus.textContent='Status: '+info.status;
-      surveyResults.append(node('h3','',info.title),node('p','traffic-disclaimer',info.note));
-      for(const version of info.versions||[]){
-        const section=node('section','traffic-panel');
-        section.append(node('h3','','Version '+version.version+(version.published?' · Published':' · Draft')));
-        const metrics=node('div','traffic-metrics');
-        for(const [label,value] of [['Total responses',version.total],['Priority respondents',version.priorityRespondents]]){
-          const tile=node('div','traffic-metric');tile.append(node('strong','',value),node('span','',label));metrics.append(tile)
-        }
-        section.append(metrics);
-        if(!version.priorityRespondents)section.append(node('p','empty','No priority responses yet.'));
-        else for(const p of version.priorities||[]){
-          const line=node('div','traffic-article');
-          line.append(node('span','',p.label),node('strong','',p.count+' · '+(100*p.count/version.priorityRespondents).toFixed(1)+'%'));section.append(line);
-        }
-        surveyResults.append(section);
-      }
-      surveyCSV.disabled=false;surveyJSON.disabled=false;
+      if(info.analyticsVersion!==2)throw new Error('Analytics update not available yet. Refresh after deployment.');
+      window.SurveyResearch.render(surveyResults,info);
+      surveyCSV.disabled=false;surveyJSON.disabled=false;surveyXLSX.disabled=false;surveyPrint.disabled=false;
     }catch(error){if(generation===surveyGeneration)surveyStatus.textContent=error.message}
   }
-  function exportSurvey(format){
-    if(!surveyData||dashboard.hidden)return;
-    const csvCell=value=>{let s=String(value??'');if(/^[=+@\\-\\t\\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
-    const rows=[['version','published','survey_status','total_responses','priority_respondents','option_id','option_label','count','percent']];
-    for(const v of surveyData.versions||[])for(const p of v.priorities||[])rows.push([v.version,v.published,surveyData.status,v.total,v.priorityRespondents,p.id,p.label,p.count,v.priorityRespondents?(100*p.count/v.priorityRespondents).toFixed(2):'']);
-    const data=format==='csv'?'\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'):JSON.stringify(surveyData,null,2);
-    const url=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
-    const link=node('a');link.href=url;link.download='bhangaha-aggregate.'+format;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }
-  surveyCSV.addEventListener('click',()=>exportSurvey('csv'));surveyJSON.addEventListener('click',()=>exportSurvey('json'));
+  function exportSurvey(format){if(surveyData&&!dashboard.hidden)window.SurveyResearch.download(surveyData,format)}
+  surveyCSV.addEventListener('click',()=>exportSurvey('csv'));surveyJSON.addEventListener('click',()=>exportSurvey('json'));surveyXLSX.addEventListener('click',()=>exportSurvey('xlsx'));surveyPrint.addEventListener('click',()=>{if(surveyData&&!dashboard.hidden)window.print()});
   document.querySelector('#survey-refresh').addEventListener('click',()=>void loadSurvey());
   surveyTab.addEventListener('click',()=>showTab('survey'));
   function showTab(section){
