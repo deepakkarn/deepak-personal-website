@@ -11,7 +11,7 @@ export function aggregate(schema,rows){
  const themeRules=[['शिक्षा',/विद्यालय|स्कुल|शिक्षक|शिक्षा|school/iu],['स्वास्थ्य',/स्वास्थ्य|औषधि|अस्पताल|डाक्टर|health/iu],['सडक तथा पुल',/सडक|बाटो|पुल|कल्भर्ट|road/iu],['कृषि तथा पशुपालन',/कृषि|सिँचाइ|सिंचाइ|मल|बीउ|किसान/iu],['खानेपानी तथा सरसफाइ',/खानेपानी|पानी|शौचालय|सरसफाइ|फोहोर|नाला/iu],['रोजगारी',/रोजगार|रोजगारी|बेरोजगार|उद्यम|कामको अवसर/iu],['प्रशासन तथा सेवा',/प्रशासन|कार्यालय|गुनासो|कर्मचारी|पारदर्शिता/iu],['विद्युत्',/बिजुली|विद्युत|बत्ती/iu]];
  const themes=new Map(questions.filter(q=>q.type==='text').map(q=>[q.id,themeRules.map(([label])=>({label,count:0}))]));
  for(const row of rows){let a;try{a=JSON.parse(row.answers_json);if(!a||typeof a!=='object'||Array.isArray(a))throw Error()}catch{invalidRows++;continue}
- const day=String(row.submitted_at||'').slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(day))days.set(day,(days.get(day)||0)+1);
+ const utc=Date.parse(String(row.submitted_at||'').replace(' ','T')+'Z');if(Number.isFinite(utc)){const day=new Date(utc+345*60000).toISOString().slice(0,10);days.set(day,(days.get(day)||0)+1);}
  for(const q of questions){const options=optionsFor(q,a),v=a[q.id];if(!visible(q,a,options)){if(v!==undefined)q.hiddenAnswers++;continue}q.eligible++;for(const o of options)o.eligible++;
  if(v===undefined)continue;if(!valid(q,v,options)){q.invalid++;continue}q.answered++;
  if(q.type==='allocation'){for(const o of options)o.values.push(v[o.id]);continue}
