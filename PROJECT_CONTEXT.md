@@ -349,3 +349,6 @@ When returning to the project:
 
 
 - 2026-12-15: Questionnaire v2 preserves all 62 IDs, wording and options; requires 37 single-choice, 20 multiple-choice and one complete budget allocation when applicable, leaves four text items optional. Browser blocks Next and review until complete; API rejects omitted required answers and empty required multi arrays. Version 1 and stored responses remain unchanged. Publish via migrations/survey/0003_questionnaire_v2.sql in SURVEY_DB after code deployment; latest published version automatically selected. Sessions started under v1 may require reopening after activation. Synthetic validation checks passed; real-browser and production migration verification pending.
+
+
+- 2026-12-15: Supersedes the questionnaire v2 rollout above. At author's request, retain existing v1 questionnaire and D1 database, enforce completion only in browser according to question type (all applicable non-text items, including allocation; four optional text items). Restored original API and backend tests; removed unused v2 migration and schema from repository. Do not apply v2 migration. Existing records and analytics unchanged; direct API submissions can still bypass the new UI-only required rules. Synthetic browser-logic checks passed; production browser/deployment unverified.
