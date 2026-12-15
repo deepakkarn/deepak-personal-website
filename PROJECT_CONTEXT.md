@@ -362,3 +362,5 @@ When returning to the project:
 - 2026-12-15: LGPAS visual revision based on author screenshot: rounded theme-adaptive chart cards, prominent right-aligned scores, proportional rounded HTML progress tracks, red Bhangaha emphasis and two ratio cards with mini bars. All existing chart values retained. Browser and deployment verification outstanding.
 
 - 2026-12-15: Mobile screenshot follow-up: enforce two-column KPI grid, compact spacing, rounded chart tracks and card styling using article-scoped CSS after shared stylesheets. Desktop three-column KPI grid; comparison ratios remain two columns. Live browser verification pending.
+
+- LGPAS mobile spacing fix: article-scoped final stylesheet overrides shared prose margins, forces compact two-column KPI grids with 10px gaps and compact chart spacing; acronym panels remain single-column. Live mobile verification pending.
