@@ -46,10 +46,10 @@
   const surveyTab=document.querySelector('#tab-survey'), surveyPanel=document.querySelector('#panel-survey');
   const surveyStatus=document.querySelector('#survey-status'), surveyResults=document.querySelector('#survey-results');
   const surveyCSV=document.querySelector('#survey-csv'), surveyJSON=document.querySelector('#survey-json');
-  const surveyXLSX=document.querySelector('#survey-xlsx'),surveyPrint=document.querySelector('#survey-print');
+  const surveyXLSX=document.querySelector('#survey-xlsx'),surveyPrint=document.querySelector('#survey-print'),surveyCSVSheet=document.querySelector('#survey-csv-sheet');
   let surveyData=null, surveyGeneration=0;
   const tabs=[['comments',commentTab,commentPanel],['analytics',analyticsTab,analyticsPanel],['survey',surveyTab,surveyPanel]];
-  function clearSurvey(){surveyGeneration++;surveyData=null;surveyResults.replaceChildren();surveyStatus.textContent='';surveyCSV.disabled=true;surveyJSON.disabled=true;surveyXLSX.disabled=true;surveyPrint.disabled=true}
+  function clearSurvey(){surveyGeneration++;surveyData=null;surveyResults.replaceChildren();surveyStatus.textContent='';surveyCSV.disabled=true;surveyJSON.disabled=true;surveyXLSX.disabled=true;surveyPrint.disabled=true;surveyCSVSheet.disabled=true}
   async function loadSurvey(){
     clearSurvey();const generation=surveyGeneration;surveyStatus.textContent='Loading survey statistics…';
     try{
@@ -58,10 +58,10 @@
       surveyData=info;surveyStatus.textContent='Status: '+info.status;
       if(info.analyticsVersion!==2)throw new Error('Analytics update not available yet. Refresh after deployment.');
       window.SurveyResearch.render(surveyResults,info);
-      surveyCSV.disabled=false;surveyJSON.disabled=false;surveyXLSX.disabled=false;surveyPrint.disabled=false;
+      surveyCSV.disabled=false;surveyJSON.disabled=false;surveyXLSX.disabled=false;surveyPrint.disabled=false;surveyCSVSheet.disabled=false;
     }catch(error){if(generation===surveyGeneration)surveyStatus.textContent=error.message}
   }
-  function exportSurvey(format){if(surveyData&&!dashboard.hidden)window.SurveyResearch.download(surveyData,format)}
+  function exportSurvey(format){if(surveyData&&!dashboard.hidden)window.SurveyResearch.download(surveyData,format,surveyCSVSheet.value)}
   surveyCSV.addEventListener('click',()=>exportSurvey('csv'));surveyJSON.addEventListener('click',()=>exportSurvey('json'));surveyXLSX.addEventListener('click',()=>exportSurvey('xlsx'));surveyPrint.addEventListener('click',()=>{if(surveyData&&!dashboard.hidden)window.print()});
   document.querySelector('#survey-refresh').addEventListener('click',()=>void loadSurvey());
   surveyTab.addEventListener('click',()=>showTab('survey'));
