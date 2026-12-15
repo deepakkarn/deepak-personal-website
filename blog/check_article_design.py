@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "blog" / "posts"
 POST_NAMES = (
+    "bhangaha-lgpas-2081-82.html",
     "nepal-infrastructure-summit-2026.html",
     "nagarik-sashaktikaran.html",
     "shiksha-bikas-ko-baliyo-aadhar.html",
