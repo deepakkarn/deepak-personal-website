@@ -17,7 +17,7 @@ export function validateAnswers(schema,input){
     const allowed=new Set(options.map(o=>o.id));
     if(q.type==='single'){if(typeof v!=='string'||!allowed.has(v))return null;result[q.id]=v}
     else if(q.type==='multi'){
-      if(!Array.isArray(v)||(q.required&&v.length===0)||v.length>q.max||new Set(v).size!==v.length||v.some(x=>typeof x!=='string'||!allowed.has(x))||((q.exclusive||[]).some(x=>v.includes(x))&&v.length>1))return null;
+      if(!Array.isArray(v)||v.length>q.max||new Set(v).size!==v.length||v.some(x=>typeof x!=='string'||!allowed.has(x))||((q.exclusive||[]).some(x=>v.includes(x))&&v.length>1))return null;
       if(v.length)result[q.id]=v;
     }else if(q.type==='allocation'){
       if(!object(v)||Object.keys(v).length!==allowed.size||Object.keys(v).some(k=>!allowed.has(k))||Object.values(v).some(n=>!Number.isInteger(n)||n<0||n>q.total||n%q.step!==0)||Object.values(v).reduce((a,b)=>a+b,0)!==q.total)return null;
@@ -51,7 +51,6 @@ export async function surveyApi(request,env,url,{json,allowMutation,verifyTurnst
   if(isRead)return json({status:'active',available:Boolean(env.TURNSTILE_SECRET_KEY),versionId:row.version_id,consentVersion:CONSENT,schema});
   if(!allowMutation(request))return json({error:'Invalid request origin'},403);
   const body=await limitedBody(request);
-  if(object(body)&&typeof body.versionId==='string'&&body.versionId!==row.version_id)return json({error:'Questionnaire version changed',code:'VERSION_CHANGED'},409);
   if(!object(body)||body.versionId!==row.version_id||body.language!=='ne'||body.adult!==true||body.consent!==true||body.consentVersion!==CONSENT||typeof body.id!=='string'||!UUID.test(body.id)||typeof body.turnstileToken!=='string'||!body.turnstileToken||body.turnstileToken.length>2048)return json({error:'Invalid submission'},400);
   const answers=validateAnswers(schema,body.answers);
   if(!answers)return json({error:'Invalid answers'},400);
