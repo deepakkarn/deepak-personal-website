@@ -40,3 +40,9 @@ html[data-theme="dark"] .expressions-page .expression-like[aria-pressed="true"]{
 @media(max-width:550px){.expression-like{padding:9px 13px}.expression-likes{gap:7px}.expression-card-foot{gap:8px}}
 
 .expressions-filters #expression-reset{justify-self:start;margin-top:0}
+
+/* Author-approved portrait: intro only; collection layout unchanged. */
+.expressions-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30%);align-items:center;gap:clamp(16px,3vw,32px);text-align:left}
+.expressions-intro-copy{min-width:0}
+.expressions-intro-portrait{display:block;width:100%;height:auto;max-width:220px;justify-self:end;align-self:center;filter:grayscale(1);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+@media(max-width:620px){.expressions-intro{grid-template-columns:minmax(0,1fr);text-align:center;gap:12px}.expressions-intro-portrait{width:min(42vw,150px);justify-self:center}}
