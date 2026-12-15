@@ -5,6 +5,36 @@
    Add new entries first; never invent content, dates or translations. */
 window.DK_EXPRESSIONS = [
   {
+    "id": "learning-and-humility",
+    "language": "en",
+    "category": "thoughts",
+    "text": "The moment we start thinking we are smarter than others is the very moment we need to learn more."
+  },
+  {
+    "id": "magic-and-logic",
+    "language": "en",
+    "category": "thoughts",
+    "text": "Magic looks magical until you discover the logic behind it."
+  },
+  {
+    "id": "limited-time-one-life",
+    "language": "en",
+    "category": "thoughts",
+    "text": "Limited time. One life."
+  },
+  {
+    "id": "ai-ra-manisko-soch",
+    "language": "ne",
+    "category": "thoughts",
+    "text": "AI को युगमा सबैभन्दा ठूलो खतरा मेसिनले मानिसजस्तै सोच्न थाल्नु होइन, बरु मानिसले के सोच्ने भनेर पनि AI लाई नै सोध्न थाल्नु हो।"
+  },
+  {
+    "id": "leadership-ra-nagarik-adhikar",
+    "language": "ne",
+    "category": "thoughts",
+    "text": "एउटा Leader को वास्तविक योगदान\nनागरिकलाई आफूमाथि निर्भर बनाउनुमा होइन,\nआफू पदमा नरहँदा पनि नागरिकले\nआफ्नो अधिकार निर्धक्क भएर प्रयोग गर्न सक्ने\nवातावरण निर्माण गर्नुमा छ।"
+  },
+  {
     "id": "uddeshya-ra-yatra",
     "language": "ne",
     "category": "thoughts",
