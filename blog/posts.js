@@ -14,6 +14,24 @@
  * Keep this list empty until you have an actual published article.
  */
 window.DK_BLOG_POSTS = [
+{
+  "url": "posts/bhangaha-lgpas-2081-82.html",
+  "kind": "research",
+  "readingMinutes": 7,
+  "date": "2026-12-15",
+  "category": {
+    "ne": "अनुसन्धान · सुशासन",
+    "en": "Research · Governance"
+  },
+  "title": {
+    "ne": "स्थानीय शासन कार्यसम्पादनमा भंगहा : हामी कहाँ छौँ, कति सुधार आवश्यक छ?",
+    "en": "Bhangaha local governance performance: where are we, and how much improvement is needed?"
+  },
+  "excerpt": {
+    "ne": "भंगहाको १२.१७ अङ्क: महोत्तरी, मधेश र राष्ट्रिय औसतसँग तुलना तथा आवश्यक सुधार।",
+    "en": "Comparing Bhangaha’s 12.17 score with district, provincial and national benchmarks."
+  }
+},
   {
     "url": "posts/nepal-infrastructure-summit-2026.html",
     "kind": "conference",
