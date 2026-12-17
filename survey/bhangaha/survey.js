@@ -20,11 +20,15 @@ function firstMissing(){return list().find(q=>!complete(q))}
 function next(){clean();const qs=list(),q=qs.find(q=>q.id===current);if(q&&!complete(q))return;const nextQuestion=qs[qs.findIndex(q=>q.id===current)+1];move(nextQuestion?.id||firstMissing()?.id||null)}
 function back(){const qs=list(),i=qs.findIndex(q=>q.id===current);if(i>0)move(qs[i-1].id);else{mode='welcome';render();focusHeading()}}
 function check(text,value,fn){const l=add('label',undefined,'check');const input=el('input');input.type='checkbox';input.checked=value;input.addEventListener('change',()=>fn(input.checked));l.append(input,el('span',text));return input}
-function render(){widgetGeneration++;if(widget!==null){try{window.turnstile?.remove(widget)}catch{}widget=null}app.replaceChildren();if(mode==='welcome'){
-add('h1',schema.title);add('p','तपाईंको अनुभव। तपाईंको आवश्यकता। तपाईंको अपेक्षा।','intro-tagline');
-add('p','स्थानीय आवश्यकता र सार्वजनिक सेवाबारे स्वतन्त्र अध्ययन। सहभागिता स्वैच्छिक हो। नाम, फोन र इमेल आवश्यक छैन। यो नगरपालिकाको आधिकारिक सर्वेक्षण होइन।');
-add('p','अध्ययन संयोजक: दीपक कुमार कर्ण','muted');
-const info=add('section',undefined,'survey-transparency');
+function render(){widgetGeneration++;if(widget!==null){try{window.turnstile?.remove(widget)}catch{}widget=null}app.replaceChildren();app.classList.toggle('survey-welcome',mode==='welcome');if(mode==='welcome'){
+add('h1',schema.title);
+add('p','स्थानीय सेवा र विकासका प्राथमिकताबारे स्वतन्त्र अध्ययन। यो नगरपालिकाको आधिकारिक सर्वेक्षण होइन।','welcome-purpose');
+add('p','अध्ययन संयोजक: दीपक कुमार कर्ण','muted welcome-operator');
+add('p','सहभागिता स्वैच्छिक छ। नाम, फोन वा इमेल सोधिँदैन। उत्तर अध्ययनका लागि प्रयोग हुन्छन्।','welcome-privacy');
+const disclosure=add('details',undefined,'survey-disclosure');
+const summary=add('summary',undefined,undefined,disclosure);
+add('span','अध्ययन र गोपनीयताबारे थप जानकारी',undefined,summary);
+const info=add('section',undefined,'survey-transparency',disclosure);
 add('h2','सहभागी हुनुअघि',undefined,info);
 for(const text of [
 'उद्देश्य: नागरिकका अनुभव र स्थानीय विकासका प्राथमिकता बुझ्नु। उत्तर दिनु स्वैच्छिक हो; पठाउनुअघि रोक्न सक्नुहुन्छ। प्रश्नको संख्या तपाईंका उत्तरअनुसार फरक हुन सक्छ।',
@@ -38,7 +42,7 @@ const consentBox=add('div',undefined,'consent-box');
 function consentCheck(label,value,fn){const l=el('label',undefined,'check');const input=el('input');input.type='checkbox';input.checked=value;input.addEventListener('change',()=>fn(input.checked));l.append(input,el('span',label));consentBox.append(l)}
 consentCheck('म १८ वर्ष वा सोभन्दा माथिको हुँ।',adult,v=>{adult=v;start.disabled=!(adult&&consent)});
 consentCheck('मैले माथिको अध्ययन र जानकारी प्रयोगबारे बुझेको छु र स्वेच्छाले सहभागी हुन सहमत छु।',consent,v=>{consent=v;start.disabled=!(adult&&consent)});
-const start=btn('सर्वेक्षण सुरु गर्नुहोस् →',()=>move(list()[0].id));start.classList.add('start-button');start.disabled=!(adult&&consent);return}
+const start=btn('सर्वेक्षण सुरु गर्नुहोस् →',()=>{if(adult&&consent)move(list()[0].id)});start.classList.add('start-button');start.disabled=!(adult&&consent);return}
 
 if(mode==='review'){clean();const missing=firstMissing();if(missing){move(missing.id);return}add('h2','उत्तर समीक्षा');add('p','पठाउनुअघि उत्तर जाँच गर्नुहोस्।','notice');for(const q of list()){const r=add('div',undefined,'review');add('p',q.label,'muted',r);const v=answers[q.id],values=Array.isArray(v)?v:[v];add('p',q.type==='allocation'?(v?q.options.map(o=>o.label+': '+v[o.id]).join(', '):'उत्तर दिइएको छैन'):q.type==='text'?(v||'उत्तर दिइएको छैन'):(values.map(id=>options(q).find(o=>o.id===id)?.label).filter(Boolean).join(', ')||'उत्तर दिइएको छैन'),'',r);btn('सच्याउनुहोस्',()=>move(q.id),r,true)}const a=add('div',undefined,'actions');btn('पछाडि',()=>move(list().at(-1).id),a,true);if(live)setupSubmission(a);return}
 if(mode==='done'){add('h2','धन्यवाद!');add('p','तपाईंको प्रतिक्रिया सफलतापूर्वक सुरक्षित भयो।');btn('उत्तर मेटाएर फेरि सुरु गर्नुहोस्',reset);return}
