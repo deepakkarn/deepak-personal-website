@@ -5,6 +5,30 @@
    Add new entries first; never invent content, dates or translations. */
 window.DK_EXPRESSIONS = [
   {
+    "id": "duri-ra-najikpan",
+    "language": "ne",
+    "category": "poetry",
+    "text": "दूरी छ, त्यसैले नजिक छौँ।\nनजिक भएको भए, सायद दूरी हुन्थ्यो।"
+  },
+  {
+    "id": "manma-aljhiyeko-katha",
+    "language": "ne",
+    "category": "poetry",
+    "text": "मेरो मनमा अल्झिएको\nखै कस्तो कथा हौ तिमी,\n\nन त सुरुवात छ,\nन अन्त्य,\nन त बीचमा कुनै प्रसङ्ग नै।\n\nतर पनि,\nबारम्बार पढ्न मन लाग्छ।"
+  },
+  {
+    "id": "mero-rachanako-patra",
+    "language": "ne",
+    "category": "poetry",
+    "text": "मेरो जीवनको रचना हौ तिमी,\nमेरो रचनामा कति सुन्दर देखिन्छ्यौ तिमी।\n\nतिमी मेरो रचनाको यस्तो पात्र हौ,\nजसलाई म पाउन खोजिरहन्छु,\nअनि तिमी झन् टाढा–टाढा हुँदै जान्छ्यौ।\n\nतिमी जति टाढिँदै जान्छ्यौ,\nम उति नै तिमीलाई नजिक पाउँछु।\n\nआखिर, मेरै रचना त हो यो,\nवास्तविकतामा त कथा अर्कै हुन्थ्यो।"
+  },
+  {
+    "id": "mukti-ko-prayas",
+    "language": "ne",
+    "category": "poetry",
+    "text": "म आज मुक्त हुन्छु,\nभोलि फेरि मुक्त हुने प्रयास गर्छु।"
+  },
+  {
     "id": "learning-and-humility",
     "language": "en",
     "category": "thoughts",
