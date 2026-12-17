@@ -5,6 +5,12 @@
    Add new entries first; never invent content, dates or translations. */
 window.DK_EXPRESSIONS = [
   {
+    "id": "ma-manchhe-hun",
+    "language": "ne",
+    "category": "poetry",
+    "text": "म अल्फा हुँ कि सिग्मा हुँ,\nत्यो जान्दिनँ।\n\nम मान्छे हुँ,\nशब्द कोर्न जान्छु,\nमन खोल्न जान्छु।"
+  },
+  {
     "id": "duri-ra-najikpan",
     "language": "ne",
     "category": "poetry",
