@@ -25,7 +25,7 @@ def visit(page, route):
     response = page.goto(BASE + route, wait_until="domcontentloaded", timeout=15000)
     check(response is not None and response.ok, route + " HTTP response")
     page.wait_for_selector(".site-header", state="attached")
-    count = 7 if route in EXPLORERS else 8
+    count = 8 # nav-current.js also supplies the eighth link on legacy Explorer HTML
     page.wait_for_function("count=>document.querySelectorAll('.desktop-nav a').length === count", arg=count)
     return page
 
@@ -57,7 +57,7 @@ def layout(page, route, width, theme):
             page.locator("#language-toggle").click()
     dims = page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
     check(dims["scroll"] <= dims["client"] + 2, f"{route} {width}px {theme} overflow {dims}")
-    count = 7 if route in EXPLORERS else 8
+    count = 8 # nav-current.js also supplies the eighth link on legacy Explorer HTML
     check(page.locator(".desktop-nav a").count() == count and page.locator("#mobile-nav a").count() == count, route + " expected links in both menus")
     key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navExpressions" if route.startswith("/expressions/") else "navBlog"
     page.wait_for_function("(key) => document.querySelector('.desktop-nav a[data-i18n='+key+']')?.hasAttribute('aria-current')", arg=key)
