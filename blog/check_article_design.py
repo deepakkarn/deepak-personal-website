@@ -134,6 +134,26 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check(html.count('class="editorial-section-index"') == 13, note + "governance section numbering missing", failures)
     if filename == "shreenagar-tin-mudha-ek-khola.html":
         check('class="contents read-column editorial-story-toc"' in html, note + "photo-story contents missing", failures)
+    if filename == "bhangaha-lgpas-2081-82.html":
+        asset = "assets/bhangaha-lgpas-cover.webp"
+        image_url = "https://deepakkarn.com/blog/" + asset
+        check('class="longform-cover"' in html and f'src="/blog/{asset}"' in html,
+              note + "LGPAS article cover missing", failures)
+        for tag in (
+            f'property="og:image" content="{image_url}"',
+            'property="og:image:type" content="image/webp"',
+            'property="og:image:width" content="1536"',
+            'property="og:image:height" content="864"',
+            'name="twitter:card" content="summary_large_image"',
+            f'name="twitter:image" content="{image_url}"',
+        ):
+            check(tag in head, note + "LGPAS preview metadata missing: " + tag, failures)
+        check((ROOT / "blog" / asset).is_file(), note + "LGPAS image asset missing", failures)
+        check(f'"url": "posts/bhangaha-lgpas-2081-82.html",\n  "image": "{asset}"' in read("blog/posts.js"),
+              note + "LGPAS listing and homepage thumbnail missing", failures)
+        for listing_path in ("index.html", "blog/index.html"):
+            check("posts.js?v=20261217-lgpas-cover1" in read(listing_path),
+                  note + listing_path + " stale post registry cache key", failures)
     if filename == "nagarik-sashaktikaran.html":
         check('src="/blog/assets/citizen-empowerment-cover.jpg"' in html, note + "citizen empowerment cover missing", failures)
         check('property="og:image" content="https://deepakkarn.com/blog/assets/citizen-empowerment-cover.jpg"' in head, note + "citizen empowerment social image missing", failures)
@@ -234,8 +254,9 @@ def main() -> int:
     check("justify-content:flex-start;text-align:left;min-width:0" in blog_css and
           ".blog-card--featured .blog-card-meta{align-self:stretch;" in blog_css,
           "Blog card metadata must stay left-aligned on mobile, including featured cards", failures)
-    check(("styles.css?v=" + EDITORIAL_VERSION) in listing and
-          ("styles.css?v=" + EDITORIAL_VERSION) in home,
+    # The engagement rollout versioned the home/listing site CSS separately from articles.
+    check("styles.css?v=20261214-engagement" in listing and
+          "styles.css?v=20261214-engagement" in home,
           "homepage/Blog common stylesheet cache key is outdated", failures)
     check("theme.css?v=" + THEME_CSS_VERSION in listing and
           "theme.js?v=" + THEME_SCRIPT_VERSION in listing,
@@ -412,8 +433,8 @@ def main() -> int:
         for key in ("navHome", "navAbout", "navBlog", "navExpressions", "navData", "navGallery", "navConnect"):
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
                   path + ": missing bilingual navigation key " + key, failures)
-    check("script.js?v=20261201-expressions1" in read("index.html") and
-          "blog.js?v=20261210-summit1" in read("blog/index.html"),
+    check("script.js?v=20261214-engagement" in read("index.html") and
+          "blog.js?v=20261214-engagement" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     for filename in POST_NAMES:

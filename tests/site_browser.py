@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://127.0.0.1:8765"
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
 CORE = ("/", "/blog/", "/data/", "/expressions/")
-SLUGS = ("nagarik-sashaktikaran", "shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
+SLUGS = ("bhangaha-lgpas-2081-82", "nagarik-sashaktikaran", "shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
 EXPLORERS = ("/data/population/", "/data/elections/", "/data/child-marriage/")
 errors = []
 
@@ -124,6 +124,11 @@ def main():
                     layout(page,route,width,"light")
                     if route.startswith("/blog/posts/"):
                         check(page.locator(".article-reading-time").count()==1, route+" reading time")
+                        if route.endswith("/bhangaha-lgpas-2081-82.html"):
+                            cover = page.locator(".longform-cover img")
+                            check(cover.count()==1, "LGPAS article cover exists")
+                            page.wait_for_function("document.querySelector('.longform-cover img')?.naturalWidth===1536")
+                            check(cover.get_attribute("src")=="/blog/assets/bhangaha-lgpas-cover.webp", "LGPAS article cover asset")
                         if route.endswith("/nagarik-sashaktikaran.html"):
                             page.wait_for_function("document.querySelector('.longform-cover img').naturalWidth===1536")
                             check(page.locator(".civic-model-figure .node").count()==7, "all conceptual diagram nodes")
@@ -215,18 +220,23 @@ def main():
             context.unroute("**/expressions/entries.js?*")
 
             visit(page,"/blog/")
-            for kind,count in (("all",9),("community",1),("opinion",3),("research",1),("analysis",3),("conference",1)):
+            for kind,count in (("all",10),("community",1),("opinion",3),("research",2),("analysis",3),("conference",1)):
                 page.locator("#blog-filters [data-kind='"+kind+"']").click()
                 check(page.locator(".blog-card").count()==count,"Blog filter "+kind)
                 check(page.locator("#blog-filters [data-kind='"+kind+"']").get_attribute("aria-pressed")=="true","Blog active filter "+kind)
             page.locator("#blog-filters [data-kind='all']").click()
             page.evaluate("document.querySelectorAll('.blog-card-cover').forEach(i=>i.loading='eager')")
             page.wait_for_function("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.complete)")
-            check(page.locator(".blog-card-cover").count()==9,"nine article covers")
+            check(page.locator(".blog-card-cover").count()==10,"ten article covers")
+            check(page.locator('.blog-card-cover[src="assets/bhangaha-lgpas-cover.webp"]').count()==1, "LGPAS listing cover")
             check(page.evaluate("Array.from(document.querySelectorAll('.blog-card-cover')).every(i=>i.naturalWidth>0)"),"all listing covers load")
             page.locator("#language-toggle").click()
             check("All articles" in page.locator("#blog-filters").inner_text(),"English filter labels")
             visit(page,"/")
+            lgpas_cover = page.locator('#latest-posts img[src="/blog/assets/bhangaha-lgpas-cover.webp"]')
+            check(lgpas_cover.count()==1, "LGPAS homepage cover")
+            lgpas_cover.scroll_into_view_if_needed()
+            page.wait_for_function("document.querySelector('#latest-posts img[src=\\\"/blog/assets/bhangaha-lgpas-cover.webp\\\"]')?.naturalWidth===1536")
             portrait = page.locator("#about .home-bio figure img")
             portrait.scroll_into_view_if_needed()
             page.wait_for_function("document.querySelector('#about .home-bio figure img').naturalWidth === 400")

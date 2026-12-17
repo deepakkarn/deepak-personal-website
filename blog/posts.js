@@ -16,6 +16,7 @@
 window.DK_BLOG_POSTS = [
 {
   "url": "posts/bhangaha-lgpas-2081-82.html",
+  "image": "assets/bhangaha-lgpas-cover.webp",
   "kind": "research",
   "readingMinutes": 7,
   "date": "2026-12-15",
