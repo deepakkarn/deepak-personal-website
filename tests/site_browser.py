@@ -167,6 +167,32 @@ def main():
                         check(page.locator("#research-record").count()==1,route+" research record")
             page.set_viewport_size({"width":390,"height":844})
             visit(page,"/expressions/")
+            # The evergreen page preview follows the Engagement sharing contract.
+            preview_url = "https://deepakkarn.com/expressions/social-preview.png"
+            expected_meta = {
+                "og:type": "website", "og:site_name": "Deepak Karn",
+                "og:url": "https://deepakkarn.com/expressions/",
+                "og:title": "अभिव्यक्ति | Expressions",
+                "og:description": "Thoughts, reflections and poetry. मनमा आएका केही विचार, अनुभूति र कविताहरू।",
+                "og:image": preview_url, "og:image:secure_url": preview_url,
+                "og:image:type": "image/png", "og:image:width": "1200",
+                "og:image:height": "630",
+                "twitter:card": "summary_large_image",
+                "twitter:title": "अभिव्यक्ति | Expressions",
+                "twitter:image": preview_url,
+                "twitter:description": "Thoughts, reflections and poetry. मनमा आएका केही विचार, अनुभूति र कविताहरू।",
+            }
+            for key, value in expected_meta.items():
+                attr = "property" if key.startswith("og:") else "name"
+                meta = page.locator(f'meta[{attr}="{key}"]')
+                check(meta.count() == 1 and meta.get_attribute("content") == value, "Expressions preview " + key)
+            for attr, key in (("property", "og:image:alt"), ("name", "twitter:image:alt")):
+                meta = page.locator(f'meta[{attr}="{key}"]')
+                check(meta.count() == 1 and bool(meta.get_attribute("content")), "Expressions preview " + key)
+            check(page.locator('link[rel="canonical"]').get_attribute("href") == "https://deepakkarn.com/expressions/", "Expressions preview canonical")
+            preview_response = page.request.get(BASE + "/expressions/social-preview.png")
+            preview_bytes = preview_response.body()
+            check(preview_response.ok and preview_response.headers.get("content-type", "").startswith("image/png") and preview_bytes[:8] == bytes.fromhex("89504e470d0a1a0a") and int.from_bytes(preview_bytes[16:20], "big") == 1200 and int.from_bytes(preview_bytes[20:24], "big") == 630, "Expressions preview serves 1200x630 PNG")
             page.wait_for_function("document.querySelector(\'.expressions-intro-portrait\').naturalWidth > 0")
             check(page.locator(".expressions-intro .expressions-intro-portrait").count()==1,"one portrait in Expressions intro")
             check(page.locator(".expressions-library .expressions-intro-portrait").count()==0,"no portrait in collection")
