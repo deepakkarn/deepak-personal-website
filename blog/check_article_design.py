@@ -56,6 +56,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
     check(len(standard) == 1, note + "must load exactly one article-standard.css", failures)
     check(bool(stylesheets and "article-standard.css" in stylesheets[-1]),
           note + "shared CSS must be the LAST stylesheet", failures)
+    check(not re.search(r"<style\b", head[head.rfind("article-standard.css"):]), note + "inline CSS after shared stylesheet", failures)
     check(bool(standard and VERSION in standard[0]),
           note + "stale shared CSS query version", failures)
     check(('styles.css?v=' + EDITORIAL_VERSION) in head,
@@ -124,6 +125,9 @@ def inspect_page(filename: str, failures: list[str]) -> None:
     # Strict article-end contract: exactly one of every component, in the
     # template's sequence (not just somewhere in the HTML).
     template = read("blog/posts/_template.html")
+    for pattern in (r'<header class="site-header"[\s\S]*?</header>', r'<nav id="mobile-nav"[\s\S]*?</nav>'):
+        actual, expected = re.search(pattern, html), re.search(pattern, template)
+        check(bool(actual and expected and actual.group() == expected.group()), note + "shared navigation markup differs from template", failures)
     start = '<hr class="blog-interaction-divider blog-article-end-divider"'
     def contract(source):
         tail = source[source.index(start):source.index("</footer>", source.index(start)) + len("</footer>")]
