@@ -14,3 +14,7 @@
 .personal-home .milestone-date{line-height:1.5;overflow-wrap:normal}
 .home-platforms>a>strong{display:flex;align-items:center;min-height:32px;line-height:1.4}.home-platforms .lifeofqa-brand{gap:5px}.home-platforms .lifeofqa-brand img{width:32px;height:32px;flex:0 0 32px;object-fit:contain;margin-left:-6px}.home-platforms .lifeofqa-brand span{display:inline;color:inherit;font:inherit}html[data-theme="dark"] .home-platforms .lifeofqa-brand img{filter:invert(1)}
 @media(max-width:550px){.personal-home .home-timeline li{grid-template-columns:minmax(80px,92px) minmax(0,1fr);gap:10px}}
+
+/* Quieter secondary shortcut, without reducing the touch target. */
+.home-connect-jump,.home-connect-jump:hover{box-shadow:0 3px 12px rgba(25,45,36,.14);min-height:44px}
+.hero-actions{flex-wrap:wrap}

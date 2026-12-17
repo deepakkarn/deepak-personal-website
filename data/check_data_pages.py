@@ -26,6 +26,7 @@ PUBLIC = (
     "blog/posts/shreenagar-tin-mudha-ek-khola.html",
     "blog/posts/rsp-naya-netritwa.html",
     "blog/posts/_template.html",
+    "blog/posts/bhangaha-lgpas-2081-82.html", "blog/posts/nepal-infrastructure-summit-2026.html",
     "data/index.html", "data/population/index.html", "data/elections/index.html", "data/child-marriage/index.html",
 )
 ELECTION_DATA_SHA256 = "07645271cc3a017165ccba17271e5fad840ecce4711b371460d9af6e9e7702b7"
@@ -58,7 +59,7 @@ def main():
 
     for path in PUBLIC:
         html = read(path)
-        check("nav-current.js?v=20261201-expressions1" in html,
+        check("nav-current.js?v=20261217-refine1" in html,
               path + ": missing shared active navigation script")
         if path != "index.html":
             key = "navData" if path.startswith("data/") else "navExpressions" if path.startswith("expressions/") else "navBlog"

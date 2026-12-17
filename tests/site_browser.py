@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://127.0.0.1:8765"
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
-CORE = ("/", "/blog/", "/data/", "/expressions/")
+CORE = ("/", "/blog/", "/data/", "/expressions/", "/engagement/")
 SLUGS = ("bhangaha-lgpas-2081-82", "nepal-infrastructure-summit-2026", "nagarik-sashaktikaran", "shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
 EXPLORERS = ("/data/population/", "/data/elections/", "/data/child-marriage/")
 errors = []
@@ -33,6 +33,8 @@ def layout(page, route, width, theme):
     visit(page, route)
     if route == "/":
         page.wait_for_selector(".home-writing-card", state="attached")
+        check(page.evaluate("document.querySelector('#latest-writing').compareDocumentPosition(document.querySelector('#about')) & Node.DOCUMENT_POSITION_FOLLOWING") != 0, "writing before About")
+        check(page.locator(".home-writing-card .blog-original-language").count() == 3, "home article language labels")
     if route == "/blog/":
         page.wait_for_selector(".blog-card", state="attached")
     page.evaluate("document.documentElement.dataset.theme = " + repr(theme))
@@ -41,6 +43,9 @@ def layout(page, route, width, theme):
         for lang in ("ne", "en"):
             if page.locator("html").get_attribute("lang") != lang:
                 page.locator("#language-toggle").click()
+            expected = "मूल लेख नेपालीमा" if lang == "ne" else "Original in Nepali"
+            card_count = page.locator(".blog-card").count()
+            check(card_count > 0 and page.locator(".blog-card .blog-original-language").all_text_contents() == [expected] * card_count, "original article language on every card")
             rows = page.evaluate("""() => Array.from(document.querySelectorAll('.blog-card')).map(card => {
                 const meta = card.querySelector('.blog-card-meta');
                 const first = meta.firstElementChild;
@@ -59,7 +64,7 @@ def layout(page, route, width, theme):
     check(dims["scroll"] <= dims["client"] + 2, f"{route} {width}px {theme} overflow {dims}")
     count = 8 # nav-current.js also supplies the eighth link on legacy Explorer HTML
     check(page.locator(".desktop-nav a").count() == count and page.locator("#mobile-nav a").count() == count, route + " expected links in both menus")
-    key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navExpressions" if route.startswith("/expressions/") else "navBlog"
+    key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navExpressions" if route.startswith("/expressions/") else "navEngagement" if route.startswith("/engagement/") else "navBlog"
     page.wait_for_function("(key) => document.querySelector('.desktop-nav a[data-i18n='+key+']')?.hasAttribute('aria-current')", arg=key)
     print("Checked", route, width, theme, flush=True)
 

@@ -2,8 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-const src = await readFile(new URL('../worker/index.js', import.meta.url), 'utf8');
-const { default: worker } = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+import worker from '../worker/index.js';
 const inventory = await readFile(new URL('../expressions/entries.js', import.meta.url), 'utf8');
 const entries = JSON.parse(inventory.split('window.DK_EXPRESSIONS = ')[1].trim().replace(/;$/, ''));
 test('expression likes: persistent state, isolation, validation and existing Blog API', async () => {

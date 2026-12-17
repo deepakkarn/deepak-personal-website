@@ -460,8 +460,8 @@ def main() -> int:
         for key in ("navHome", "navAbout", "navBlog", "navExpressions", "navData", "navGallery", "navConnect"):
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
                   path + ": missing bilingual navigation key " + key, failures)
-    check("script.js?v=20261214-engagement" in read("index.html") and
-          "blog.js?v=20261214-engagement" in read("blog/index.html"),
+    check("script.js?v=20261217-refine1" in read("index.html") and
+          "blog.js?v=20261217-refine1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     registered = set(re.findall(r"""["']?url["']?\s*:\s*["']posts/([^"']+\.html)["']""", read("blog/posts.js"))) - {"my-first-article.html"}

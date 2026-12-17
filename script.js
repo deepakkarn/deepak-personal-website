@@ -24,13 +24,14 @@ const content = {
     "heroIntro": "प्रविधि क्षेत्रमा एक दशकभन्दा बढी समय बिताएको छु। यस वेबसाइटमा म आफ्नो यात्रा, समाज, स्थानीय विकास र सार्वजनिक विषयमा गरेका अध्ययन तथा अनुभव साझा गर्छु।",
     "discover": "मेरो बारेमा",
     "writeLink": "मेरा लेखहरू",
+    "heroDataLink": "तथ्याङ्क हेर्नुहोस्",
     "identityLine": "भंगहा नगरपालिका · वडा नं. २ · महोत्तरी, मधेश प्रदेश, नेपाल",
     "aboutLabel": "मेरो बारेमा",
     "aboutTitle": "मेरो कथा",
     "bio0": "मेरो घर भंगहा नगरपालिका वडा नं. २, महोत्तरी हो। मधेशको यस ठाउँसँग मेरो सम्बन्ध व्यक्तिगत छ। आफ्नै गाउँ र वरपरका बस्तीका विद्यालय, बाटो, स्वास्थ्य सेवा र मानिसको दैनिक जीवनबारे बुझ्ने चासो मेरो अहिलेको लेखनमा पनि देखिन्छ।",
     "bio1": "पोखरा विश्वविद्यालयबाट कम्प्युटर इन्जिनियरिङ पूरा गरेपछि मैले सफ्टवेयर परीक्षण र इन्जिनियरिङ क्षेत्रमा काम सुरु गरेँ। परियोजना व्यवस्थापन, Cyber Security Products लगायतका जटिल Products को परीक्षण र Team नेतृत्व मेरो पेशागत यात्राका हिस्सा हुन्। LogPoint, ReaQta र IBM Security मा विभिन्न पृष्ठभूमिका अन्तर्राष्ट्रिय Team सँग काम गर्ने अवसर पाएँ।",
-    "bio2": "सफ्टवेयरमा कुनै सुविधा तयार हुनु र त्यसले प्रयोगकर्ताको समस्या समाधान गर्नु फरक कुरा हुन्। त्यही अनुभवले मलाई प्रश्न सोध्न, प्रमाण खोज्न र आफ्नो बुझाइका सीमालाई स्वीकार गर्न सिकायो। LifeOfQA मा म सफ्टवेयर परीक्षण, इन्जिनियरिङ, Team नेतृत्व र आलोचनात्मक सोचबारे लेख्छु।",
-    "bio3": "आज मेरो चासो प्रविधिभन्दा बाहिर पनि फैलिएको छ। शिक्षा, स्वास्थ्य, सार्वजनिक सेवा, कृषि, आर्थिक अवसर र सुशासनबारे अध्ययन गर्दै छु। नागरिकका अनुभव र प्रकाशित तथ्याङ्कलाई साथमा राखेर प्रश्न बुझ्ने प्रयास गर्छु। समाजका समस्या सफ्टवेयरका समस्यासँग उस्तै हुँदैनन्। त्यसैले नयाँ विषयमा सिक्न र आफ्ना निष्कर्ष सच्याउन तयार रहनु आवश्यक ठान्छु। यो वेबसाइट त्यही यात्राको अभिलेख हो।",
+    "bio2": "LifeOfQA मा म सफ्टवेयर परीक्षण, इन्जिनियरिङ, Team नेतृत्व र आलोचनात्मक सोचबारे लेख्छु।",
+    "bio3": "अहिले शिक्षा, स्वास्थ्य, सार्वजनिक सेवा, कृषि, आर्थिक अवसर र सुशासनबारे अध्ययन गर्दै छु। समुदायका अनुभव, संवाद र सार्वजनिक तथ्याङ्कमा आधारित यो वेबसाइट मेरो सिकाइ र लेखनको अभिलेख हो।",
     "timelineTitle": "पेशागत तथा व्यक्तिगत यात्रा",
     "milestone0Title": "कम्प्युटर इन्जिनियरिङ पूरा",
     "milestone0Desc": "पोखरा विश्वविद्यालय",
@@ -123,24 +124,25 @@ const content = {
     "heroIntro": "I have spent over a decade working in technology. This is where I share my journey, observations, research and perspectives on society, local development and public affairs.",
     "discover": "About me",
     "writeLink": "Explore my writing",
+    "heroDataLink": "Explore data",
     "identityLine": "Bhangaha Municipality · Ward No. 2 · Mahottari, Madhesh Province, Nepal",
     "aboutLabel": "ABOUT",
     "aboutTitle": "My story",
     "bio0": "My roots are in Ward No. 2 of Bhangaha Municipality, Mahottari, in Madhesh Province. My connection to this place is personal. The schools, roads, public services and everyday lives of people in and around my home are among the subjects I now try to understand through writing and observation.",
-    "bio1": "After completing computer engineering at Pokhara University, I began working in software testing and engineering. My professional journey has included project management, testing complex products, particularly Cyber Security Products, and Team leadership. At LogPoint, ReaQta and IBM Security, I worked with international teams and colleagues from diverse backgrounds.",
-    "bio2": "Software testing taught me that building something and solving the user's problem are different things. It also taught me to ask questions, investigate evidence and recognise the limits of my own understanding. I write about testing, engineering, team leadership and critical thinking on LifeOfQA.",
-    "bio3": "My interests now extend beyond technology to education, health, public services, agriculture, economic opportunity and local governance. I am exploring these subjects through community visits, conversations, published research and public data. Social problems are not the same as software problems. My professional background offers useful habits of inquiry, not automatic expertise in public administration. This website records an evolving journey of learning, writing and investigation.",
+    "bio1": "After completing computer engineering at Pokhara University, I began working in software testing and engineering. My professional journey has included project management, testing complex products, particularly cybersecurity products, and team leadership. At LogPoint, ReaQta and IBM Security, I worked with international teams and colleagues from diverse backgrounds.",
+    "bio2": "I write about software testing, engineering, team leadership and critical thinking on LifeOfQA.",
+    "bio3": "My interests now extend to education, health, public services, agriculture, economic opportunity and local governance. This website records what I am learning through community visits, conversations and public data.",
     "timelineTitle": "Professional and personal journey",
     "milestone0Title": "Completion of Engineering",
     "milestone0Desc": "Computer Engineering, Pokhara University",
     "milestone1Title": "Beginning my professional journey",
     "milestone1Desc": "Software engineering, testing and project management.",
-    "milestone2Title": "Cyber Security and Team leadership",
-    "milestone2Desc": "Testing complex Cyber Security Products and leading a Team at LogPoint.",
+    "milestone2Title": "Cybersecurity and team leadership",
+    "milestone2Desc": "Testing complex cybersecurity products and leading a team at LogPoint.",
     "milestone3Title": "International engineering experience",
-    "milestone3Desc": "Working on complex Cyber Security Products with international teams at ReaQta and IBM Security.",
+    "milestone3Desc": "Working on complex cybersecurity products with international teams at ReaQta and IBM Security.",
     "milestone4Title": "Sharing experiences and thoughts through LifeOfQA",
-    "milestone4Desc": "Began sharing my experiences and thoughts on software testing, critical thinking, engineering and Team leadership.",
+    "milestone4Desc": "Began sharing my experiences and thoughts on software testing, critical thinking, engineering and team leadership.",
     "milestone5Title": "Stepping into society and public life",
     "milestone5Desc": "Exploring community experiences, social and public affairs, civic writing and independent data research.",
     "platformLinkedin": "Professional background and connections",
@@ -288,7 +290,7 @@ if (connectJump && connectSection) {
   function updateConnectJump() {
     shortcutFramePending = false;
     const sectionTop = connectSection.getBoundingClientRect().top;
-    connectJump.hidden = sectionTop <= window.innerHeight - 88 || !mobile.hidden;
+    connectJump.hidden = window.scrollY < window.innerHeight * .65 || sectionTop <= window.innerHeight - 88 || !mobile.hidden;
   }
   function queueConnectJump() {
     if (shortcutFramePending) return;

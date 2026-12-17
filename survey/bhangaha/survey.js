@@ -24,11 +24,20 @@ function render(){widgetGeneration++;if(widget!==null){try{window.turnstile?.rem
 add('h1',schema.title);add('p','तपाईंको अनुभव। तपाईंको आवश्यकता। तपाईंको अपेक्षा।','intro-tagline');
 add('p','स्थानीय आवश्यकता र सार्वजनिक सेवाबारे स्वतन्त्र अध्ययन। सहभागिता स्वैच्छिक हो। नाम, फोन र इमेल आवश्यक छैन। यो नगरपालिकाको आधिकारिक सर्वेक्षण होइन।');
 add('p','अध्ययन संयोजक: दीपक कुमार कर्ण','muted');
+const info=add('section',undefined,'survey-transparency');
+add('h2','सहभागी हुनुअघि',undefined,info);
+for(const text of [
+'उद्देश्य: नागरिकका अनुभव र स्थानीय विकासका प्राथमिकता बुझ्नु। उत्तर दिनु स्वैच्छिक हो; पठाउनुअघि रोक्न सक्नुहुन्छ। प्रश्नको संख्या तपाईंका उत्तरअनुसार फरक हुन सक्छ।',
+'सङ्कलित जानकारी: तपाईंका उत्तर, छानिएको वडा (लागू भएमा), प्रतिक्रिया आईडी, पठाएको समय र प्रश्नावली तथा सहमतिको संस्करण। नाम, फोन वा इमेल सोधिँदैन; खुला उत्तरमा आफ्नो वा अरूको पहिचान खुल्ने विवरण नराख्नुहोस्।',
+'प्रयोग र पहुँच: अध्ययन संयोजक तथा अधिकृत प्राविधिक व्यवस्थापकले अध्ययनका लागि सुरक्षित अभिलेख प्रयोग गर्न सक्छन्। प्रशासनिक सारांशमा समग्र नतिजा देखाइन्छ। प्रतिक्रिया पठाउँदा स्पाम रोक्न Cloudflare Turnstile प्रयोग हुन्छ।',
+'अभिलेख राख्ने निश्चित समयावधि हाल सार्वजनिक रूपमा तय गरिएको छैन।',
+'नतिजा: समग्र निष्कर्ष वेबसाइटमा प्रस्तुत गर्ने उद्देश्य छ। स्वैच्छिक सहभागिताबाट प्राप्त उत्तर सम्पूर्ण नगरपालिकाको प्रतिनिधिमूलक नमुना होइनन्।'
+])add('p',text,undefined,info);
 if(!live){const status=add('p','सर्वेक्षण हाल प्रतिक्रिया सङ्कलनका लागि खुला छैन।','notice');status.setAttribute('role','status');const retry=btn('पुनः प्रयास गर्नुहोस्',()=>location.reload(),app,true);retry.classList.add('start-button');return}
 const consentBox=add('div',undefined,'consent-box');
 function consentCheck(label,value,fn){const l=el('label',undefined,'check');const input=el('input');input.type='checkbox';input.checked=value;input.addEventListener('change',()=>fn(input.checked));l.append(input,el('span',label));consentBox.append(l)}
 consentCheck('म १८ वर्ष वा सोभन्दा माथिको हुँ।',adult,v=>{adult=v;start.disabled=!(adult&&consent)});
-consentCheck('मैले अध्ययनको उद्देश्य बुझेको छु र स्वेच्छाले सहभागी हुन सहमत छु।',consent,v=>{consent=v;start.disabled=!(adult&&consent)});
+consentCheck('मैले माथिको अध्ययन र जानकारी प्रयोगबारे बुझेको छु र स्वेच्छाले सहभागी हुन सहमत छु।',consent,v=>{consent=v;start.disabled=!(adult&&consent)});
 const start=btn('सर्वेक्षण सुरु गर्नुहोस् →',()=>move(list()[0].id));start.classList.add('start-button');start.disabled=!(adult&&consent);return}
 
 if(mode==='review'){clean();const missing=firstMissing();if(missing){move(missing.id);return}add('h2','उत्तर समीक्षा');add('p','पठाउनुअघि उत्तर जाँच गर्नुहोस्।','notice');for(const q of list()){const r=add('div',undefined,'review');add('p',q.label,'muted',r);const v=answers[q.id],values=Array.isArray(v)?v:[v];add('p',q.type==='allocation'?(v?q.options.map(o=>o.label+': '+v[o.id]).join(', '):'उत्तर दिइएको छैन'):q.type==='text'?(v||'उत्तर दिइएको छैन'):(values.map(id=>options(q).find(o=>o.id===id)?.label).filter(Boolean).join(', ')||'उत्तर दिइएको छैन'),'',r);btn('सच्याउनुहोस्',()=>move(q.id),r,true)}const a=add('div',undefined,'actions');btn('पछाडि',()=>move(list().at(-1).id),a,true);if(live)setupSubmission(a);return}

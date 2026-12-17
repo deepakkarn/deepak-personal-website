@@ -43,7 +43,7 @@ function renderPosts(lang) {
     const date = document.createElement('time'); date.dateTime = post.date || ''; 
     const d = new Date((post.date || '2026-01-01') + 'T00:00:00');
     date.textContent = Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat(lang === 'ne' ? 'ne-NP' : 'en-GB',{year:'numeric',month:'short',day:'numeric'}).format(d);
-    const duration = document.createElement('span'); duration.className = 'blog-reading-time'; duration.textContent = post.readingMinutes ? (lang==='ne' ? 'करिब '+new Intl.NumberFormat('ne-NP').format(post.readingMinutes)+' मिनेट' : '~'+post.readingMinutes+' min read') : ''; meta.append(category, date); if(duration.textContent)meta.append(duration);
+    const duration = document.createElement('span'); duration.className = 'blog-reading-time'; duration.textContent = post.readingMinutes ? (lang==='ne' ? 'करिब '+new Intl.NumberFormat('ne-NP').format(post.readingMinutes)+' मिनेट' : '~'+post.readingMinutes+' min read') : ''; const language=document.createElement("span"); language.className="blog-original-language"; language.textContent=lang==="ne"?"मूल लेख नेपालीमा":"Original in Nepali"; meta.append(category, date); if(duration.textContent)meta.append(duration); meta.append(language);
     const title = document.createElement('h3'); title.textContent = post.title?.[lang] || post.title?.en || '';
     const excerpt = document.createElement('p'); excerpt.textContent = post.excerpt?.[lang] || post.excerpt?.en || '';
     const read = document.createElement('span'); read.className = 'blog-card-link'; read.textContent = translations[lang].read;
