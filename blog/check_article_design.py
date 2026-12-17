@@ -26,7 +26,7 @@ POST_NAMES = (
     "rsp-naya-netritwa.html",
 )
 VERSION = "20261217-blog-contract1"
-BLOG_LISTING_VERSION = "20261211-card-meta1"
+BLOG_LISTING_VERSION = "20261217-coverfit1"
 EDITORIAL_VERSION = "20261214-engagement"
 ARTICLE_HEADER_VERSION = "20261201-expressions1"
 THEME_SCRIPT_VERSION = "20261126-theme1"
