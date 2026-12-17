@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=20261201-expressions1">
+  <link rel="stylesheet" href="../../styles.css?v=20261214-engagement">
   <style>
     body{background:#fbf7f0}
     .article-header{max-width:1040px;margin:auto;padding:63px 28px 30px}
@@ -44,13 +44,13 @@
   <link rel="stylesheet" href="../share.css?v=20261124-article-pdf1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <script defer src="../share.js?v=20261124-article-pdf1"></script>
-<link rel="stylesheet" href="../engagement.css?v=20261124-floating-nav2">
-<script defer src="../engagement.js?v=20261124-floating-nav2"></script>
+<link rel="stylesheet" href="../engagement.css?v=20261217-blog-contract1">
+<script defer src="../engagement.js?v=20261217-blog-contract1"></script>
   <script defer src="/analytics.js?v=20261121-1"></script>
 <link rel="stylesheet" href="/blog/editorial-components.css?v=20261202-citations1">
 <link rel="stylesheet" href="/blog/discovery.css?v=20261201-discovery1">
 <link rel="stylesheet" href="/theme.css?v=20261126-theme3">
-<link rel="stylesheet" href="/blog/article-standard.css?v=20261201-editorial-reading1">
+<link rel="stylesheet" href="/blog/article-standard.css?v=20261217-blog-contract1">
   <script defer src="/blog/article-header.js?v=20261201-expressions1"></script>
   <script defer src="/nav-current.js?v=20261201-expressions1"></script>
 </head>
@@ -63,6 +63,7 @@
       <a href="/blog/" aria-current="location" data-i18n="navBlog">ब्लग</a>
       <a href="/expressions/" data-i18n="navExpressions">अभिव्यक्ति</a>
       <a href="/data/" data-i18n="navData">तथ्याङ्क</a>
+      <a href="/engagement/" data-i18n="navEngagement">नागरिक सहभागिता</a>
       <a href="/#gallery" data-i18n="navGallery">तस्वीरहरू</a>
       <a href="/#connect" data-i18n="navConnect">सम्पर्क</a>
     </nav>
@@ -77,6 +78,7 @@
       <a href="/blog/" aria-current="location" data-i18n="navBlog">ब्लग</a>
       <a href="/expressions/" data-i18n="navExpressions">अभिव्यक्ति</a>
       <a href="/data/" data-i18n="navData">तथ्याङ्क</a>
+      <a href="/engagement/" data-i18n="navEngagement">नागरिक सहभागिता</a>
       <a href="/#gallery" data-i18n="navGallery">तस्वीरहरू</a>
       <a href="/#connect" data-i18n="navConnect">सम्पर्क</a>
     </nav>
@@ -118,7 +120,7 @@
       <p class="editorial-closing-statement">परिवर्तनको विश्वास पाएको पार्टीले उम्मेदवार छनोटबाटै परिवर्तनको सुरुवात गर्नुपर्छ।</p>
     </article>
 
-    <aside class="discovery-related read-column" aria-labelledby="related-heading"><span class="section-num">RELATED READING</span><h2 id="related-heading">सम्बन्धित लेखहरू</h2><div><a href="/blog/posts/eutai-palika-dui-nirwachan-kshetra"><small>सामाजिक विश्लेषण</small><strong>एउटै पालिका, दुई निर्वाचन क्षेत्र: विकासको जिम्मेवारी कसको?</strong><span aria-hidden="true">↗</span></a><a href="/blog/posts/shiksha-bikas-ko-baliyo-aadhar"><small>विचार</small><strong>शिक्षा : विकासको बलियो आधार</strong><span aria-hidden="true">↗</span></a></div></aside>
+    
 <hr class="blog-interaction-divider blog-article-end-divider" aria-hidden="true">
     <section class="article-share share-before-feedback" aria-label="लेख साझा गर्नुहोस्">
       <div class="article-share-copy">
@@ -126,25 +128,39 @@
         <p>Facebook, WhatsApp, LinkedIn वा सीधै लिंक पठाउन सक्नुहुन्छ।</p>
       </div>
       <div class="share-widget" data-article-share>
-        <button class="share-toggle" type="button" aria-controls="share-options" aria-expanded="false">
-          <i class="bi bi-share" aria-hidden="true"></i>
-          <span>Share this article</span>
-          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        <button class="share-toggle" type="button" aria-controls="article-share-options" aria-expanded="false">
+          <i class="bi bi-share" aria-hidden="true"></i><span>Share this article</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
-        <div class="share-menu" id="share-options" hidden aria-label="Share options">
+        <div class="share-menu" id="article-share-options" hidden aria-label="Share options">
           <a data-share="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
           <a data-share="whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp</a>
           <a data-share="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
-          <button type="button" data-share="copy"><i class="bi bi-link-45deg" aria-hidden="true"></i>Copy link</button>
-          <button type="button" data-share="native" hidden><i class="bi bi-phone" aria-hidden="true"></i>More sharing options</button>
+          <button data-share="copy" type="button"><i class="bi bi-link-45deg" aria-hidden="true"></i>Copy link</button>
+          <button data-share="native" type="button" hidden><i class="bi bi-phone" aria-hidden="true"></i>More sharing options</button>
         </div>
         <p class="share-status" role="status" aria-live="polite"></p>
       </div>
     </section>
     <hr class="blog-interaction-divider" aria-hidden="true">
-    <section class="blog-engagement" data-blog-engagement></section>
-    <nav class="after-article read-column" aria-label="Blog navigation"><a href="/blog/">← अरू लेखहरू</a><a href="/">मुख्य पृष्ठ</a></nav>
+    <section class="blog-engagement" data-blog-engagement aria-label="पाठक प्रतिक्रिया"></section>
+    <aside class="discovery-related read-column" aria-labelledby="related-heading">
+      <h2 id="related-heading">सम्बन्धित लेखहरू</h2>
+      <div>
+        <a href="/blog/posts/eutai-palika-dui-nirwachan-kshetra"><small>सामाजिक विश्लेषण</small><strong>एउटै पालिका, दुई निर्वाचन क्षेत्र: विकासको जिम्मेवारी कसको?</strong><span aria-hidden="true">↗</span></a>
+        <a href="/blog/posts/shiksha-bikas-ko-baliyo-aadhar"><small>विचार</small><strong>शिक्षा : विकासको बलियो आधार</strong><span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+    <nav class="after-article read-column" aria-label="Blog navigation">
+      <a href="/blog/">← अरू लेखहरू</a>
+      <a href="/">मुख्य पृष्ठ</a>
+    </nav>
   </main>
-  <footer class="article-footer"><div class="wrap"><a class="footer-name" href="/">Deepak Kumar Karn<span class="dot">.</span></a><a href="/blog/">Blog</a><span class="copyright">© 2026 Deepak Kumar Karn</span></div></footer>
+  <footer class="article-footer">
+    <div class="wrap">
+      <a class="footer-name" href="/">Deepak Kumar Karn<span class="dot">.</span></a>
+      <a href="/blog/">Blog</a>
+      <span class="copyright">© 2026 Deepak Kumar Karn</span>
+    </div>
+  </footer>
 </body>
 </html>

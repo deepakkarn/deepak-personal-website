@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://127.0.0.1:8765"
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
 CORE = ("/", "/blog/", "/data/", "/expressions/")
-SLUGS = ("bhangaha-lgpas-2081-82", "nagarik-sashaktikaran", "shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
+SLUGS = ("bhangaha-lgpas-2081-82", "nepal-infrastructure-summit-2026", "nagarik-sashaktikaran", "shiksha-bikas-ko-baliyo-aadhar", "balbibah-maile-dekheko-wastawikata", "bhangaha-population-analysis", "vidyalaya-chha-tara-sikne-batawaran-kasto-chha", "eutai-palika-dui-nirwachan-kshetra", "shreenagar-tin-mudha-ek-khola", "rsp-naya-netritwa")
 EXPLORERS = ("/data/population/", "/data/elections/", "/data/child-marriage/")
 errors = []
 
@@ -25,7 +25,8 @@ def visit(page, route):
     response = page.goto(BASE + route, wait_until="domcontentloaded", timeout=15000)
     check(response is not None and response.ok, route + " HTTP response")
     page.wait_for_selector(".site-header", state="attached")
-    page.wait_for_function("document.querySelectorAll('.desktop-nav a').length === 7")
+    count = 7 if route in EXPLORERS else 8
+    page.wait_for_function("count=>document.querySelectorAll('.desktop-nav a').length === count", arg=count)
     return page
 
 def layout(page, route, width, theme):
@@ -56,7 +57,8 @@ def layout(page, route, width, theme):
             page.locator("#language-toggle").click()
     dims = page.evaluate("({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
     check(dims["scroll"] <= dims["client"] + 2, f"{route} {width}px {theme} overflow {dims}")
-    check(page.locator(".desktop-nav a").count() == 7 and page.locator("#mobile-nav a").count() == 7, route + " seven links in both menus")
+    count = 7 if route in EXPLORERS else 8
+    check(page.locator(".desktop-nav a").count() == count and page.locator("#mobile-nav a").count() == count, route + " expected links in both menus")
     key = "navHome" if route == "/" else "navData" if route.startswith("/data/") else "navExpressions" if route.startswith("/expressions/") else "navBlog"
     page.wait_for_function("(key) => document.querySelector('.desktop-nav a[data-i18n='+key+']')?.hasAttribute('aria-current')", arg=key)
     print("Checked", route, width, theme, flush=True)

@@ -2,7 +2,7 @@
 
 > Living project handoff for deepakkarn.com. Read this file and inspect the current repository before making changes.
 >
-> Last reviewed: 2026-12-02  
+> Last reviewed: 2026-12-17  
 > Repository: https://github.com/deepakkarn/deepak-personal-website  
 > Default branch: `main`  
 > Latest revision: follow the current `main` branch (do not rely on a stale pinned SHA)
@@ -35,6 +35,17 @@ The former `context.md`'s mandatory requirements are preserved in this file: one
 - Current regression status is maintained in section 12. The nine published posts and shared template are covered by the static design guard. **Live Cloudflare and real-device screenshot verification remain outstanding; never infer them from local Chromium or a GitHub commit.**
 
 **Canonical instructions:** `blog/README.md` + `blog/article-standard.css` + `blog/posts/_template.html`. Read these and inspect existing posts BEFORE editing, even for small fixes. No standalone reinvention of the article format.
+
+## 0A. STRICT BLOG BRAND AND INTERACTION CONTRACT (2026-12-17)
+
+This is mandatory for every published article and supersedes earlier conflicting ordering and seven-link navigation notes. The author explicitly requires a visually uniform article experience, regardless of topic or age.
+
+- All articles start from the current /blog/posts/_template.html. The shared /blog/article-standard.css is last, including after any inline per-post style; article-specific styles affect only legitimate content-specific data and figures, never the shared shell or interactions.
+- The common ending is mandatory and identical: full article and references → divider → Share this article + PDF / प्रिन्ट → divider → Like/count and Comments/count with Comment लेख्नुहोस् → exactly two related published article cards (category/full title/arrow) → अरू लेखहरू / मुख्य पृष्ठ → standard footer. No duplicate, missing, reordered or custom controls. Reactions show controls even when the backend is unavailable; the form and discussion open on demand; spam verification and existing privacy/moderation remain in force.
+- All interaction sections, separators and related/navigation rows share the same centered 790px measure and responsive gutter; hero/cover remain in the 1100px frame. Maintain coherent light/dark styles, keyboard focus, mobile touch targets and print layout. Keep individual content and protected research/photo layouts intact.
+- Both desktop and mobile article headers match the current eight-link Blog navigation: Home, About, Blog, Expressions, Data, Citizen Engagement, Gallery, Connect. Preserve shared language/theme controls. Every article uses the same author/date/type/reading-time hierarchy.
+- Clean canonical URL and .html URL must resolve to the same existing .html database reaction key. Never fork likes/comments or migrate stored data for a display fix. Keep public API, moderation, spam verification, and privacy unchanged.
+- Publication is not complete until registry-driven static and browser checks cover every published article (all seven viewport widths, both themes), identical section order/width, one Share/PDF and reactions UI, two valid related links and the canonical key. Mock mutations in tests; never submit test comments to production. Verify live after deployment and report actual checks, failures and unverified items separately.
 
 ## 1. Project purpose
 
@@ -372,3 +383,5 @@ When returning to the project:
 - 2026-12-17: Connected the author's exact manually uploaded LGPAS cover at `blog/assets/bhangaha-lgpas-cover.webp` (1536×864 WebP, 108,896 bytes; verified Git blob `ecd3eb73a159e5212d4276eb5dd3c64223e1d10a`) to the standard article cover, Blog listing, homepage latest-writing card and article Open Graph/Twitter large-image metadata. Updated both post-registry cache keys, added cover-source/preview assertions and synchronized stale home/listing cache-version expectations and browser article/filter counts with the existing current inventory. Article body, data, references, publication date, canonical URL, shared styles and all other covers are unchanged. Local image decoding, exact article body preservation, JavaScript/Python syntax and full static Blog design guard passed (10 articles plus template). Local Chromium launch failed because the executable was missing; GitHub browser CI, live Cloudflare rendering and social-platform cache refresh remain outstanding.
 
 - 2026-12-17: Verified live Cloudflare deployment of LGPAS cover commit `d677a3e8bc533d474b0ded27415b51867a59a3f3` in a desktop browser: article cover visibly rendered and decoded at 1536×864; Blog listing and homepage latest-writing thumbnail both loaded the same image; deployed article Open Graph image points to that asset. GitHub Actions run 49979188860 confirmed Blog design regression passed. Expression Likes and Data integrity failed, as they also did on the immediately preceding upload-only commit (run 49978666849); no unrelated fixes attempted. Browser suite concluded failure at time of this note; mobile-device and social-platform cache verification remain outstanding.
+
+- 2026-12-17: Audited the live Blog index and all ten published articles. Confirmed LGPAS clean canonical URL caused engagement.js to return before rendering; older posts used .html canonical metadata. All had a 760px reactions panel alongside 790px Share/Related panels; LGPAS related reading followed feedback, while nine others placed it before sharing. Standardized all ten article endings and template, added latest Citizen Engagement navigation, restored shared geometry and consistent related cards, and normalized canonical URL only for the existing .html database key. Original article prose, figures, source links, dates, covers, canonical metadata and production database unchanged. Static Blog design guard passed for all ten posts and starter template against fetched source; JS syntax and exact #full-article preservation passed. Local Chromium could not launch because the executable is missing; added dedicated 140-case browser regression with mocked APIs and updated CI, pending results. Live verification pending deployment. No production mutations performed.

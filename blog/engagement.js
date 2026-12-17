@@ -3,7 +3,9 @@
   const root = document.querySelector('[data-blog-engagement]');
   if (!root) return;
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
-  const post = canonical ? new URL(canonical).pathname : window.location.pathname;
+  // Use the existing .html database key for both Cloudflare clean and legacy URLs.
+  const path = canonical ? new URL(canonical).pathname : window.location.pathname;
+  const post = path.endsWith('.html') ? path : path + '.html';
   if (!/^\/blog\/posts\/[a-z0-9][a-z0-9-]{0,90}\.html$/.test(post)) return;
 
   root.innerHTML = `

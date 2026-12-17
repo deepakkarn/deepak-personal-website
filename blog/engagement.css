@@ -303,3 +303,5 @@ body.blog-article .blog-floating-actions .engagement-jump:focus-visible {
 @media print {
   body.blog-article .blog-floating-actions { display: none !important; }
 }
+
+/* Shared outer geometry is owned by the last-loaded article-standard.css. */

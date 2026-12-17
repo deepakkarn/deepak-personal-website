@@ -6,7 +6,7 @@ subject or whether the article includes data charts, photos or long-form text.
 
 ## Single source of truth for visual layout
 
-**Shared CSS:** `/blog/article-standard.css` (load LAST in the article's `<head>`). Current version query: `?v=20261201-editorial-reading1`; bump this in every article and template after editing the shared CSS.
+**Shared CSS:** `/blog/article-standard.css` (load LAST in the article's `<head>`). Current version query: `?v=20261217-blog-contract1`; bump this in every article and template after editing the shared CSS.
 
 Published article `<body>` must have `class="blog-article"`. An article may
 keep a second specialized class, e.g. `class="blog-article bhangaha-article"`.
@@ -84,7 +84,7 @@ masthead and cover must have the same horizontal start and outer margins.
   photo-story layout require desktop/tablet/mobile rendered tests.
 
 - Current CSS query keys: take `styles.css` and `blog/blog.css` versions from the current page references and regression guard;
-  `20261201-editorial-reading1` for `blog/article-standard.css`
+  `20261217-blog-contract1` for `blog/article-standard.css`
   (all articles and starter template).
 - Validate 320, 375, 390, 430, 768, 1024, 1440px widths for equal outer
   margins, scroll containment and touch targets. Print remains white
@@ -194,8 +194,8 @@ claiming visual verification.
 ## Universal floating buttons (mandatory)
 
 All published articles and `posts/_template.html` use:
-- `/blog/engagement.css?v=20261124-floating-nav2`
-- `/blog/engagement.js?v=20261124-floating-nav2`
+- `/blog/engagement.css?v=20261217-blog-contract1`
+- `/blog/engagement.js?v=20261217-blog-contract1`
 
 The shared engagement script creates a bottom-right fixed stack:
 `↑ Back to top` (after 320px; remains available in every article section,
@@ -355,3 +355,16 @@ articles as part of a presentation-only task.
 
 ### Inline research citations
 For new articles use compact, underlined Latin source labels S01, S02, etc., matching the existing child-marriage article. In an `editorial-consistent` article load the shared `blog/editorial-components.css?v=20261202-citations1` before the last-loaded article-standard.css. Example: `<a class="editorial-citation" href="#ref1" aria-label="स्रोत 1">S01</a>`. Link to the matching numbered source row, preserve the original external source URL, and use separate space-delimited anchors for multiple citations. Do not use bracketed Devanagari digits for new inline citations. Light, dark and print colors follow the shared citation treatment.
+
+## Strict article shell contract (2026-12-17, supersedes earlier ordering and link counts)
+
+All published posts and the starter template have the identical end-of-article markup:
+1. Article content, including references and research caveats.
+2. Shared divider, Share this article and PDF / प्रिन्ट side by side on desktop (stacked on narrow screens).
+3. Shared divider and reader reactions: Like with count, Comments with count, Comment लेख्नुहोस्; discussion and form open on demand.
+4. Exactly two relevant published articles, in the same card structure with category, full title and arrow.
+5. अरू लेखहरू / मुख्य पृष्ठ navigation and common site footer.
+
+The shared last-loaded CSS owns the 790px width, equal outer gutters and vertical spacing for all these components. No per-post overrides, duplicate controls, one-off scripts or alternate ordering. The desktop and mobile headers both contain all eight current site links, including Citizen Engagement. Retain the author/date/type/reading-time masthead and approved content-specific research figures and photo layout. Keep article data and source URLs intact.
+
+Use identical markup from _template.html; replace only content, metadata and two related-link destinations/categories/titles. Canonical metadata may have clean or .html URLs; engagement always normalizes to the existing .html D1 key. Never migrate existing reactions or change moderation/Turnstile to repair UI. Run the static guard and all-post browser checks before publishing; test both canonical forms, errors, light/dark and the viewport matrix. Never infer live deployment from a Git commit.

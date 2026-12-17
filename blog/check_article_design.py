@@ -25,14 +25,14 @@ POST_NAMES = (
     "shreenagar-tin-mudha-ek-khola.html",
     "rsp-naya-netritwa.html",
 )
-VERSION = "20261201-editorial-reading1"
+VERSION = "20261217-blog-contract1"
 BLOG_LISTING_VERSION = "20261211-card-meta1"
-EDITORIAL_VERSION = "20261201-expressions1"
+EDITORIAL_VERSION = "20261214-engagement"
 ARTICLE_HEADER_VERSION = "20261201-expressions1"
 THEME_SCRIPT_VERSION = "20261126-theme1"
 THEME_CSS_VERSION = "20261126-theme3"
 PDF_VERSION = "20261124-article-pdf1"
-FLOATING_VERSION = "20261124-floating-nav2"
+FLOATING_VERSION = "20261217-blog-contract1"
 
 
 def check(condition: bool, message: str, failures: list[str]) -> None:
@@ -87,7 +87,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
     for key, dest in (
         ("navHome", "/"), ("navAbout", "/#about"),
         ("navGallery", "/#gallery"), ("navBlog", "/blog/"),
-        ("navData", "/data/"), ("navExpressions", "/expressions/"), ("navConnect", "/#connect"),
+        ("navData", "/data/"), ("navExpressions", "/expressions/"), ("navEngagement", "/engagement/"), ("navConnect", "/#connect"),
     ):
         for section, label in ((desktop, "desktop"), (mobile_text, "mobile")):
             check(('href="' + dest + '"') in section and ('data-i18n="' + key + '"') in section,
@@ -121,6 +121,29 @@ def inspect_page(filename: str, failures: list[str]) -> None:
           note + "obsolete article-only Up button would duplicate shared control", failures)
     check(".site-header{position:relative}" not in html,
           note + "article-only mobile header must not override shared sticky navigation", failures)
+    # Strict article-end contract: exactly one of every component, in the
+    # template's sequence (not just somewhere in the HTML).
+    template = read("blog/posts/_template.html")
+    start = '<hr class="blog-interaction-divider blog-article-end-divider"'
+    def contract(source):
+        tail = source[source.index(start):source.index("</footer>", source.index(start)) + len("</footer>")]
+        return re.sub(r'<aside class="discovery-related read-column"[\s\S]*?</aside>', 'RELATED', tail)
+    check(html.count(start) == 1, note + "missing/duplicate article end divider", failures)
+    try:
+        check(contract(html) == contract(template), note + "shared ending differs from template", failures)
+        check(html.index(start) > html.index("</article>"), note + "article actions inside prose", failures)
+    except ValueError:
+        check(False, note + "incomplete article ending", failures)
+    for selector in ('data-blog-engagement', 'data-article-share', 'class="discovery-related read-column"', 'class="after-article read-column"', 'class="article-footer"'):
+        check(html.count(selector) == 1, note + "missing/duplicate " + selector, failures)
+    related = re.search(r'<aside class="discovery-related read-column"[\s\S]*?</aside>', html)
+    if related:
+        links = re.findall(r'<a href="/blog/posts/([^"]+)"><small>[^<]+</small><strong>[^<]+</strong><span aria-hidden="true">↗</span></a>', related.group())
+        check(len(links) == 2 and len(set(links)) == 2, note + "two identically formatted distinct related links required", failures)
+        if filename != "_template.html":
+            check(all((link.removesuffix(".html") + ".html") in POST_NAMES and link.removesuffix(".html") + ".html" != filename for link in links), note + "invalid related article target", failures)
+    check(len(re.findall(r'data-i18n="nav\w+"', desktop)) == 8 and len(re.findall(r'data-i18n="nav\w+"', mobile_text)) == 8, note + "expected eight site navigation links", failures)
+    # All published inventory entries must be regression checked.
     if filename != "_template.html":
         check("article-reading-time" in html, note + "missing approximate reading time", failures)
         check('class="discovery-related read-column"' in html, note + "missing related reading", failures)
@@ -437,6 +460,8 @@ def main() -> int:
           "blog.js?v=20261214-engagement" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
+    registered = set(re.findall(r"""["']?url["']?\s*:\s*["']posts/([^"']+\.html)["']""", read("blog/posts.js"))) - {"my-first-article.html"}
+    check(registered == set(POST_NAMES), "Published registry and design guard inventory differ", failures)
     for filename in POST_NAMES:
         inspect_page(filename, failures)
     inspect_page("_template.html", failures)

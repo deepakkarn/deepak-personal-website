@@ -866,3 +866,47 @@ body.blog-article:not(.data-page) #full-article :is(.insight,.note-last) {
   body.blog-article:not(.data-page) #full-article .editorial-closing-statement::before {display:none}
   body.blog-article:not(.data-page) #full-article figure {break-inside:avoid-page}
 }
+
+/* Article interaction contract, 2026-12-17. All posts use identical bottom
+   markup so these elements cannot drift by article type. */
+@media screen {
+  body.blog-article main > :is(.article-share.share-before-feedback,
+      .blog-interaction-divider, .blog-engagement, .discovery-related.read-column,
+      .after-article.read-column) {
+    box-sizing: border-box;
+    width: min(var(--blog-reading), calc(100% - var(--blog-gutter) - var(--blog-gutter)));
+    max-width: none;
+    margin-inline: auto;
+  }
+  body.blog-article main > .blog-article-end-divider { margin-top: 40px; }
+  body.blog-article main > .article-share.share-before-feedback {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+    margin-block: 0;
+  }
+  body.blog-article .article-share-copy { max-width: none; }
+  body.blog-article .article-share-copy h2 { font-size: 21px; line-height: 1.55; }
+  body.blog-article .share-widget { min-width: 0; gap: 10px; }
+  body.blog-article .share-widget :is(.share-toggle,.article-pdf-button) {
+    min-height: 46px;
+    font: 700 14px/1.4 'DM Sans','Noto Sans Devanagari',sans-serif;
+  }
+  body.blog-article .share-status { position: static; width: 100%; text-align: left; min-width: 0; }
+  body.blog-article main > .blog-engagement {
+    margin-block: 24px;
+    padding: clamp(16px,3vw,24px);
+    border-radius: 16px;
+  }
+  body.blog-article main > .discovery-related.read-column { margin-block: 24px; }
+  body.blog-article .discovery-related h2 { margin: 0 0 16px; }
+  body.blog-article .discovery-related a { text-decoration: none; }
+  body.blog-article main > .after-article.read-column { margin-block: 24px 48px; }
+  @media (max-width: 700px) {
+    body.blog-article main > .article-share.share-before-feedback { grid-template-columns: minmax(0,1fr); }
+    body.blog-article .share-widget { width: 100%; }
+    body.blog-article main > .blog-article-end-divider { margin-top: 28px; }
+  }
+}
