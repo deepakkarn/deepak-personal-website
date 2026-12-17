@@ -29,6 +29,17 @@ def visit(page, route):
     page.wait_for_function("count=>document.querySelectorAll('.desktop-nav a').length === count", arg=count)
     return page
 
+def check_cover_frames(page, selector, expected, label):
+    # Test computed geometry, not just whether the image URL loads.
+    page.evaluate("selector => document.querySelectorAll(selector).forEach(img => img.loading = 'eager')", selector)
+    page.wait_for_function("selector => Array.from(document.querySelectorAll(selector)).every(img => img.complete)", arg=selector)
+    frames = page.evaluate("""selector => Array.from(document.querySelectorAll(selector)).map(img => {
+        const rect = img.getBoundingClientRect(), css = getComputedStyle(img);
+        return {width:rect.width,height:rect.height,fit:css.objectFit,loaded:img.naturalWidth>0};
+    })""", selector)
+    check(len(frames) == expected and all(frame["loaded"] and frame["fit"] == "contain" and frame["width"] > 0 and abs(frame["height"] - frame["width"]*9/16) <= 2 for frame in frames),
+          label + f" full uncropped 16:9 cover frames: {frames}")
+
 def layout(page, route, width, theme):
     visit(page, route)
     if route == "/":
@@ -38,6 +49,8 @@ def layout(page, route, width, theme):
     if route == "/blog/":
         page.wait_for_selector(".blog-card", state="attached")
     page.evaluate("document.documentElement.dataset.theme = " + repr(theme))
+    if route == "/":
+        check_cover_frames(page, ".home-writing-card img", 3, f"Home {width}px {theme}")
     if route == "/blog/":
         # Compare actual text positions, not just container alignment.
         for lang in ("ne", "en"):
@@ -46,6 +59,7 @@ def layout(page, route, width, theme):
             expected = "मूल लेख नेपालीमा" if lang == "ne" else "Original in Nepali"
             card_count = page.locator(".blog-card").count()
             check(card_count > 0 and page.locator(".blog-card .blog-original-language").all_text_contents() == [expected] * card_count, "original article language on every card")
+            check_cover_frames(page, ".blog-card-cover", 10, f"Blog {width}px {theme} {lang}")
             rows = page.evaluate("""() => Array.from(document.querySelectorAll('.blog-card')).map(card => {
                 const meta = card.querySelector('.blog-card-meta');
                 const first = meta.firstElementChild;
