@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from urllib.request import urlopen
+from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,12 +45,12 @@ def main():
             for route in routes:
                 # Clean URL is equivalent to legacy .html for the existing D1 key.
                 clean = route.removesuffix(".html")
-                ctx.route(BASE + clean, lambda r, path=route: r.fulfill(path=ROOT / path.lstrip("/"), content_type="text/html"))
+                ctx.route(BASE + clean, lambda r: r.fulfill(path=ROOT / route.lstrip("/"), content_type="text/html"))
                 for width in WIDTHS:
                     page.set_viewport_size({"width":width, "height":900})
                     page.goto(BASE + (clean if width % 2 == 0 else route), wait_until="domcontentloaded")
                     page.wait_for_selector(".engagement-like:enabled")
-                    assert requested and requested[-1].endswith(route.replace("/", "%2F")), (route, requested[-1:])
+                    assert requested and parse_qs(urlparse(requested[-1]).query).get("post") == [route], (route, requested[-1:])
                     for mode in ("light", "dark"):
                         page.evaluate("(mode)=>document.documentElement.dataset.theme=mode", mode)
                         for selector in (*SELECTORS, ".article-pdf-button", ".share-toggle", ".engagement-like", ".engagement-view-comments", ".engagement-comment-toggle", ".blog-floating-actions"):
