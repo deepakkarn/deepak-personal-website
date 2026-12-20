@@ -1,5 +1,21 @@
 const content = {
   "ne": {
+    "splitIntro": "मान्छे, समाज र सार्वजनिक जीवनलाई जिज्ञासा, अनुभव र चिन्तनबाट बुझ्ने प्रयासमा।",
+    "splitDirectoryTitle": "मेरा कामहरू हेर्नुहोस्",
+    "splitDirectoryIntro": "लेखन, अनुसन्धान, अनुभव र संवाद।",
+    "splitAboutTitle": "मेरो बारेमा",
+    "splitAboutDesc": "पृष्ठभूमि, यात्रा र दृष्टिकोण।",
+    "splitBlogTitle": "ब्लग",
+    "splitBlogDesc": "समाज, अनुभव र विचार।",
+    "splitExpressionsTitle": "अभिव्यक्ति",
+    "splitExpressionsDesc": "कविता र व्यक्तिगत चिन्तन।",
+    "splitResearchTitle": "तथ्याङ्क तथा अनुसन्धान",
+    "splitResearchDesc": "प्रमाण र स्वतन्त्र अध्ययन।",
+    "splitEngagementTitle": "नागरिक सहभागिता",
+    "splitGalleryTitle": "तस्वीरहरू",
+    "splitGalleryDesc": "यात्रा, मान्छे र ठाउँहरू।",
+    "splitConnectTitle": "सम्पर्क",
+    "splitConnectDesc": "संवाद र सहकार्य।",
     "navAbout": "मेरो बारेमा",
     "navFocus": "मुख्य सोच",
     "navJourney": "यात्रा",
@@ -100,6 +116,22 @@ const content = {
     "contactPurpose": "LinkedIn पेशागत सम्पर्कका लागि, LifeOfQA प्राविधिक लेखनका लागि र इमेल व्यक्तिगत संवाद तथा अनुसन्धानसम्बन्धी पत्राचारका लागि हो।"
   },
   "en": {
+    "splitIntro": "Exploring people, society and public life through curiosity, experience and thoughtful inquiry.",
+    "splitDirectoryTitle": "Explore my work",
+    "splitDirectoryIntro": "Writing, research, experiences and conversations.",
+    "splitAboutTitle": "About Me",
+    "splitAboutDesc": "Background, journey and perspectives.",
+    "splitBlogTitle": "Blog",
+    "splitBlogDesc": "Society, observations and ideas.",
+    "splitExpressionsTitle": "Expressions",
+    "splitExpressionsDesc": "Poetry and personal reflections.",
+    "splitResearchTitle": "Data & Research",
+    "splitResearchDesc": "Evidence and independent inquiry.",
+    "splitEngagementTitle": "Citizen Engagement",
+    "splitGalleryTitle": "Gallery",
+    "splitGalleryDesc": "Moments, people and places.",
+    "splitConnectTitle": "Connect",
+    "splitConnectDesc": "Conversations and collaboration.",
     "navAbout": "About",
     "navFocus": "Focus",
     "navJourney": "Journey",
@@ -282,6 +314,29 @@ document.querySelectorAll('a.wordmark[href="#page-top"], a.footer-name[href="#pa
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+ 
+// Native disclosures keep the landing compact without removing the original content.
+// Open the exact parent disclosure before the browser follows a legacy fragment link.
+function revealHomeAnchor(hash, scroll = false) {
+  if (!hash || hash === '#') return null;
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return null; }
+  const target = document.getElementById(id);
+  if (!target) return null;
+  const disclosure = target.closest('details.split-disclosure');
+  if (!disclosure) return null;
+  disclosure.open = true;
+  if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+  return target;
+}
+document.addEventListener('click', event => {
+  const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+  if (link) revealHomeAnchor(link.hash);
+}, true);
+window.addEventListener('hashchange', () => revealHomeAnchor(location.hash, true));
+window.addEventListener('pageshow', () => revealHomeAnchor(location.hash, true));
+revealHomeAnchor(location.hash, true);
+
 
 // Fixed Connect shortcut: available from the hero onward and disappears when
 // the Connect section enters view, without covering its links or the footer.
