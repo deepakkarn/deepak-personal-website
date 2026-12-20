@@ -51,6 +51,12 @@ def layout(page, route, width, theme):
     page.evaluate("document.documentElement.dataset.theme = " + repr(theme))
     if route == "/":
         check_cover_frames(page, ".home-writing-card img", 3, f"Home {width}px {theme}")
+    if route in ("/", "/blog/"):
+        links = page.locator(".home-writing-card, .blog-card")
+        check(links.evaluate_all("els=>els.length>0 && els.every(a=>a.pathname.startsWith('/blog/posts/') && !a.pathname.endsWith('.html'))"), route+" clean article links")
+    if route in CORE + EXPLORERS:
+        check(page.locator(".site-header .wordmark").evaluate("e=>e.getAttribute('aria-label').includes('DK.')"), route+" wordmark name")
+        check(page.locator("#language-toggle").evaluate("e=>e.getAttribute('aria-label').includes(document.getElementById('language-label').textContent.trim())"), route+" visible language label")
     if route == "/blog/":
         # Compare actual text positions, not just container alignment.
         for lang in ("ne", "en"):
@@ -313,6 +319,10 @@ def main():
             page.locator("#research-record a[href='#sources']").click()
             check(page.locator("#sources").is_visible(),"population original source section")
             visit(page,"/data/elections/")
+            table = page.locator("#municipalTable .tablewrap")
+            check(table.get_attribute("tabindex")=="0" and bool(table.get_attribute("aria-label")), "Election table named and focusable")
+            table.focus()
+            check(table.evaluate("e=>document.activeElement===e"), "Election table keyboard focus")
             page.locator('[data-tab="wards"]').click()
             page.locator("#research-record a[href='#sources']").click()
             page.wait_for_function("document.getElementById('sources').open")

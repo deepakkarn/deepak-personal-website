@@ -15,6 +15,8 @@ jobs:
       - name: Editorial formatting integrity (review branch)
         if: github.head_ref == 'feat/editorial-reading-experience' || github.ref_name == 'feat/editorial-reading-experience'
         run: python3 tests/editorial_integrity.py cadb21acf3d789d30e51968949ae748af2143980
+      - name: Verify canonical URLs, social images and sitemap
+        run: python3 tests/discovery_audit.py
       - name: Blog design regression
         run: python3 blog/check_article_design.py
       - uses: actions/setup-node@v4

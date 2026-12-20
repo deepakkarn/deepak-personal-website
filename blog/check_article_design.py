@@ -30,7 +30,7 @@ BLOG_LISTING_VERSION = "20261217-coverfit1"
 EDITORIAL_VERSION = "20261214-engagement"
 ARTICLE_HEADER_VERSION = "20261201-expressions1"
 THEME_SCRIPT_VERSION = "20261126-theme1"
-THEME_CSS_VERSION = "20261126-theme3"
+THEME_CSS_VERSION = "20261220-audit1"
 PDF_VERSION = "20261124-article-pdf1"
 FLOATING_VERSION = "20261217-blog-contract1"
 ENGAGEMENT_SCRIPT_VERSION = "20261220-newsletter1"
@@ -462,7 +462,7 @@ def main() -> int:
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
                   path + ": missing bilingual navigation key " + key, failures)
     check("script.js?v=20261220-split2" in read("index.html") and
-          "blog.js?v=20261217-refine1" in read("blog/index.html"),
+          "blog.js?v=20261220-audit1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
     registered = set(re.findall(r"""["']?url["']?\s*:\s*["']posts/([^"']+\.html)["']""", read("blog/posts.js"))) - {"my-first-article.html"}

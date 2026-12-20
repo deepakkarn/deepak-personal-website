@@ -365,3 +365,21 @@
   html[data-theme="dark"] {color-scheme:light!important;}
   html[data-theme="dark"] body {background:#fff!important; color:#1f2828!important;}
 }
+
+/* Retain the warm palette with readable small text on ivory and tinted cards. */
+html:not([data-theme="dark"]) body:is(.personal-home,.blog-article,.data-page) {
+  --accent: #805035;
+  --blog-accent: #805035;
+}
+html:not([data-theme="dark"]) body.blog-article.data-page {
+  --data-label: #505f58;
+  --data-accent: #805035;
+}
+:is(.tablewrap,.dx-table-scroll,.cm-table-scroll)[tabindex]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+html:not([data-theme="dark"]) body.explorer-unified {
+  --explorer-muted: #505f58;
+  --explorer-active: #386c63;
+}

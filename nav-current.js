@@ -11,6 +11,27 @@
   translateEngagement();document.getElementById('language-toggle')?.addEventListener('click',translateEngagement);document.addEventListener('dk:languagechange',translateEngagement);
   const links = [...document.querySelectorAll('.desktop-nav a[data-i18n], #mobile-nav a[data-i18n]')];
   const logo = document.querySelector('.site-header .wordmark');
+  // Run after each page's own translator, including the navigation-only explorers.
+  const languageButton = document.getElementById('language-toggle');
+  function syncLabels() {
+    const label = document.getElementById('language-label')?.textContent.trim();
+    if (!label || !languageButton) return;
+    const nepali = label === 'EN';
+    const navigationOnly = /^\/(?:blog\/posts|data\/[^/]+)\//.test(location.pathname);
+    const action = nepali
+      ? (navigationOnly ? 'Switch navigation to English' : 'Switch to English')
+      : (navigationOnly ? 'नेभिगेसन नेपालीमा बदल्नुहोस्' : 'नेपालीमा बदल्नुहोस्');
+    languageButton.setAttribute('aria-label', label + ' · ' + action);
+    languageButton.title = action;
+    logo?.setAttribute('aria-label', nepali ? 'DK. मुख्य पृष्ठ, दीपक कुमार कर्ण' : 'DK. Home, Deepak Kumar Karn');
+    document.querySelectorAll('.site-footer [data-i18n="navConnect"]').forEach(link => {
+      link.textContent = nepali ? 'सम्पर्क' : 'Connect';
+      link.lang = nepali ? 'ne' : 'en';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', syncLabels);
+  languageButton?.addEventListener('click', () => queueMicrotask(syncLabels));
+  syncLabels();
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const set = (key, kind) => {
     links.forEach(link => {
