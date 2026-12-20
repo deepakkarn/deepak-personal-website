@@ -30,7 +30,9 @@
     });
   }
   document.addEventListener('DOMContentLoaded', syncLabels);
-  languageButton?.addEventListener('click', () => queueMicrotask(syncLabels));
+  document.addEventListener('click', event => {
+    if (languageButton?.contains(event.target)) syncLabels();
+  });
   syncLabels();
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const set = (key, kind) => {

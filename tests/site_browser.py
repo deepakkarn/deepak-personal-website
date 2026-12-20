@@ -57,6 +57,10 @@ def layout(page, route, width, theme):
     if route in CORE + EXPLORERS:
         check(page.locator(".site-header .wordmark").evaluate("e=>e.getAttribute('aria-label').includes('DK.')"), route+" wordmark name")
         check(page.locator("#language-toggle").evaluate("e=>e.getAttribute('aria-label').includes(document.getElementById('language-label').textContent.trim())"), route+" visible language label")
+    if route == "/engagement/":
+        for _ in range(2):
+            page.locator("#language-toggle").click()
+            check(page.locator("#language-toggle").evaluate("e=>e.getAttribute('aria-label').includes(document.getElementById('language-label').textContent.trim())"), "Engagement language label after switch")
     if route == "/blog/":
         # Compare actual text positions, not just container alignment.
         for lang in ("ne", "en"):
