@@ -1,0 +1,64 @@
+// All database operations and email delivery are simulated locally.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import worker from '../worker/index.js';
+const registry=readFileSync(new URL('../blog/posts.js',import.meta.url),'utf8');
+const posts=JSON.parse(registry.split('window.DK_BLOG_POSTS = ')[1].trim().replace(/;$/,''));
+const site='https://deepakkarn.com',base='/api/newsletter/',admin='/api/portal/newsletter/';
+test('newsletter: authenticated setup, consent, groups, manual sends, opt-out and safe retries',async t=>{
+ const sqlite=new DatabaseSync(':memory:');sqlite.exec('PRAGMA foreign_keys=ON; CREATE TABLE portal_sessions(token_hash TEXT PRIMARY KEY,expires_at INTEGER)');
+ const db={prepare(sql){const stmt=()=>sqlite.prepare(sql);function wrapped(args=[]){return {bind(...args){return wrapped(args)},async first(){return stmt().get(...args)||null},async all(){return {results:stmt().all(...args)}},async run(){return {meta:stmt().run(...args)}}}}return wrapped()},async batch(stmts){sqlite.exec('BEGIN');try{const result=[];for(const stmt of stmts)result.push(await stmt.run());sqlite.exec('COMMIT');return result}catch(e){sqlite.exec('ROLLBACK');throw e}}};
+ const password='test-only',token='a'.repeat(64),cookie='dk_portal='+token,digest=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token+':'+password))).toString('hex');
+ sqlite.prepare('INSERT INTO portal_sessions VALUES(?,?)').run(digest,Math.floor(Date.now()/1000)+3600);
+ const env={BLOG_DB:db,ASSETS:{fetch:async()=>new Response(registry)},PORTAL_USERNAME:'test',PORTAL_PASSWORD:password,RESEND_API_KEY:'fake-test-key',TURNSTILE_SECRET_KEY:'fake-secret',BLOG_NOTIFY_TO:'owner@example.test'};
+ const calls=[];let fail=0;
+ t.mock.method(globalThis,'fetch',async (url,options)=>{
+   if(url==='https://challenges.cloudflare.com/turnstile/v0/siteverify')return Response.json({success:true,hostname:'deepakkarn.com'});
+   assert.match(url,/^https:\/\/api\.resend\.com\/emails(?:\/batch)?$/);
+   const body=JSON.parse(options.body);calls.push({url,body,headers:options.headers});
+   if(fail){const status=fail;fail=0;return new Response('{}',{status})}
+   return Response.json(Array.isArray(body)?{data:body.map((_,i)=>({id:'fake-'+calls.length+'-'+i}))}:{id:'fake-'+calls.length});
+ });
+ const req=(path,body,auth=false,origin=site)=>worker.fetch(new Request(site+path,{method:body===undefined?'GET':'POST',headers:{Origin:origin,'Content-Type':'application/json',...(auth?{Cookie:cookie}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})}),env);
+ const ok=async(path,body,auth=false)=>{const r=await req(path,body,auth);const j=await r.json();assert.ok(r.ok,JSON.stringify(j));return j};
+ assert.deepEqual(await ok(base+'status'),{enabled:false});
+ assert.equal((await req(admin+'state')).status,401);
+ assert.equal((await req(admin+'setup',{confirm:true},true,'https://other.test')).status,403);
+ await ok(admin+'setup',{confirm:true},true);await ok(admin+'setup',{confirm:true},true);
+ assert.equal((await req(base+'subscribe',{email:'one@example.test',consent:true,language:'en',turnstileToken:'mock'})).status,503);
+ await ok(admin+'enable',{enabled:true},true);
+ assert.deepEqual(await ok(base+'status'),{enabled:true});
+ const signup=async email=>{
+   await ok(base+'subscribe',{email,consent:true,language:'en',turnstileToken:'mock'});
+   const link=calls.at(-1).body.text.match(/#confirm=([a-f0-9]{64})/)[1];
+   const row=sqlite.prepare('SELECT * FROM newsletter_subscribers WHERE email=?').get(email.toLowerCase());assert.equal(row.status,'pending');assert.notEqual(row.verify_hash,link);
+   await ok(base+'confirm',{token:link});assert.equal((await req(base+'confirm',{token:link})).status,400);return row.id;
+ };
+ assert.equal((await req(base+'subscribe',{email:'one@example.test',consent:false,language:'en',turnstileToken:'mock'})).status,400);
+ const one=await signup('ONE@example.test'),two=await signup('two@example.test'),three=await signup('three@example.test');
+ let state=await ok(admin+'state',undefined,true);assert.equal(state.subscribers.length,3);assert.equal(state.posts.length,posts.length);assert.equal(state.groups[0].name,'Regular Readers');assert.ok(!('unsubscribe_token' in state.subscribers[0]));
+ const before=calls.length;await ok(base+'subscribe',{email:'one@example.test',consent:true,language:'en',turnstileToken:'mock'});assert.equal(calls.length,before);
+ await ok(admin+'groups',{name:'A group'},true);state=await ok(admin+'state',undefined,true);
+ const group=state.groups.find(g=>g.name==='A group');await ok(admin+'members',{groupId:group.id,ids:[one,two],add:true},true);state=await ok(admin+'state',undefined,true);assert.deepEqual(state.members.map(m=>m.subscriber_id),[one,two]);
+ const draft={post:posts[0].url,language:'en',subject:'A new article',message:'<script>not markup</script>'};
+ const preview=await ok(admin+'preview',{...draft,ids:[one,two]},true);assert.deepEqual(preview.ids,[one,two]);assert.match(preview.preview.html,/&lt;script&gt;/);
+ assert.equal((await req(admin+'send',{...draft,ids:[one,two],confirmedCount:1,confirm:true},true)).status,400);
+ await ok(admin+'test',{...draft,confirm:true},true);assert.deepEqual(calls.at(-1).body.to,['owner@example.test']);
+ const first=await ok(admin+'send',{...draft,ids:[one,two],confirmedCount:2,confirm:true},true);assert.equal(first.accepted,2);assert.equal(first.status,'complete');
+ const sent=calls.at(-1).body;assert.deepEqual(sent.map(e=>e.to),[['one@example.test'],['two@example.test']]);assert.ok(sent.every(e=>e.headers['List-Unsubscribe-Post']==='List-Unsubscribe=One-Click'));
+ assert.equal((await req(admin+'send',{...draft,ids:[one],confirmedCount:1,confirm:true},true)).status,409);
+ assert.deepEqual((await ok(admin+'preview',{...draft,ids:[one,two,three]},true)).ids,[three]);
+ fail=429;const quota=await ok(admin+'send',{...draft,ids:[three],confirmedCount:1,confirm:true},true);assert.equal(quota.failed,1);
+ assert.deepEqual((await ok(admin+'preview',{...draft,ids:[three]},true)).ids,[three]);
+ fail=500;const uncertain=await ok(admin+'send',{...draft,ids:[three],confirmedCount:1,confirm:true},true);assert.equal(uncertain.uncertain,1);
+ assert.deepEqual((await ok(admin+'preview',{...draft,ids:[three]},true)).ids,[]);
+ const unsubscribe=sent[0].headers['List-Unsubscribe'].slice(1,-1);
+ const linkResponse=await worker.fetch(new Request(unsubscribe),env);assert.equal(linkResponse.status,303);assert.equal(sqlite.prepare('SELECT status FROM newsletter_subscribers WHERE id=?').get(one).status,'active');
+ const out=await worker.fetch(new Request(unsubscribe,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'List-Unsubscribe=One-Click'}),env);assert.equal(out.status,200);
+ assert.equal(sqlite.prepare('SELECT status FROM newsletter_subscribers WHERE id=?').get(one).status,'unsubscribed');
+ assert.deepEqual((await ok(admin+'preview',{...draft,post:posts[1].url,ids:[one,two,three]},true)).ids,[two,three]);
+ state=await ok(admin+'state',undefined,true);assert.equal(state.campaigns.length,3);assert.equal(state.campaigns.reduce((n,c)=>n+c.accepted,0),2);
+ const originalCount=calls.length;await ok(admin+'enable',{enabled:false},true);assert.equal((await req(admin+'send',{...draft,post:posts[1].url,ids:[two],confirmedCount:1,confirm:true},true)).status,503);assert.equal(calls.length,originalCount);
+});

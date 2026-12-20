@@ -33,6 +33,7 @@ THEME_SCRIPT_VERSION = "20261126-theme1"
 THEME_CSS_VERSION = "20261126-theme3"
 PDF_VERSION = "20261124-article-pdf1"
 FLOATING_VERSION = "20261217-blog-contract1"
+ENGAGEMENT_SCRIPT_VERSION = "20261220-newsletter1"
 
 
 def check(condition: bool, message: str, failures: list[str]) -> None:
@@ -116,7 +117,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
     check(("share.js?v=" + PDF_VERSION) in html, note + "stale PDF/share JS version", failures)
     check(("engagement.css?v=" + FLOATING_VERSION) in html,
           note + "outdated shared floating navigation CSS", failures)
-    check(("engagement.js?v=" + FLOATING_VERSION) in html,
+    check(("engagement.js?v=" + ENGAGEMENT_SCRIPT_VERSION) in html,
           note + "outdated shared floating navigation JavaScript", failures)
     check('id="back-to-top"' not in html,
           note + "obsolete article-only Up button would duplicate shared control", failures)
@@ -179,7 +180,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check(f'"url": "posts/bhangaha-lgpas-2081-82.html",\n  "image": "{asset}"' in read("blog/posts.js"),
               note + "LGPAS listing and homepage thumbnail missing", failures)
         for listing_path in ("index.html", "blog/index.html"):
-            check("posts.js?v=20261217-lgpas-cover1" in read(listing_path),
+            check("posts.js?v=20261220-newsletter1" in read(listing_path),
                   note + listing_path + " stale post registry cache key", failures)
     if filename == "nagarik-sashaktikaran.html":
         check('src="/blog/assets/citizen-empowerment-cover.jpg"' in html, note + "citizen empowerment cover missing", failures)
@@ -482,3 +483,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

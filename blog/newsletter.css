@@ -1,0 +1,22 @@
+[data-newsletter][hidden]{display:none!important}
+.newsletter-card{width:min(790px,calc(100% - 34px));margin:clamp(22px,4vw,40px) auto;background:var(--paper,#fbf7f0);color:var(--ink,#203849);border:1px solid var(--line,#d9d4ca);border-radius:16px;padding:clamp(20px,3vw,31px);box-sizing:border-box;line-height:1.65}
+.blog-article .newsletter-card{width:min(790px,calc(100% - 2 * clamp(17px,4vw,44px)))}
+.newsletter-card h2{margin:0 0 7px;font-size:clamp(22px,3vw,28px);line-height:1.4}
+.newsletter-card p{font-size:15px;margin:7px 0;color:inherit}
+.newsletter-card form{display:grid;gap:10px}
+.newsletter-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:10px}
+.newsletter-row input{min-width:0;flex:1 1 230px;max-width:100%;border:1px solid var(--line,#b7b3a9);background:var(--paper,#fff);color:inherit;border-radius:9px;padding:12px;min-height:48px;font:inherit;font-size:16px}
+.newsletter-card button{border:1px solid #19374e;background:#19374e;color:#fff;border-radius:9px;padding:11px 18px;min-height:48px;font:inherit;font-weight:700;cursor:pointer}
+.newsletter-card button:disabled{opacity:.55;cursor:not-allowed}
+.newsletter-card button:focus-visible,.newsletter-card input:focus-visible,.newsletter-card a:focus-visible{outline:3px solid #bd963f;outline-offset:3px}
+.newsletter-consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.newsletter-consent input{width:20px;height:20px;flex:0 0 20px;margin:4px 0;accent-color:#19374e}
+.newsletter-card .newsletter-note{font-size:13px;line-height:1.6;margin:0}
+.newsletter-card .newsletter-status{font-size:14px;font-weight:600;overflow-wrap:anywhere;margin:0}
+.newsletter-spam{max-width:100%;overflow:hidden}
+.newsletter-spam:empty{display:none}
+@media(max-width:550px){.newsletter-row{display:grid}.newsletter-row button{width:100%}}
+[data-theme=dark] .newsletter-card{background:#22313c;color:#f5f0e9;border-color:#56626a}
+[data-theme=dark] .newsletter-row input{background:#17232c;border-color:#849098}
+[data-theme=dark] .newsletter-card button{background:#e1bb70;color:#172d40;border-color:#e1bb70}
+@media print{.newsletter-card{display:none!important}}

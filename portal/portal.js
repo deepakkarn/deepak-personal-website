@@ -39,7 +39,7 @@
     el.classList.toggle('success', Boolean(success));
   }
   function setSignedIn(signedIn) {
-    if (!signedIn) clearSurvey();
+    if (!signedIn) { clearSurvey(); window.DKNewsletter?.clear(); }
     loginPanel.hidden = signedIn;
     dashboard.hidden = !signedIn;
   }
@@ -48,7 +48,7 @@
   const surveyCSV=document.querySelector('#survey-csv'), surveyJSON=document.querySelector('#survey-json');
   const surveyXLSX=document.querySelector('#survey-xlsx'),surveyPrint=document.querySelector('#survey-print'),surveyCSVSheet=document.querySelector('#survey-csv-sheet');
   let surveyData=null, surveyGeneration=0;
-  const tabs=[['comments',commentTab,commentPanel],['analytics',analyticsTab,analyticsPanel],['survey',surveyTab,surveyPanel]];
+  const tabs=[['comments',commentTab,commentPanel],['analytics',analyticsTab,analyticsPanel],['survey',surveyTab,surveyPanel],...['subscribers','publishing','email-history'].map(name=>[name,document.querySelector('#tab-'+name),document.querySelector('#panel-'+name)])];
   function clearSurvey(){surveyGeneration++;surveyData=null;surveyResults.replaceChildren();surveyStatus.textContent='';surveyCSV.disabled=true;surveyJSON.disabled=true;surveyXLSX.disabled=true;surveyPrint.disabled=true;surveyCSVSheet.disabled=true}
   async function loadSurvey(){
     clearSurvey();const generation=surveyGeneration;surveyStatus.textContent='Loading survey statistics…';
@@ -65,10 +65,12 @@
   surveyCSV.addEventListener('click',()=>exportSurvey('csv'));surveyJSON.addEventListener('click',()=>exportSurvey('json'));surveyXLSX.addEventListener('click',()=>exportSurvey('xlsx'));surveyPrint.addEventListener('click',()=>{if(surveyData&&!dashboard.hidden)window.print()});
   document.querySelector('#survey-refresh').addEventListener('click',()=>void loadSurvey());
   surveyTab.addEventListener('click',()=>showTab('survey'));
+  for(const name of ['subscribers','publishing','email-history'])document.querySelector('#tab-'+name).addEventListener('click',()=>showTab(name));
   function showTab(section){
     for(const [name,tab,panel] of tabs){const active=name===section;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panel.hidden=!active}
     if(section==='analytics'&&!trafficLoaded)void loadTraffic();
     if(section==='survey')void loadSurvey();else clearSurvey();
+    if(['subscribers','publishing','email-history'].includes(section))void window.DKNewsletter.open(section);else window.DKNewsletter.clear();
   }
   async function api(path, method, data) {
     const options = { method: method || 'GET', credentials: 'same-origin', cache: 'no-store' };
@@ -358,3 +360,4 @@
     }
   })();
 })();
+

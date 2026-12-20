@@ -7,9 +7,10 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
   <title>Private Portal | Deepak Kumar Karn</title>
-  <link rel="stylesheet" href="/portal/portal.css?v=survey-v2">
+  <link rel="stylesheet" href="/portal/portal.css?v=20261220-newsletter1">
   <script defer src="/portal/survey-research.js?v=2"></script>
-  <script defer src="/portal/portal.js?v=survey-v2"></script>
+  <script defer src="/portal/newsletter.js?v=20261220-newsletter1"></script>
+  <script defer src="/portal/portal.js?v=20261220-newsletter1"></script>
 </head>
 <body>
   <header class="site-top">
@@ -48,6 +49,9 @@
           <span class="portal-tab-description">Visitors &amp; article views</span>
         </button>
       <button type="button" class="portal-tab" id="tab-survey" role="tab" aria-controls="panel-survey" aria-selected="false" tabindex="-1"><span class="portal-tab-title">Citizen Survey</span><span class="portal-tab-description">Research &amp; insights</span></button>
+        <button type="button" class="portal-tab" id="tab-subscribers" role="tab" aria-controls="panel-subscribers" aria-selected="false" tabindex="-1"><span class="portal-tab-title">Subscribers</span><span class="portal-tab-description">Email list &amp; reader groups</span></button>
+        <button type="button" class="portal-tab" id="tab-publishing" role="tab" aria-controls="panel-publishing" aria-selected="false" tabindex="-1"><span class="portal-tab-title">Blog Publishing</span><span class="portal-tab-description">Preview &amp; send articles</span></button>
+        <button type="button" class="portal-tab" id="tab-email-history" role="tab" aria-controls="panel-email-history" aria-selected="false" tabindex="-1"><span class="portal-tab-title">Email History</span><span class="portal-tab-description">Campaign results</span></button>
       </nav>
       <section id="panel-comments" class="portal-tabpanel" role="tabpanel" aria-labelledby="tab-comments" tabindex="0">
         <div class="portal-panel-intro">
@@ -97,8 +101,68 @@
 <div class="portal-panel-intro"><h2>Citizen Research &amp; Analytics</h2><p>Private aggregate research · हाम्रो भंगाहा, हाम्रो प्राथमिकता</p></div>
 <div class="actions"><button id="survey-refresh" class="secondary-button" type="button">Refresh</button><label class="survey-export-choice" for="survey-csv-sheet">CSV dataset <select id="survey-csv-sheet" disabled><option value="Questions">Question-wise analysis</option><option value="Dictionary">Question dictionary</option><option value="Overview">Overview</option><option value="Sectors">Sector analysis</option><option value="Budget">Budget allocation</option><option value="Services">Public service satisfaction</option><option value="Coverage">Ward coverage</option><option value="Participation">Participation</option><option value="Themes">Aggregate themes</option></select></label><button id="survey-csv" class="secondary-button" type="button" disabled>Export CSV</button><button id="survey-xlsx" class="secondary-button" type="button" disabled>Export Excel</button><button id="survey-print" class="secondary-button" type="button" disabled>Print current view / PDF</button><button id="survey-json" class="secondary-button" type="button" disabled>Export JSON</button></div>
 <p id="survey-status" role="status" aria-live="polite"></p><div id="survey-results"></div>
-</section></section>
+</section>
+<section id="panel-subscribers" class="portal-tabpanel" role="tabpanel" aria-labelledby="tab-subscribers" tabindex="0" hidden>
+  <div class="portal-panel-intro"><div><h2>Subscribers</h2><p>Manage confirmed blog subscriptions and your reader groups.</p></div></div>
+  <div id="nl-setup" class="nl-panel" hidden>
+    <h3>Newsletter configuration</h3><p id="nl-config"></p>
+    <div class="nl-actions"><button id="nl-initialize" class="primary-button" type="button" hidden>Initialize newsletter tables</button><button id="nl-enable" class="primary-button" type="button" hidden></button><button id="nl-refresh" class="secondary-button" type="button">Refresh</button></div>
+  </div>
+  <p id="nl-subscribers-status" class="message" role="status" aria-live="polite"></p>
+  <div id="nl-subscriber-content" hidden>
+    <div id="nl-summary" class="summary" aria-live="polite"></div>
+    <div class="nl-panel">
+      <h3>Reader groups</h3><p>Assign your own reader groups. These do not infer reading activity or track individual site visits.</p>
+      <form id="nl-group-form" class="nl-inline"><label>Group name<input name="name" required maxlength="64" placeholder="e.g. Regular Readers"></label><button class="secondary-button" type="submit">Create group</button></form>
+      <div class="nl-inline"><label>Group<select id="nl-group"></select></label><div class="nl-actions"><button id="nl-add-members" class="secondary-button" type="button">Add selected</button><button id="nl-remove-members" class="secondary-button" type="button">Remove selected</button></div></div>
+    </div>
+    <div class="nl-panel">
+      <div class="nl-inline"><label>Search email<input type="search" id="nl-search" autocomplete="off" placeholder="Search subscribers"></label><label>Status<select id="nl-status-filter"><option value="all">All statuses</option><option value="active">Active</option><option value="pending">Pending confirmation</option><option value="unsubscribed">Unsubscribed</option><option value="suppressed">Suppressed</option></select></label><label>Group<select id="nl-filter-group"></select></label></div>
+      <div class="nl-actions"><button id="nl-select-visible" class="secondary-button" type="button">Select visible</button><button id="nl-clear-selection" class="secondary-button" type="button">Clear selection</button><button id="nl-export" class="secondary-button" type="button">Export CSV</button><span id="nl-selected-count" role="status"></span></div>
+      <div class="nl-table-wrap"><table class="nl-table"><thead><tr><th scope="col">Select</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Confirmed</th><th scope="col">Accepted emails</th><th scope="col">Groups</th></tr></thead><tbody id="nl-subscriber-rows"></tbody></table></div>
+    </div>
+  </div>
+</section>
+<section id="panel-publishing" class="portal-tabpanel" role="tabpanel" aria-labelledby="tab-publishing" tabindex="0" hidden>
+  <div class="portal-panel-intro"><div><h2>Blog Publishing</h2><p>Choose a published article and send an announcement only when you approve it.</p></div></div>
+  <p id="nl-publish-status" class="message" role="status" aria-live="polite"></p>
+  <div id="nl-publish-content" hidden>
+    <p class="nl-warning">Announcements and confirmations share the existing Resend email quota with comment notifications. The provider may reject sends if the account quota is exhausted. Up to 1,000 selected recipients per announcement, in batches of up to 100.</p>
+    <div class="nl-panel">
+      <form id="nl-compose"><label>Published article<select name="post" required></select></label><label>Email language<select name="language"><option value="ne">नेपाली</option><option value="en">English</option></select></label><label>Subject<input name="subject" required maxlength="250"></label><label>Personal introduction (optional)<textarea name="message" maxlength="2000" rows="4" placeholder="Add a personal note…"></textarea></label></form>
+    </div>
+    <div class="nl-panel">
+      <h3>Recipients</h3>
+      <label class="nl-choice"><input name="nl-audience" value="all" type="radio" checked> All active subscribers</label>
+      <label class="nl-choice"><input name="nl-audience" value="selected" type="radio"> Select individual subscribers</label>
+      <label class="nl-choice"><input name="nl-audience" value="group" type="radio"> Select a reader group</label>
+      <label id="nl-group-picker" hidden>Reader group<select id="nl-audience-group"></select></label>
+      <div id="nl-individual-picker" hidden>
+        <label>Search active subscribers<input id="nl-recipient-search" type="search" autocomplete="off" placeholder="Search email"></label>
+        <div class="nl-actions"><button id="nl-recipient-select-visible" class="secondary-button" type="button">Select visible</button><button id="nl-recipient-clear" class="secondary-button" type="button">Clear selection</button></div>
+        <div class="nl-recipient-list" id="nl-recipient-list"></div>
+      </div>
+      <p id="nl-recipient-count" role="status"></p>
+      <div class="nl-actions"><button id="nl-preview" class="primary-button" type="button">Preview announcement</button><button id="nl-test" class="secondary-button" type="button">Send test to myself</button></div>
+    </div>
+    <div class="nl-panel" id="nl-preview-panel" hidden>
+      <h3>Email preview</h3><p id="nl-preview-count" role="status"></p>
+      <div id="nl-email-preview" class="nl-email-preview"></div>
+      <details><summary>Review exact recipient list</summary><div id="nl-preview-recipients" class="nl-recipient-list"></div></details>
+      <p class="nl-warning">Previously accepted or uncertain deliveries for this article are excluded. Only currently active confirmed readers can receive it.</p>
+      <button id="nl-send" class="primary-button" type="button" disabled>Confirm and send</button>
+    </div>
+  </div>
+</section>
+<section id="panel-email-history" class="portal-tabpanel" role="tabpanel" aria-labelledby="tab-email-history" tabindex="0" hidden>
+  <div class="portal-panel-intro"><div><h2>Email History</h2><p>Past announcements and provider acceptance results.</p></div><button id="nl-history-refresh" class="secondary-button" type="button">Refresh</button></div>
+  <p id="nl-history-status" class="message" role="status" aria-live="polite"></p>
+  <div id="nl-history-content" hidden><p class="nl-warning">Accepted means the provider accepted the request, not that the reader received or opened it. Uncertain or interrupted requests are held to avoid duplicates. Check the provider logs before taking further action.</p>
+  <div class="nl-table-wrap"><table class="nl-table"><thead><tr><th>Article / subject</th><th>Date</th><th>Status</th><th>Requested</th><th>Accepted</th><th>Failed</th><th>Uncertain</th><th>Skipped</th></tr></thead><tbody id="nl-history-rows"></tbody></table></div></div>
+</section>
+</section>
   </main>
   <footer>Deepak Kumar Karn · <a href="/">deepakkarn.com</a></footer>
 </body>
 </html>
+

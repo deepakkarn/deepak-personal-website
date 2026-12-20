@@ -17,9 +17,12 @@ jobs:
         run: python3 tests/editorial_integrity.py cadb21acf3d789d30e51968949ae748af2143980
       - name: Blog design regression
         run: python3 blog/check_article_design.py
-      - name: Expression likes API regression
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Expression likes, survey and newsletter API regression
         if: always()
-        run: node --test tests/expression_likes.mjs worker/survey/validation.test.mjs
+        run: node --test tests/expression_likes.mjs worker/survey/validation.test.mjs tests/newsletter.mjs
       - name: Data integrity regression
         if: always()
         run: python3 data/check_data_pages.py
@@ -43,6 +46,9 @@ jobs:
       - name: All article interaction shell regression
         if: always()
         run: python3 tests/blog_contract_browser.py
+      - name: Newsletter browser regression
+        if: always()
+        run: python3 tests/newsletter_browser.py
       - name: Editorial reading browser and print regression
         if: always()
         run: |
@@ -58,3 +64,4 @@ jobs:
           name: editorial-browser-evidence
           path: artifacts/editorial/
           if-no-files-found: warn
+

@@ -1,3 +1,4 @@
+import { publicNewsletter, portalNewsletter } from './newsletter/routes.js';
 import { surveySummary } from './survey/admin.js';
 import { surveyApi } from './survey/routes.js';
 // Cloudflare Worker for the static website and blog engagement API.
@@ -40,6 +41,12 @@ async function bodyJson(request) {
   if (raw.length > MAX_BODY_LENGTH) return null;
   try { const body = JSON.parse(raw); return body && typeof body === 'object' && !Array.isArray(body) ? body : null; }
   catch { return null; }
+}
+// Recipient selections may contain up to 1,000 IDs; keep other API limits unchanged.
+async function newsletterBodyJson(request) {
+  if (Number(request.headers.get('Content-Length') || 0) > 32000) return null;
+  const raw = await request.text(); if (raw.length > 32000) return null;
+  try { const data = JSON.parse(raw); return data && typeof data === 'object' && !Array.isArray(data) ? data : null; } catch { return null; }
 }
 async function likeSnapshot(db, post, reader) {
   const row = await db.prepare('SELECT COUNT(*) AS total, COALESCE(MAX(visitor_id = ?), 0) AS liked FROM blog_likes WHERE post_slug = ?')
@@ -460,6 +467,7 @@ async function portalApi(request, env, url) {
   if (!portalConfigured(env)) return json({ error: 'Portal credentials not configured' }, 503);
   const session = await sessionFromRequest(request, env);
   if (!session) return json({ error: 'Please sign in to the portal.' }, 401);
+  if (url.pathname.startsWith('/api/portal/newsletter/')) return portalNewsletter(request,env,url,{json,allowMutation,bodyJson:newsletterBodyJson});
   if (url.pathname === '/api/portal/survey/summary' && request.method === 'GET') return surveySummary(env,json);
   if (url.pathname === '/api/portal/comments' && request.method === 'GET') return portalList(env);
   if (url.pathname === '/api/portal/traffic' && request.method === 'GET') return portalTrafficStats(env);
@@ -498,6 +506,7 @@ export default {
       if (!env.BLOG_DB) return json({ error: 'Database unavailable' }, 503);
       try {
         if (url.pathname.startsWith('/api/portal/')) return await portalApi(request, env, url);
+        if (url.pathname.startsWith('/api/newsletter/')) return await publicNewsletter(request,env,url,{json,allowMutation,bodyJson:newsletterBodyJson,verifyTurnstile});
         if (url.pathname === '/api/pageview' && request.method === 'POST') return await recordPageView(request, env);
         if (url.pathname === '/api/engagement' && request.method === 'GET') return await publicEngagement(request, env, url);
         if (url.pathname === '/api/likes' && request.method === 'POST') return await changeLike(request, env);
@@ -519,3 +528,4 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+

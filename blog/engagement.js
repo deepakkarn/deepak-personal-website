@@ -264,7 +264,14 @@
     if (!form.hidden) {
       if (!turnstileScriptAdded) {
         turnstileScriptAdded = true;
-        document.head.appendChild(script);
+        if (window.turnstile) setupTurnstile();
+        else {
+          const existing = document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
+          if (existing) {
+            existing.addEventListener('load', setupTurnstile, { once: true });
+            existing.addEventListener('error', script.onerror, { once: true });
+          } else document.head.appendChild(script);
+        }
       } else if (window.turnstile && widgetId === null) {
         setupTurnstile();
       }
@@ -329,3 +336,4 @@
   script.onerror = () => { submitStatus.textContent = 'Verification लोड हुन सकेन। पेज refresh गर्नुहोस्।'; };
   loadComments();
 })();
+
