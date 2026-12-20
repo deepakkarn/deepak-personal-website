@@ -87,7 +87,74 @@ try:
         box.locator("button").click()
         expect(box.locator(".newsletter-status")).not_to_be_empty()
         assert calls[-1][0]=="subscribe"
+        # Homepage signup sits immediately after the latest articles and remains responsive.
+        page.evaluate("localStorage.setItem('dk-language','en')")
+        page.goto(BASE+"/")
+        home=page.locator("#latest-writing > [data-newsletter]")
+        expect(home).to_be_visible()
+        assert page.evaluate("document.querySelector('#latest-posts').nextElementSibling.matches('[data-newsletter]')")
+        for width in (390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            assert home.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+        home.locator('input[name="email"]').fill("home@example.test")
+        expect(home.locator("button")).to_be_disabled()
+        home.locator('input[name="consent"]').check()
+        expect(home.locator("button")).to_be_enabled()
+        home.locator("button").click()
+        expect(home.locator(".newsletter-status")).to_contain_text("confirmation email",ignore_case=True)
+        assert calls[-1][1]["email"]=="home@example.test"
+
+        # Direct share URL is a crawlable bilingual signup form with valid metadata.
+        page.goto(BASE+"/blog/subscription/?lang=en")
+        standalone=page.locator("#newsletter-form")
+        expect(standalone).to_be_visible()
+        expect(standalone.locator("h1")).to_have_text("Get new articles by email")
+        assert page.locator('meta[property="og:image"]').get_attribute("content")=="https://deepakkarn.com/blog/subscription/social-preview.png"
+        assert page.locator('meta[property="og:image:width"]').get_attribute("content")=="1200"
+        assert page.locator('meta[property="og:image:height"]').get_attribute("content")=="630"
+        assert page.locator('meta[name="twitter:card"]').get_attribute("content")=="summary_large_image"
+        preview_path=ROOT/"blog/subscription/social-preview.png"
+        import struct
+        assert preview_path.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n"
+        assert struct.unpack(">II", preview_path.read_bytes()[16:24])==(1200,630)
+        page.locator("#language").click()
+        expect(standalone.locator("h1")).to_have_text("नयाँ लेखहरू इमेलमा पाउनुहोस्")
+        standalone.locator('input[name="email"]').fill("direct@example.test")
+        expect(standalone.locator("button")).to_be_disabled()
+        standalone.locator('input[name="consent"]').check()
+        expect(standalone.locator("button")).to_be_enabled()
+        standalone.locator("button").click()
+        expect(standalone.locator(".newsletter-status")).to_contain_text("पुष्टि इमेल आइपुग्नेछ")
+        assert calls[-1][1]["language"]=="ne"
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        # Email links never submit on initial GET; each requires the explicit action.
+        for kind,success in (("confirm","Subscription confirmed."),("unsubscribe","Unsubscribe request completed.")):
+            token="a"*64
+            def manage(route):
+                calls.append(("manage",route.request.post_data_json));route.fulfill(json={"ok":True})
+            page.route("**/api/newsletter/"+kind,manage)
+            before=len(calls)
+            page.goto(BASE+"/blog/subscription/?lang=en&test="+kind+"#"+kind+"="+token)
+            expect(page.locator("#action")).to_be_visible()
+            expect(standalone).to_be_hidden()
+            assert len(calls)==before and "#" not in page.url
+            page.locator("#action").click()
+            expect(page.locator("#title")).to_have_text(success)
+            expect(page.locator("#action")).to_be_hidden()
+            assert calls[-1]==("manage",{"token":token})
+
+        page.unroute("**/api/newsletter/status")
+        page.route("**/api/newsletter/status",lambda r:r.fulfill(json={"enabled":False}))
+        page.goto(BASE+"/blog/subscription/?lang=en")
+        expect(page.locator("#availability")).to_contain_text("temporarily unavailable")
+        expect(standalone).to_be_hidden()
+        page.goto(BASE+"/")
+        expect(page.locator("#latest-writing > [data-newsletter]")).to_be_hidden()
+        assert not errors,errors
         browser.close()
-        print("Newsletter browser: mobile/desktop selection, preview, send, logout and public consent passed.")
+        print("Newsletter browser: portal, blog, homepage, share page, confirmation, unsubscribe, bilingual form and disabled state passed.")
 finally:
     server.terminate();server.wait()

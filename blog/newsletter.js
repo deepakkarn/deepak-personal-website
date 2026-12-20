@@ -8,7 +8,8 @@
   };
   const lang=()=>document.documentElement.lang==='ne'?'ne':'en';
   const strings=()=>copy[lang()];
-  root.innerHTML='<h2 id="newsletter-title" data-nl="title"></h2><p data-nl="intro"></p><form><div class="newsletter-row"><input type="email" name="email" required maxlength="254" autocomplete="email"><button type="submit" disabled data-nl="button"></button></div><label class="newsletter-consent"><input type="checkbox" name="consent" required><span data-nl="consent"></span></label><p class="newsletter-note" data-nl="note"></p><div class="newsletter-spam" aria-label="Spam verification"></div><p class="newsletter-status" role="status" aria-live="polite"></p></form>';
+  const heading=root.dataset.newsletterHeading==='h1'?'h1':'h2';
+  root.innerHTML='<'+heading+' id="newsletter-title" data-nl="title"></'+heading+'><p data-nl="intro"></p><form><div class="newsletter-row"><input type="email" name="email" required maxlength="254" autocomplete="email"><button type="submit" disabled data-nl="button"></button></div><label class="newsletter-consent"><input type="checkbox" name="consent" required><span data-nl="consent"></span></label><p class="newsletter-note" data-nl="note"></p><div class="newsletter-spam" aria-label="Spam verification"></div><p class="newsletter-status" role="status" aria-live="polite"></p></form>';
   root.setAttribute('aria-labelledby','newsletter-title');
   const form=root.querySelector('form'),email=form.elements.email,consent=form.elements.consent,button=form.querySelector('button'),host=form.querySelector('.newsletter-spam'),status=form.querySelector('.newsletter-status');
   let widget=null,verification='',busy=false,loading=false,state='';
@@ -46,5 +47,6 @@
   });
   new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   translate();
-  fetch('/api/newsletter/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.enabled)root.hidden=false}).catch(()=>{});
+  const reportAvailability=enabled=>{if(enabled)root.hidden=false;root.dispatchEvent(new CustomEvent('newsletter:availability',{detail:{enabled}}))};
+  fetch('/api/newsletter/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>reportAvailability(data?.enabled===true)).catch(()=>reportAvailability(false));
 })();
