@@ -76,7 +76,12 @@ def main():
             expect(page.locator("#about .home-bio")).to_be_visible()
             page.locator("#about > summary").focus()
             page.keyboard.press("Enter")
-            assert not page.locator("#about").evaluate("el => el.open")
+            expect(page.locator("#about")).to_have_js_property("open", False)
+            # A second click on the same fragment must still open a closed section.
+            page.locator(".split-card[href='#about']").click()
+            expect(page.locator("#about")).to_have_js_property("open", True)
+            page.locator("#about > summary").press("Enter")
+            expect(page.locator("#about")).to_have_js_property("open", False)
             page.locator(".split-card[href='#gallery']").click()
             expect(page.locator("#gallery")).to_have_attribute("open","")
             expect(page.locator("#gallery .band-photo:not([aria-hidden])")).to_have_count(8)

@@ -326,15 +326,24 @@ function revealHomeAnchor(hash, scroll = false) {
   const disclosure = target.closest('details.split-disclosure');
   if (!disclosure) return null;
   disclosure.open = true;
-  if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+  if (scroll) requestAnimationFrame(() => {
+    if (disclosure.open && location.hash === hash) target.scrollIntoView({block:'start',behavior:'instant'});
+  });
   return target;
 }
 document.addEventListener('click', event => {
   const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
-  if (link) revealHomeAnchor(link.hash);
+  // New fragments open once on hashchange. Only same-fragment links and the
+  // floating shortcut (which cancels navigation) need immediate handling.
+  if (link && !event.defaultPrevented && !event.ctrlKey && !event.metaKey &&
+      !event.shiftKey && !event.altKey && (link.hash === location.hash || link === connectJump)) {
+    revealHomeAnchor(link.hash);
+  }
 }, true);
 window.addEventListener('hashchange', () => revealHomeAnchor(location.hash, true));
-window.addEventListener('pageshow', () => revealHomeAnchor(location.hash, true));
+window.addEventListener('pageshow', event => {
+  if (event.persisted) revealHomeAnchor(location.hash, true);
+});
 revealHomeAnchor(location.hash, true);
 
 
