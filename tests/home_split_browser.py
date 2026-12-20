@@ -32,6 +32,7 @@ def main():
             expect(page.locator("#latest-writing .home-writing-card")).to_have_count(3)
             expect(page.locator("#latest-writing > [data-newsletter]")).to_be_visible()
             page.wait_for_function("document.querySelector('.split-portrait-image').naturalWidth === 1170")
+            assert page.locator(".split-card .split-icon").count() == 7
             assert page.locator(".split-card").evaluate_all("els => els.map(el => el.getAttribute('href'))") == LINKS
             assert page.locator(".split-disclosure").evaluate_all("els => els.map(el => el.id)") == IDS
             assert page.locator(".split-disclosure[open]").count() == 0

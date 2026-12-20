@@ -37,7 +37,7 @@ html[data-theme="dark"] .home-editorial-split {
   --split-feature: #303f35;
 }
 .home-editorial-split .site-header .desktop-nav a {text-transform:none;font-weight:600}
-.home-editorial-split .site-header .wordmark {color:var(--split-ink)}
+.home-editorial-split .site-header .wordmark {color:var(--split-ink);font:800 34px/1 'DM Sans',sans-serif;letter-spacing:-2px}
 .home-editorial-split .split-landing {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1.58fr);
@@ -75,7 +75,7 @@ html[lang="ne"] .split-greeting {letter-spacing:0}
 .split-role {font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:var(--split-gold);font-weight:600;margin:0}
 .split-intro-text {font-size:15px;line-height:1.75;color:var(--split-muted);margin:0 0 15px}
 .split-location {display:flex;align-items:baseline;gap:6px;font-size:13px;line-height:1.6;color:var(--split-muted);margin:0}
-.split-location i {color:var(--split-gold)}
+.split-location .split-icon {width:15px;height:15px;align-self:center}
 .split-directory{min-width:0}
 .split-directory-heading {margin-bottom:19px}
 .split-directory-heading h2 {
@@ -91,7 +91,7 @@ html[lang="ne"] .split-greeting {letter-spacing:0}
   transition:background-color .16s,border-color .16s;
 }
 .split-card-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:3px}
-.split-card i {font-size:24px;line-height:1;color:var(--split-gold)}
+.split-icon {display:block;flex:none;width:24px;height:24px;color:var(--split-gold)}
 .split-arrow {font-size:21px;line-height:1;color:var(--split-gold)}
 .split-card h3 {font:600 clamp(19px,2vw,24px)/1.3 'Playfair Display',Georgia,serif;margin:0;color:var(--split-ink)}
 .split-card p {font-size:13.5px;line-height:1.6;margin:0;color:var(--split-muted)}
@@ -120,7 +120,7 @@ html[lang="ne"] .split-card h3 {font-size:clamp(17px,1.8vw,22px)}
   color:var(--split-ink);cursor:pointer;border-radius:10px;min-height:54px
 }
 .split-disclosure>summary::-webkit-details-marker {display:none}
-.split-disclosure>summary>i,.split-disclosure>summary::after {color:var(--split-gold);font-size:20px}
+.split-disclosure>summary>.split-icon,.split-disclosure>summary::after {color:var(--split-gold);font-size:20px}
 .split-disclosure>summary::after {content:'+';margin-left:auto}
 .split-disclosure[open]>summary::after {content:'−'}
 .split-disclosure[open]>summary {border-bottom:1px solid var(--split-rule);border-radius:10px 10px 0 0}
@@ -150,7 +150,7 @@ html[lang="ne"] .split-card h3 {font-size:clamp(17px,1.8vw,22px)}
   .split-directory-heading p {font-size:14px}
   .split-card-grid {gap:10px}
   .split-card {min-height:124px;padding:13px;gap:5px}
-  .split-card i {font-size:20px}
+  .split-card .split-icon {width:20px;height:20px}
   .split-card h3 {font-size:19px;line-height:1.35}
   .split-card p {font-size:13px;line-height:1.5}
   .split-card-connect {min-height:72px;gap:11px}
