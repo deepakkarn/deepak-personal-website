@@ -37,7 +37,7 @@ function renderPosts(lang) {
   document.getElementById('blog-result-count').textContent = lang==='ne' ? new Intl.NumberFormat('ne-NP').format(safePosts.length)+' लेख · मूल लेख नेपालीमा' : safePosts.length+' articles · Original articles in Nepali';
   empty.hidden = safePosts.length > 0; if(!safePosts.length){empty.querySelector('h3').textContent=lang==='ne'?'यस प्रकारका लेख उपलब्ध छैनन्।':'No articles in this category.';empty.querySelector('p').textContent=lang==='ne'?'अरू प्रकार वा सबै लेख छान्नुहोस्।':'Choose another category or All articles.';}
   safePosts.sort((a,b) => (b.date || '').localeCompare(a.date || '')).forEach((post, index) => {
-    const card = document.createElement('a'); card.className = index === 0 ? 'blog-card blog-card--featured' : 'blog-card'; card.href = post.url;
+    const card = document.createElement('a'); card.className = index === 0 ? 'blog-card blog-card--featured' : 'blog-card'; card.href = window.dkPostUrl(post.url);
     const meta = document.createElement('div'); meta.className = 'blog-card-meta';
     const category = document.createElement('span'); category.textContent = labels[lang][post.kind] || post.category?.[lang] || '';
     const date = document.createElement('time'); date.dateTime = post.date || ''; 
