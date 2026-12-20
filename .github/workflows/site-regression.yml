@@ -38,7 +38,17 @@ jobs:
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-core
+      - name: Homepage Editorial Split browser and screenshots
+        run: python3 tests/home_split_browser.py
+      - name: Homepage preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-editorial-preview
+          path: artifacts/homepage/
+          if-no-files-found: warn
       - name: Chromium responsive and discovery regression
+        if: always()
         run: python3 tests/site_browser.py
       - name: Survey welcome and consent regression
         if: always()
