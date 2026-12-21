@@ -10,22 +10,42 @@ class Metadata(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = {}
+        self.entities = []
+        self.is_schema = False
         self.feed((ROOT / path).read_text().split("</head>")[0])
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        self.is_schema = tag == "script" and attrs.get("type") == "application/ld+json"
         if tag == "link" and attrs.get("rel") == "canonical":
             self.tags.setdefault("canonical", []).append(attrs["href"])
         if tag == "meta":
             key = attrs.get("property", attrs.get("name"))
             self.tags.setdefault(key, []).append(attrs.get("content"))
 
+    def handle_data(self, data):
+        if self.is_schema and data.strip():
+            self.entities.append(json.loads(data))
+
+    def handle_endtag(self, tag):
+        self.is_schema = False
+
+graph = Metadata("index.html").entities[0]["@graph"]
+person, = [item for item in graph if item["@type"] == "Person"]
+assert "Deepak Karn" in person["alternateName"] and "दीपक कुमार कर्ण" in person["alternateName"]
+assert any(item.get("founder") == {"@id": person["@id"]} and item["url"] == "https://www.lifeofqa.com/" for item in graph)
 registry = (ROOT / "blog/posts.js").read_text().split("window.DK_BLOG_POSTS =",1)[1]
 posts = json.loads(registry.strip().removesuffix(";"))
 urls = ["/", "/blog/", "/expressions/", "/engagement/", "/data/", "/data/population/", "/data/child-marriage/"]
 for post in posts:
     filename = "blog/" + post["url"]
     url = "/" + filename.removesuffix(".html")
-    tags = Metadata(filename).tags
+    page = Metadata(filename)
+    tags = page.tags
+    article, = page.entities
+    assert article["url"] == BASE + url and article["headline"] == tags["og:title"][0], filename
+    assert tags["author"] == [person["name"]], filename
+    for key in ("@id", "name", "url", "alternateName"):
+        assert article["author"][key] == person[key], filename
     assert tags["canonical"] == tags["og:url"] == [BASE + url], filename
     urls.append(url)
 for url in ["/", "/data/elections/", "/data/population/", "/data/child-marriage/"]:
