@@ -13,7 +13,7 @@ state = dict(initialized=True, enabled=True, configured=True, testConfigured=Tru
     members=[dict(group_id=1,subscriber_id=1)], subscribers=[
         dict(id=1,email="one@example.test",status="active",created_at=1,confirmed_at=2,sent=0),
         dict(id=2,email="two@example.test",status="active",created_at=1,confirmed_at=2,sent=0),
-        dict(id=3,email="pending@example.test",status="pending",created_at=1,confirmed_at=None,sent=0)])
+        dict(id=3,email="pending@example.test",status="pending",pending_request=1234,created_at=1,confirmed_at=None,sent=0)])
 server = subprocess.Popen([sys.executable,"-m","http.server","8779","--bind","127.0.0.1"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
     for _ in range(50):
@@ -66,6 +66,19 @@ try:
         for width in (390,1280):
             page.set_viewport_size({"width":width,"height":844})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        def verify(route):
+            assert route.request.post_data_json == dict(id=3,email="pending@example.test",pendingRequest=1234,consentConfirmed=True)
+            state["subscribers"][2].update(status="active",pending_request=None,admin_approved_at=1235)
+            route.fulfill(json={"ok":True})
+        page.route("**/api/portal/newsletter/verify",verify)
+        page.set_viewport_size({"width":390,"height":844})
+        page.locator("#tab-subscribers").click()
+        action=page.get_by_role("button",name="Verify & activate pending@example.test")
+        expect(action).to_have_count(1)
+        action.click()
+        expect(page.locator("#nl-subscriber-rows")).to_contain_text("Admin approved")
+        expect(action).to_have_count(0)
+        expect(page.locator("#nl-subscribers-status")).to_contain_text("Subscriber activated")
         page.locator("#logout-button").click()
         expect(page.locator("#login-panel")).to_be_visible()
         assert "one@example.test" not in page.locator("#nl-recipient-list").inner_text()
