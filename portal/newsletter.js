@@ -50,7 +50,23 @@
     const list=$('nl-subscriber-rows');list.replaceChildren();
     const visible=visibleSubscribers();
     for(const s of visible){
-      const tr=makeRow([s.email,s.status,date(s.confirmed_at),s.sent,subscriberGroups(s.id)]);
+      const method=s.status==='pending'?'—':s.admin_approved_at?'Admin approved · '+date(s.admin_approved_at):s.confirmed_at?'Email confirmed · '+date(s.confirmed_at):'—';
+      const tr=makeRow([s.email,s.status,method,s.sent,subscriberGroups(s.id)]);
+      if(s.status==='pending' && s.pending_request){
+        const button=el('button','Verify & activate','secondary-button');
+        button.type='button';
+        button.setAttribute('aria-label','Verify & activate '+s.email);
+        button.disabled=!data.enabled;
+        button.onclick=async()=>{
+          if(busy||!confirm('Verify & activate '+s.email+'?\n\nOnly continue if the reader directly confirmed this address and asked to receive blog emails. This records admin approval, not inbox verification. No email will be sent now.'))return;
+          button.disabled=true;
+          await mutate('verify',{id:s.id,email:s.email,pendingRequest:s.pending_request,consentConfirmed:true},'Subscriber activated by admin. No email sent.');
+          if(button.isConnected)button.disabled=!data?.enabled;
+        };
+        tr.cells[1].append(el('br'),button);
+      }else if(s.status==='pending'){
+        tr.cells[2].textContent='Email confirmation required';
+      }
       const td=el('td');checkbox(s.id,selected,td,'Select '+s.email,renderSelected);tr.prepend(td);list.append(tr);
     }
     if(!visible.length){const tr=el('tr'),td=el('td','No matching subscribers.');td.colSpan=6;tr.append(td);list.append(tr)}
@@ -147,7 +163,7 @@
   function exportCSV(){
     if(!data)return;
     const csv=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,m=>"'"+m).replace(/"/g,'""')+'"';
-    const lines=[['Email','Status','Subscribed','Confirmed','Accepted emails','Groups'],...data.subscribers.map(s=>[s.email,s.status,date(s.created_at),date(s.confirmed_at),s.sent,subscriberGroups(s.id)])].map(row=>row.map(csv).join(',')).join('\r\n');
+    const lines=[['Email','Status','Subscribed','Email confirmed','Admin approved','Accepted emails','Groups'],...data.subscribers.map(s=>[s.email,s.status,date(s.created_at),date(s.confirmed_at),date(s.admin_approved_at),s.sent,subscriberGroups(s.id)])].map(row=>row.map(csv).join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob(['\ufeff',lines],{type:'text/csv;charset=utf-8'}));const link=el('a');link.href=url;link.download='deepakkarn-subscribers.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   $('nl-refresh').onclick=()=>open('subscribers');$('nl-history-refresh').onclick=()=>open('email-history');
@@ -184,7 +200,7 @@
   };
   $('nl-send').onclick=async ()=>{
     if(!data||busy||!preview?.ids.length||!data.enabled)return;const p=preview,count=p.ids.length;
-    if(!confirm('Send this article to exactly '+count+' confirmed subscriber'+(count===1?'':'s')+'? This cannot be undone.'))return;
+    if(!confirm('Send this article to exactly '+count+' active subscriber'+(count===1?'':'s')+'? This cannot be undone.'))return;
     busy=true;resetPreview();$('nl-test').disabled=true;renderRecipientCount();const g=generation;message('Sending announcement…');
     try{const result=await api('send',{...p.draft,ids:p.ids,confirmedCount:count,confirm:true});if(g===generation){await open('publishing');if(section==='publishing')message('Accepted: '+result.accepted+' · Failed: '+result.failed+' · Uncertain: '+result.uncertain+' · Skipped: '+result.skipped+'. See Email History.',result.status==='complete')}}
     catch(e){if(g===generation)message(e.message+' Review Email History before retrying.')}

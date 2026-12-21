@@ -9,7 +9,7 @@
   <title>Private Portal | Deepak Kumar Karn</title>
   <link rel="stylesheet" href="/portal/portal.css?v=20261220-newsletter1">
   <script defer src="/portal/survey-research.js?v=2"></script>
-  <script defer src="/portal/newsletter.js?v=20261220-newsletter1"></script>
+  <script defer src="/portal/newsletter.js?v=20261221-admin1"></script>
   <script defer src="/portal/portal.js?v=20261220-newsletter1"></script>
 </head>
 <body>
@@ -103,7 +103,7 @@
 <p id="survey-status" role="status" aria-live="polite"></p><div id="survey-results"></div>
 </section>
 <section id="panel-subscribers" class="portal-tabpanel" role="tabpanel" aria-labelledby="tab-subscribers" tabindex="0" hidden>
-  <div class="portal-panel-intro"><div><h2>Subscribers</h2><p>Manage confirmed blog subscriptions and your reader groups.</p></div></div>
+  <div class="portal-panel-intro"><div><h2>Subscribers</h2><p>Activate pending readers only after they personally confirm their email address and consent to blog updates.</p></div></div>
   <div id="nl-setup" class="nl-panel" hidden>
     <h3>Newsletter configuration</h3><p id="nl-config"></p>
     <div class="nl-actions"><button id="nl-initialize" class="primary-button" type="button" hidden>Initialize newsletter tables</button><button id="nl-enable" class="primary-button" type="button" hidden></button><button id="nl-refresh" class="secondary-button" type="button">Refresh</button></div>
@@ -119,7 +119,7 @@
     <div class="nl-panel">
       <div class="nl-inline"><label>Search email<input type="search" id="nl-search" autocomplete="off" placeholder="Search subscribers"></label><label>Status<select id="nl-status-filter"><option value="all">All statuses</option><option value="active">Active</option><option value="pending">Pending confirmation</option><option value="unsubscribed">Unsubscribed</option><option value="suppressed">Suppressed</option></select></label><label>Group<select id="nl-filter-group"></select></label></div>
       <div class="nl-actions"><button id="nl-select-visible" class="secondary-button" type="button">Select visible</button><button id="nl-clear-selection" class="secondary-button" type="button">Clear selection</button><button id="nl-export" class="secondary-button" type="button">Export CSV</button><span id="nl-selected-count" role="status"></span></div>
-      <div class="nl-table-wrap"><table class="nl-table"><thead><tr><th scope="col">Select</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Confirmed</th><th scope="col">Accepted emails</th><th scope="col">Groups</th></tr></thead><tbody id="nl-subscriber-rows"></tbody></table></div>
+      <div class="nl-table-wrap"><table class="nl-table"><thead><tr><th scope="col">Select</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Activation</th><th scope="col">Accepted emails</th><th scope="col">Groups</th></tr></thead><tbody id="nl-subscriber-rows"></tbody></table></div>
     </div>
   </div>
 </section>
@@ -149,7 +149,7 @@
       <h3>Email preview</h3><p id="nl-preview-count" role="status"></p>
       <div id="nl-email-preview" class="nl-email-preview"></div>
       <details><summary>Review exact recipient list</summary><div id="nl-preview-recipients" class="nl-recipient-list"></div></details>
-      <p class="nl-warning">Previously accepted or uncertain deliveries for this article are excluded. Only currently active confirmed readers can receive it.</p>
+      <p class="nl-warning">Previously accepted or uncertain deliveries for this article are excluded. Only active subscribers can receive it.</p>
       <button id="nl-send" class="primary-button" type="button" disabled>Confirm and send</button>
     </div>
   </div>

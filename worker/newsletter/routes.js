@@ -162,8 +162,16 @@ async function portalState(request,env) {
   const s=await settings(env);
   if(!s.initialized)return {...s,subscribers:[],groups:[],campaigns:[],posts:[]};
   const db=env.BLOG_DB;
+  // Existing installations gain the approval log only on first admin use.
+  const hasApprovals=await one(db,"SELECT 1 FROM sqlite_master WHERE type='table' AND name='newsletter_admin_approvals'");
+  const approval=hasApprovals
+    ? "(SELECT a.approved_at FROM newsletter_admin_approvals a WHERE a.subscriber_id=s.id)"
+    : 'NULL';
   const [subscribers,groups,members,campaigns,posts]=await Promise.all([
     rows(db,`SELECT s.id,s.email,s.status,s.language,s.created_at,s.confirmed_at,s.opted_out_at,
+      CASE WHEN s.status='pending' AND s.opted_out_at IS NULL AND s.verify_hash IS NOT NULL
+        AND s.consent_version='${VERSION}' THEN s.verify_expires END AS pending_request,
+      CASE WHEN s.confirmed_at IS NULL AND s.status!='pending' THEN ${approval} END AS admin_approved_at,
       (SELECT COUNT(*) FROM newsletter_deliveries d WHERE d.subscriber_id=s.id AND status IN ('accepted','delivered','delayed','bounced','complained')) AS sent
       FROM newsletter_subscribers s ORDER BY s.created_at DESC,s.id DESC LIMIT 5001`),
     rows(db,'SELECT id,name FROM newsletter_groups ORDER BY name'),
@@ -246,6 +254,30 @@ export async function portalNewsletter(request,env,url,helpers) {
       if(typeof data.enabled!=='boolean'||data.enabled&&!config.configured)return safeError(json,'Resend and Turnstile must be configured first.');
       await run(db,'UPDATE newsletter_settings SET enabled=? WHERE id=1',data.enabled?1:0);
       return json(await settings(env));
+    }
+    if(path==='/verify'){
+      if(!config.enabled)return json({error:'Enable the newsletter first.'},409);
+      const {id,email,pendingRequest,consentConfirmed}=data;
+      if(!validId(id)||!validId(pendingRequest)||!cleanEmail(email)||consentConfirmed!==true)
+        return safeError(json,'Confirm the reader’s direct permission for this subscription.');
+      // Bind approval to this request, including after link expiry. A newer signup,
+      // opt-out, suppression or email confirmation invalidates the displayed row.
+      const eligible=`id=? AND email=? AND status='pending' AND opted_out_at IS NULL
+        AND verify_hash IS NOT NULL AND verify_expires=? AND consent_version=?`;
+      const args=[id,email,pendingRequest,VERSION];
+      await db.prepare(`CREATE TABLE IF NOT EXISTS newsletter_admin_approvals (
+          subscriber_id INTEGER PRIMARY KEY REFERENCES newsletter_subscribers(id),
+          approved_at INTEGER NOT NULL, request_expires INTEGER NOT NULL)`).run();
+      const results=await db.batch([
+        q(db,`INSERT INTO newsletter_admin_approvals(subscriber_id,approved_at,request_expires)
+          SELECT id,?,verify_expires FROM newsletter_subscribers WHERE ${eligible}
+          ON CONFLICT(subscriber_id) DO UPDATE SET approved_at=excluded.approved_at,
+            request_expires=excluded.request_expires`,now(),...args),
+        q(db,`UPDATE newsletter_subscribers SET status='active',confirmed_at=NULL,
+          verify_hash=NULL,verify_expires=NULL WHERE ${eligible}`,...args)
+      ]);
+      if(!results[1].meta.changes)return json({error:'This request is no longer eligible. Refresh the subscriber list.'},409);
+      return json({ok:true});
     }
     if(path==='/groups'){
       const name=typeof data.name==='string'?data.name.trim():'';
