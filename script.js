@@ -4,7 +4,7 @@ const content = {
     "splitDirectoryTitle": "मेरा कामहरू हेर्नुहोस्",
     "splitDirectoryIntro": "लेखन, अनुसन्धान, अनुभव र संवाद।",
     "splitAboutTitle": "मेरो बारेमा",
-    "splitAboutDesc": "पृष्ठभूमि, यात्रा र दृष्टिकोण।",
+    "splitAboutDesc": "प्रविधिबाट समाजतर्फको मेरो यात्रा।",
     "splitBlogTitle": "ब्लग",
     "splitBlogDesc": "समाज, अनुभव र विचार।",
     "splitExpressionsTitle": "अभिव्यक्ति",
@@ -48,7 +48,7 @@ const content = {
     "bio1": "पोखरा विश्वविद्यालयबाट कम्प्युटर इन्जिनियरिङ पूरा गरेपछि मैले सफ्टवेयर परीक्षण र इन्जिनियरिङ क्षेत्रमा काम सुरु गरेँ। परियोजना व्यवस्थापन, Cyber Security Products लगायतका जटिल Products को परीक्षण र Team नेतृत्व मेरो पेशागत यात्राका हिस्सा हुन्। LogPoint, ReaQta र IBM Security मा विभिन्न पृष्ठभूमिका अन्तर्राष्ट्रिय Team सँग काम गर्ने अवसर पाएँ।",
     "bio2": "LifeOfQA मा म सफ्टवेयर परीक्षण, इन्जिनियरिङ, Team नेतृत्व र आलोचनात्मक सोचबारे लेख्छु।",
     "bio3": "अहिले शिक्षा, स्वास्थ्य, सार्वजनिक सेवा, कृषि, आर्थिक अवसर र सुशासनबारे अध्ययन गर्दै छु। समुदायका अनुभव, संवाद र सार्वजनिक तथ्याङ्कमा आधारित यो वेबसाइट मेरो सिकाइ र लेखनको अभिलेख हो।",
-    "timelineTitle": "पेशागत तथा व्यक्तिगत यात्रा",
+    "timelineTitle": "पेशागत यात्रा",
     "milestone0Title": "कम्प्युटर इन्जिनियरिङ पूरा",
     "milestone0Desc": "पोखरा विश्वविद्यालय",
     "milestone1Title": "पेशागत यात्राको सुरुवात",
@@ -120,7 +120,7 @@ const content = {
     "splitDirectoryTitle": "Explore my work",
     "splitDirectoryIntro": "Writing, research, experiences and conversations.",
     "splitAboutTitle": "About Me",
-    "splitAboutDesc": "Background, journey and perspectives.",
+    "splitAboutDesc": "My journey from technology to society.",
     "splitBlogTitle": "Blog",
     "splitBlogDesc": "Society, observations and ideas.",
     "splitExpressionsTitle": "Expressions",
@@ -164,7 +164,7 @@ const content = {
     "bio1": "After completing computer engineering at Pokhara University, I began working in software testing and engineering. My professional journey has included project management, testing complex products, particularly cybersecurity products, and team leadership. At LogPoint, ReaQta and IBM Security, I worked with international teams and colleagues from diverse backgrounds.",
     "bio2": "I write about software testing, engineering, team leadership and critical thinking on LifeOfQA.",
     "bio3": "My interests now extend to education, health, public services, agriculture, economic opportunity and local governance. This website records what I am learning through community visits, conversations and public data.",
-    "timelineTitle": "Professional and personal journey",
+    "timelineTitle": "Professional journey",
     "milestone0Title": "Completion of Engineering",
     "milestone0Desc": "Computer Engineering, Pokhara University",
     "milestone1Title": "Beginning my professional journey",
@@ -326,6 +326,8 @@ function revealHomeAnchor(hash, scroll = false) {
   const disclosure = target.closest('details.split-disclosure');
   if (!disclosure) return null;
   disclosure.open = true;
+  const timeline = target.closest('details.home-timeline');
+  if (timeline) timeline.open = true;
   if (scroll) requestAnimationFrame(() => {
     if (disclosure.open && location.hash === hash) target.scrollIntoView({block:'start',behavior:'instant'});
   });

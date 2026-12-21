@@ -50,7 +50,7 @@
   if (/^\/expressions(?:\/|$)/.test(path)) { set('navExpressions', 'page'); return; }
   if (/^\/engagement(?:\/|$)/.test(path)) { set('navEngagement', 'page'); return; }
   if (path !== '/') return;
-  const sections = [['home-engagement','navEngagement'], ['latest-writing','navBlog'], ['about','navAbout'], ['journey','navAbout'], ['home-data','navData'], ['gallery','navGallery'], ['connect','navConnect']].map(([id,key])=>({el:document.getElementById(id),key})).filter(s=>s.el);
+  const sections = [['home-engagement','navEngagement'], ['latest-writing','navBlog'], ['about','navAbout'], ['home-data','navData'], ['gallery','navGallery'], ['connect','navConnect']].map(([id,key])=>({el:document.getElementById(id),key})).filter(s=>s.el);
   let pending = false;
   function sync() {
     pending = false;
