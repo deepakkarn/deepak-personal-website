@@ -461,7 +461,7 @@ def main() -> int:
         for key in ("navHome", "navAbout", "navBlog", "navExpressions", "navData", "navGallery", "navConnect"):
             check(bool(re.search(r'["\']?' + key + r'["\']?\s*:', source)),
                   path + ": missing bilingual navigation key " + key, failures)
-    check("script.js?v=20261221-about" in read("index.html") and
+    check("script.js?v=20261221-identity" in read("index.html") and
           "blog.js?v=20261220-audit1" in read("blog/index.html"),
           "Data navigation script cache keys not refreshed", failures)
 
