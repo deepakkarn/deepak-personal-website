@@ -12,7 +12,7 @@ BASE = "http://127.0.0.1:8766"
 OUTPUT = ROOT / "artifacts" / "homepage"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 LINKS = ["#about", "/blog/", "/expressions/", "/data/", "/engagement/", "#gallery", "#connect"]
-IDS = ["about", "journey", "home-data", "gallery", "connect"]
+IDS = ["about", "home-data", "gallery", "connect"]
 
 def main():
     server = subprocess.Popen([sys.executable, "-m", "http.server", "8766", "--bind", "127.0.0.1"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -74,6 +74,12 @@ def main():
             page.locator(".split-card[href='#about']").click()
             expect(page.locator("#about")).to_have_attribute("open","")
             expect(page.locator("#about .home-bio")).to_be_visible()
+            expect(page.locator("#about #journey .perspective-body")).to_be_visible()
+            expect(page.locator("#about #focus")).to_be_visible()
+            expect(page.locator("#professional-journey ol")).to_be_hidden()
+            page.locator("#professional-journey > summary").press("Enter")
+            expect(page.locator("#professional-journey ol")).to_be_visible()
+            page.locator("#professional-journey > summary").press("Enter")
             page.locator("#about > summary").focus()
             page.keyboard.press("Enter")
             expect(page.locator("#about")).to_have_js_property("open", False)
@@ -87,6 +93,10 @@ def main():
             expect(page.locator("#gallery .band-photo:not([aria-hidden])")).to_have_count(8)
             page.locator("#gallery-pause").click()
             expect(page.locator("#gallery-pause")).to_have_attribute("aria-pressed","true")
+            page.goto(BASE+"/#journey",wait_until="domcontentloaded")
+            expect(page.locator("#journey .perspective-body")).to_be_visible()
+            page.goto(BASE+"/#professional-journey",wait_until="domcontentloaded")
+            expect(page.locator("#professional-journey ol")).to_be_visible()
             page.goto(BASE+"/#focus",wait_until="domcontentloaded")
             expect(page.locator("#focus")).to_be_visible()
             page.goto(BASE+"/#connect",wait_until="domcontentloaded")

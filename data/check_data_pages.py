@@ -59,7 +59,8 @@ def main():
 
     for path in PUBLIC:
         html = read(path)
-        check("nav-current.js?v=20261220-audit1" in html,
+        nav_version = "20261221-about" if path == "index.html" else "20261220-audit1"
+        check(f"nav-current.js?v={nav_version}" in html,
               path + ": missing shared active navigation script")
         if path != "index.html":
             key = "navData" if path.startswith("data/") else "navExpressions" if path.startswith("expressions/") else "navBlog"

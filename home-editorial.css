@@ -162,3 +162,36 @@ html[lang="ne"] .split-card h3 {font-size:clamp(17px,1.8vw,22px)}
   .split-card-connect {min-height:72px}
 }
 @media(prefers-reduced-motion:reduce) {.split-card {transition:none}}
+
+/* About is one reading sequence, with an optional career timeline. */
+#about .home-bio p {line-height:1.75}
+#about .section-heading {margin-bottom:20px}
+#about .section-heading h2 {font-size:clamp(26px,4vw,42px);line-height:1.24}
+#about #journey,#professional-journey {scroll-margin-top:110px;border-top:1px solid var(--split-rule)}
+#about #journey {margin-top:12px;padding-top:26px}
+#about .journey-perspective {padding:0;background:none;border:0;box-shadow:none;overflow:visible;align-items:start}
+#about .journey-perspective::before {display:none}
+#about .perspective-head {padding:18px;background:var(--split-feature);border-inline-start:3px solid var(--split-gold);border-radius:6px}
+#about .perspective-head h3 {margin:0;font-size:clamp(22px,3vw,34px);line-height:1.35;color:var(--split-ink)}
+#about .perspective-body p {color:var(--split-muted)}
+#about .home-interest-grid {gap:12px 18px;margin-top:16px}
+#about .home-interest-grid>div {display:flex;text-align:left;align-items:center;background:none;border:0;padding:0;gap:8px}
+#about .home-interest-grid strong {font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+#about .home-interest-grid i {font-size:17px;color:var(--split-gold)}
+#about .home-interest-grid small {display:none}
+#professional-journey {border-bottom:1px solid var(--split-rule)}
+#professional-journey summary {display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:19px 0;color:var(--split-ink);font-weight:700}
+#professional-journey summary::-webkit-details-marker {display:none}
+#professional-journey summary small {white-space:nowrap;color:var(--split-muted);font-weight:500;margin-left:auto}
+#professional-journey summary::after {content:'+';font-size:21px;color:var(--split-gold)}
+#professional-journey[open] summary::after {content:'−'}
+#professional-journey summary:focus-visible {outline:3px solid var(--split-gold);outline-offset:3px}
+@media(max-width:700px) {
+  #about .home-bio p {font-size:15px}
+  #about .home-interest-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #about .home-interest-grid strong {font-size:14px}
+  #professional-journey summary {font-size:15px;gap:8px}
+  #professional-journey summary small {font-size:12px}
+}
+#about .about-next {display:inline-block;margin:0 0 18px;color:var(--split-gold);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#about .about-next:focus-visible {outline:2px solid currentColor;outline-offset:4px}
