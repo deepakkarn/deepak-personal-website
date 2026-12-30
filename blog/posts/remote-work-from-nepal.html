@@ -44,6 +44,17 @@
     #full-article .work-photo img { display: block; margin: auto; width: auto; max-height: 580px; border-radius: 12px; }
     #full-article .work-photo figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.65; color: var(--blog-muted, currentColor); }
     @media print { #full-article .work-photo img { max-height: 115mm; } }
+    #full-article .survey-invite { display:grid; gap:14px; break-inside:avoid; }
+    #full-article .survey-invite a {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      justify-self:start; min-height:48px; padding:10px 20px; border-radius:8px;
+      font-size:17px; font-weight:700; line-height:1.6; text-align:center;
+      background:var(--editorial-close-bg); color:var(--editorial-close-ink) !important;
+      text-decoration:none;
+    }
+    #full-article .survey-invite a:hover { text-decoration:underline; }
+    #full-article .survey-invite a:focus-visible { outline:3px solid var(--editorial-note-ink); outline-offset:3px; }
+    @media (max-width:520px) { #full-article .survey-invite a { justify-self:stretch; padding-inline:10px; } }
   </style>
   <!-- IMPORTANT: Keep this shared design stylesheet LAST.
        Do not add another article-specific masthead/gutter/footer stylesheet. -->
@@ -231,7 +242,10 @@
       <li lang="en"><a href="https://www.ibm.com/investor/att/pdf/IBM_Annual_Report_2021.pdf">IBM Annual Report 2021</a></li>
       <li lang="en"><a href="https://kathmandupost.com/national/2026/02/25/nepal-s-it-exports-near-1-billion-can-the-momentum-be-sustained">The Kathmandu Post, Nepal’s IT exports near $1 billion. Can the momentum be sustained?, February 25, 2026</a></li>
       </ul>
-      <p><em>भँगाहामा इन्टरनेट, सीप र अवसरबारे तपाईंको अनुभव <a href="/engagement/">नागरिक सर्वेक्षणमा साझा गर्नुहोस्।</a></em></p>
+      <aside class="editorial-insight survey-invite" id="bhangaha-survey" aria-label="भँगाहा नागरिक सर्वेक्षण">
+        <span>भँगाहामा इन्टरनेट, सीप विकास र रोजगारीका अवसरबारे तपाईंको अनुभव साझा गर्नुहोस्।</span>
+        <a href="https://deepakkarn.com/survey/bhangaha/">सर्वेक्षणमा सहभागी हुनुहोस् <span aria-hidden="true">→</span></a>
+      </aside>
     </article>
     <hr class="blog-interaction-divider blog-article-end-divider" aria-hidden="true">
     <section class="article-share share-before-feedback" aria-label="लेख साझा गर्नुहोस्">
