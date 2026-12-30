@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "blog" / "posts"
 POST_NAMES = (
+    "remote-work-from-nepal.html",
     "bhangaha-lgpas-2081-82.html",
     "nepal-infrastructure-summit-2026.html",
     "nagarik-sashaktikaran.html",
@@ -180,7 +181,7 @@ def inspect_page(filename: str, failures: list[str]) -> None:
         check(f'"url": "posts/bhangaha-lgpas-2081-82.html",\n  "image": "{asset}"' in read("blog/posts.js"),
               note + "LGPAS listing and homepage thumbnail missing", failures)
         for listing_path in ("index.html", "blog/index.html"):
-            check("posts.js?v=20261220-newsletter1" in read(listing_path),
+            check("posts.js?v=20261230-remote" in read(listing_path),
                   note + listing_path + " stale post registry cache key", failures)
     if filename == "nagarik-sashaktikaran.html":
         check('src="/blog/assets/citizen-empowerment-cover.jpg"' in html, note + "citizen empowerment cover missing", failures)
