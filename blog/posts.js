@@ -7,6 +7,25 @@
  */
 window.DK_BLOG_POSTS = [
 {
+  "url": "posts/remote-work-from-nepal.html",
+  "image": "assets/remote-work-nepal-cover.webp",
+  "kind": "opinion",
+  "readingMinutes": 11,
+  "date": "2026-12-30",
+  "category": {
+    "ne": "अनुभव · प्रविधि र रोजगारी",
+    "en": "Personal essay · Technology and employment"
+  },
+  "title": {
+    "ne": "नेपालबाट अन्तर्राष्ट्रिय कम्पनीहरूमा काम गर्दाको मेरो अनुभव",
+    "en": "My experience working for international companies from Nepal"
+  },
+  "excerpt": {
+    "ne": "LogPoint देखि ReaQta र IBM सम्मको मेरो यात्रा, रिमोट जागिरको खोजी र नेपालमै बसेर अन्तर्राष्ट्रिय टिमसँग काम गर्दाका अनुभव।",
+    "en": "From LogPoint to ReaQta and IBM, how I found a remote job and why I chose to work from Nepal."
+  }
+},
+{
   "url": "posts/bhangaha-lgpas-2081-82.html",
   "image": "assets/bhangaha-lgpas-cover.webp",
   "kind": "research",
