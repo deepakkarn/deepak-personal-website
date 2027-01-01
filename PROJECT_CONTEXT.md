@@ -433,3 +433,4 @@ When returning to the project:
 - The profile uses the shared language preference, theme, newsletter and posts.js registry. Update its registry query version alongside the blog when publishing. LifeOfQA 30+ and 12+ years are maintained manually.
 - Local checks covered discovery, article design, Data, Worker tests, 154 article viewport/theme cases, profile navigation, two languages, responsive layouts and sharing fallback. No live subscription or engagement writes.
 - The author portrait and its Person image use /assets/deepak-kumar-karn-author.jpg. The home portrait and social card remain separate.
+- Author link previews use /assets/previews/deepak-kumar-karn-author.jpg (1200 × 630 JPEG) for Open Graph and X. Keep the homepage preview independent.

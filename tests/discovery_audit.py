@@ -39,7 +39,10 @@ urls = ["/", "/blog/", "/expressions/", "/engagement/", "/data/", "/data/populat
 profile_path = "/author/deepak-kumar-karn/"
 profile = Metadata(profile_path.lstrip("/") + "index.html")
 assert profile.tags["canonical"] == profile.tags["og:url"] == [BASE + profile_path]
-assert profile.tags["og:image"] == profile.tags["twitter:image"] == Metadata("index.html").tags["og:image"]
+assert profile.tags["og:image"] == profile.tags["twitter:image"] == [BASE + "/assets/previews/deepak-kumar-karn-author.jpg"]
+assert profile.tags["og:image:secure_url"] == profile.tags["og:image"]
+assert profile.tags["og:image:width"] == ["1200"] and profile.tags["og:image:height"] == ["630"]
+assert profile.tags["og:image:alt"] == profile.tags["twitter:image:alt"]
 entity, = profile.entities
 assert entity["@type"] == "ProfilePage"
 author = entity["mainEntity"]
@@ -60,7 +63,7 @@ for post in posts:
     assert tags["canonical"] == tags["og:url"] == [BASE + url], filename
     assert f'<a rel="author" href="{profile_path}"' in (ROOT / filename).read_text(), filename
     urls.append(url)
-for url in ["/", "/data/elections/", "/data/population/", "/data/child-marriage/"]:
+for url in ["/", profile_path, "/data/elections/", "/data/population/", "/data/child-marriage/"]:
     tags = Metadata(url.lstrip("/") + "index.html").tags
     assert tags["canonical"] == tags["og:url"] == [BASE + url], url
     assert tags["og:image"] == tags["twitter:image"]
@@ -74,4 +77,4 @@ target = ROOT / "sitemap.xml"
 if "--write" in sys.argv:
     target.write_text(xml)
 assert target.read_text() == xml, "Run python3 tests/discovery_audit.py --write"
-print(f"Verified {len(posts)} public articles, four social cards and {len(urls)} sitemap entries.")
+print(f"Verified {len(posts)} public articles, five social cards and {len(urls)} sitemap entries.")
