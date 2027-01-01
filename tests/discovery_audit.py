@@ -36,6 +36,17 @@ assert any(item.get("founder") == {"@id": person["@id"]} and item["url"] == "htt
 registry = (ROOT / "blog/posts.js").read_text().split("window.DK_BLOG_POSTS =",1)[1]
 posts = json.loads(registry.strip().removesuffix(";"))
 urls = ["/", "/blog/", "/expressions/", "/engagement/", "/data/", "/data/population/", "/data/child-marriage/"]
+profile_path = "/author/deepak-kumar-karn/"
+profile = Metadata(profile_path.lstrip("/") + "index.html")
+assert profile.tags["canonical"] == profile.tags["og:url"] == [BASE + profile_path]
+assert profile.tags["og:image"] == profile.tags["twitter:image"] == Metadata("index.html").tags["og:image"]
+entity, = profile.entities
+assert entity["@type"] == "ProfilePage"
+author = entity["mainEntity"]
+assert author["url"] == BASE + profile_path
+for key in ("@id", "@type", "name", "alternateName", "sameAs"):
+    assert author[key] == person[key], key
+urls.append(profile_path)
 for post in posts:
     filename = "blog/" + post["url"]
     url = "/" + filename.removesuffix(".html")
@@ -45,8 +56,9 @@ for post in posts:
     assert article["url"] == BASE + url and article["headline"] == tags["og:title"][0], filename
     assert tags["author"] == [person["name"]], filename
     for key in ("@id", "name", "url", "alternateName"):
-        assert article["author"][key] == person[key], filename
+        assert article["author"][key] == author[key], filename
     assert tags["canonical"] == tags["og:url"] == [BASE + url], filename
+    assert f'<a rel="author" href="{profile_path}"' in (ROOT / filename).read_text(), filename
     urls.append(url)
 for url in ["/", "/data/elections/", "/data/population/", "/data/child-marriage/"]:
     tags = Metadata(url.lstrip("/") + "index.html").tags
