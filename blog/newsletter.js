@@ -1,7 +1,9 @@
 (() => {
   'use strict';
   const root=document.querySelector('[data-newsletter]');
-  if(!root)return;
+  const path=location.pathname.replace(/\/index\.html$|\/$/,'')||'/';
+  const isData=['/data','/data/elections','/data/child-marriage','/data/population'].includes(path);
+  if(!root&&!isData&&path!=='/expressions')return;
   const copy={
     en:{name:'Name (optional)',skip:'Continue reading',already:'Already subscribed',close:'Close',title:'Get new articles by email',intro:'Receive an email when I share a new article.',email:'Email address',button:'Subscribe',consent:'I agree to receive new article emails from DeepakKarn.com.',note:'Your optional name is kept private. Your email is processed by Resend to deliver messages. Consent and sending records are kept privately for this service, including after unsubscribe to prevent unwanted duplicate sends. Unsubscribe anytime.',busy:'Sending confirmation…',done:'For new subscriptions, look for a confirmation email. Already subscribed? No further action is needed.',error:'Unable to subscribe right now. Please try again later.',verify:'Complete the spam verification to continue.'},
     ne:{name:'नाम (ऐच्छिक)',skip:'पढ्न जारी राख्नुहोस्',already:'मैले सदस्यता लिइसकेको छु',close:'बन्द गर्नुहोस्',title:'नयाँ लेखहरू इमेलमा पाउनुहोस्',intro:'नयाँ लेख प्रकाशित हुँदा इमेलमार्फत जानकारी प्राप्त गर्नुहोस्।',email:'इमेल ठेगाना',button:'सदस्यता लिनुहोस्',consent:'DeepakKarn.com का नयाँ लेखहरू इमेलमार्फत प्राप्त गर्न म सहमत छु।',note:'तपाईंको नाम गोप्य राखिन्छ। इमेल पठाउन Resend प्रयोग हुन्छ। अनावश्यक दोहोरो इमेल रोक्न सहमति र पठाइएको अभिलेख सदस्यता रद्द गरेपछि पनि निजी रूपमा राखिन्छ। जुनसुकै बेला सदस्यता रद्द गर्न सक्नुहुन्छ।',busy:'पुष्टि इमेल पठाउँदैछ…',done:'सदस्यता लिन मिल्ने ठेगाना भए पुष्टि इमेल आइपुग्नेछ। पहिल्यै सदस्यता लिइसक्नुभएको छ भने थप केही गर्नुपर्दैन।',error:'अहिले सदस्यता लिन सकिएन। पछि पुनः प्रयास गर्नुहोस्।',verify:'अगाडि बढ्न सुरक्षा प्रमाणीकरण पूरा गर्नुहोस्।'}
@@ -19,7 +21,7 @@
     const form=root.querySelector('form'),email=form.elements.email,consent=form.elements.consent,button=form.querySelector('button'),host=form.querySelector('.newsletter-spam'),status=form.querySelector('.newsletter-status');
     let widget=null,verification='',busy=false,loading=false,state='';
     function translate(){
-      const t=strings();root.querySelectorAll('[data-nl]').forEach(el=>{el.textContent=t[el.dataset.nl]});
+      const t=strings();root.querySelectorAll('[data-nl]').forEach(el=>{if(!el.dataset.personal)el.textContent=t[el.dataset.nl]});
       const name=form.elements.namedItem('name');
       name.placeholder=t.name;name.setAttribute('aria-label',t.name);
       email.placeholder=t.email;email.setAttribute('aria-label',t.email);status.textContent=state?t[state]:'';
@@ -65,27 +67,108 @@
       observer.disconnect();host.replaceChildren();
     };
   }
-  setupForm(root);
-  function watchArticle(){
-    const article=document.querySelector('.blog-article #full-article');
-    if(!article||!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
-    function check(){
-      const pref=preference();
-      if(pref.hide||pref.until>Date.now()){
-        window.removeEventListener('scroll',check);
-        return;
-      }
-      const rect=article.getBoundingClientRect();
-      if(!rect.height||rect.top>innerHeight*.5-rect.height*.3||rect.bottom<innerHeight*.5)return;
-      if(document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])')||
-          document.activeElement?.matches('input,textarea,select,[contenteditable]')||
-          !getSelection()?.isCollapsed||root.querySelector('input:checked')||root.querySelector('input[type=email]').value)return;
-      window.removeEventListener('scroll',check);
-      showPrompt(pref);
-    }
-    window.addEventListener('scroll',check,{passive:true});
+  if(root)setupForm(root);
+  const shownKey='dk-nl-shown';
+  function suppressed(){
+    const pref=preference();
+    if(pref.hide||pref.until>Date.now())return true;
+    try{if(sessionStorage.getItem(shownKey))return true}catch{}
+    try{return document.cookie.split('; ').includes(shownKey+'=1')}catch{return false}
   }
-  function showPrompt(pref){
+  function markShown(){
+    try{sessionStorage.setItem(shownKey,'1')}catch{}
+    // A session-only flag coordinates tabs without a reader identifier.
+    try{document.cookie=shownKey+'=1; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch{}
+  }
+  function visit(page){
+    try{
+      const pages=JSON.parse(sessionStorage.getItem('dk-nl-pages')||'[]');
+      if(!pages.includes(page)&&pages.length<3){
+        pages.push(page);
+        sessionStorage.setItem('dk-nl-pages',JSON.stringify(pages));
+      }
+      return pages.length===3&&pages[2]===page;
+    }catch{return false}
+  }
+  const edited=new Set();
+  document.addEventListener('input',e=>{
+    if(e.target.closest('form')&&!e.target.closest('.nl-prompt'))edited.add(e.target);
+  });
+  function available(){
+    if(document.hidden||!document.hasFocus()||document.activeElement?.matches('input,textarea,select,[contenteditable],iframe')||
+      document.querySelector('dialog[open],#menu-toggle[aria-expanded="true"]')||!getSelection()?.isCollapsed)return false;
+    for(const el of document.querySelectorAll('[aria-modal="true"]'))if(el.getClientRects().length)return false;
+    for(const el of edited){
+      if(el.isConnected&&el.getClientRects().length&&(el.matches('input[type=checkbox],input[type=radio]')?el.checked:el.value))return false;
+    }
+    return !root||![...root.querySelectorAll('input')].some(el=>el.type==='checkbox'?el.checked:el.value);
+  }
+  function watch(){
+    if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal||suppressed())return;
+    const article=path.startsWith('/blog/posts/')&&document.querySelector('.blog-article #full-article');
+    if(article){
+      visit(path);
+      function check(){
+        if(suppressed()){window.removeEventListener('scroll',check);return}
+        const rect=article.getBoundingClientRect();
+        if(!rect.height||rect.top>innerHeight*.5-rect.height*.3||rect.bottom<innerHeight*.5||!available())return;
+        window.removeEventListener('scroll',check);
+        showPrompt(preference());
+      }
+      window.addEventListener('scroll',check,{passive:true});
+      return;
+    }
+    const home=path==='/';
+    const seconds=home?25:path==='/blog'?20:path==='/expressions'?30:path==='/author/deepak-kumar-karn'?30:isData?40:0;
+    if(!seconds)return;
+    let timer,remaining,started=null,current;
+    function pause(){
+      clearTimeout(timer);
+      if(started!==null)remaining=Math.max(0,remaining-(performance.now()-started));
+      started=null;
+    }
+    function resume(){
+      pause();
+      if(!current||document.hidden||!document.hasFocus()||suppressed())return;
+      if(!remaining){
+        if(available()){
+          showPrompt(preference(),home);
+          current=null;
+          return;
+        }
+        remaining=1500;
+      }
+      started=performance.now();
+      timer=setTimeout(resume,remaining);
+    }
+    function select(section){
+      const page=section?'/#'+section:path;
+      if(page===current)return;
+      pause();
+      current=page;
+      if(section==='connect'){current=null;return}
+      const delay=section==='home-data'?40:section?30:seconds;
+      remaining=(visit(page)?10:delay)*1000;
+      resume();
+    }
+    if(home){
+      const fromHash=()=>document.getElementById(location.hash.slice(1))?.closest('details.split-disclosure')?.id;
+      window.addEventListener('hashchange',()=>select(fromHash()));
+      for(const panel of document.querySelectorAll('details.split-disclosure')){
+        panel.addEventListener('toggle',()=>{
+          if(panel.open)select(panel.id);
+          else if(current==='/#'+panel.id||(!current&&panel.id==='connect'))select();
+        });
+      }
+      select(fromHash());
+    }else select();
+    window.addEventListener('blur',pause);
+    window.addEventListener('focus',resume);
+    document.addEventListener('visibilitychange',resume);
+    window.addEventListener('pagehide',pause);
+    window.addEventListener('pageshow',resume);
+  }
+  function showPrompt(pref,home=false){
     const dialog=document.createElement('dialog'),t=strings();
     dialog.className='nl-prompt';
     dialog.setAttribute('aria-labelledby','nl-dialog-title');
@@ -94,6 +177,13 @@
       <footer><button type="button" value="skip">${t.skip}</button>
       <button type="button" value="already">${t.already}</button></footer>`;
     const cleanup=setupForm(dialog.querySelector('section'),true);
+    if(home){
+      for(const el of dialog.querySelectorAll('[data-nl=title],[data-nl=intro],[data-nl=button]'))el.dataset.personal='1';
+      const ne=lang()==='ne';
+      dialog.querySelector('[data-nl=title]').textContent=ne?'मेरो लेखनसँग जोडिनुहोस्।':'Stay connected with my writing';
+      dialog.querySelector('[data-nl=intro]').textContent=ne?'समाज, प्रविधि, विकास र सार्वजनिक जीवनबारे मेरा विचार, अनुभव र विश्लेषणहरू सिधै इमेलमा पाउनुहोस्।':'Get my essays on society, technology, development and public life in your inbox.';
+      dialog.querySelector('[data-nl=button]').textContent=ne?'निःशुल्क सदस्यता लिनुहोस्':'Subscribe for free';
+    }
     dialog.addEventListener('click',event=>{
       if(event.target.matches('button[type=button]'))dialog.close(event.target.value);
     });
@@ -107,7 +197,8 @@
     },{once:true});
     document.body.append(dialog);
     dialog.showModal();
+    markShown();
   }
-  const reportAvailability=enabled=>{if(enabled){root.hidden=false;watchArticle()}root.dispatchEvent(new CustomEvent('newsletter:availability',{detail:{enabled}}))};
+  const reportAvailability=enabled=>{if(enabled){if(root)root.hidden=false;watch()}root?.dispatchEvent(new CustomEvent('newsletter:availability',{detail:{enabled}}))};
   fetch('/api/newsletter/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>reportAvailability(data?.enabled===true)).catch(()=>reportAvailability(false));
 })();
