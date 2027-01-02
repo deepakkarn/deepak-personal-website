@@ -39,6 +39,10 @@
     try{
       const response=await fetch('/api/newsletter/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
       if(!response.ok)throw Error();
+      try{
+        if(isConfirm)localStorage.setItem('dk-newsletter-prompt',JSON.stringify({hide:true}));
+        else localStorage.removeItem('dk-newsletter-prompt');
+      }catch{}
       state='success';button.hidden=true;paint();
     }catch{state='error';button.disabled=false;paint()}
   });

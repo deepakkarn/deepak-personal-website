@@ -1,4 +1,4 @@
-import { SCHEMA } from './schema.js';
+import { SCHEMA, NAMES } from './schema.js';
 
 const SITE = 'https://deepakkarn.com';
 const FROM = 'Deepak Karn Blog <updates@notify.deepakkarn.com>';
@@ -47,6 +47,9 @@ async function subscribe(request,env,helpers) {
   if(!allowMutation(request))return json({error:'Invalid request origin'},403);
   if(!ready(await settings(env)))return json({error:'Subscriptions are not available yet.'},503);
   const data=await bodyJson(request), email=cleanEmail(data?.email), lang=data?.language;
+  const name=typeof data?.name==='string'?data.name.trim():'';
+  if((data?.name!==undefined&&typeof data.name!=='string')||name.length>100||/[\x00-\x1f\x7f]/.test(name))
+    return safeError(json,'Invalid name.');
   if(!email || data?.consent!==true || !['ne','en'].includes(lang) || typeof data.turnstileToken!=='string' || !data.turnstileToken || data.turnstileToken.length>2048)
     return safeError(json,'Valid email, consent and verification are required.');
   const verified=await verifyTurnstile(env,data.turnstileToken,request);
@@ -62,11 +65,19 @@ async function subscribe(request,env,helpers) {
   // Delete only expired anti-abuse records, not subscriptions or delivery history.
   await run(db,'DELETE FROM newsletter_signup_attempts WHERE created_at<?',t-172800);
   const code=token(),digest=await hash(code);
-  const result=await run(db,`INSERT INTO newsletter_subscribers(email,status,language,created_at,verify_hash,verify_expires,unsubscribe_token,consent_version)
+  const signup=db.prepare(`INSERT INTO newsletter_subscribers(email,status,language,created_at,verify_hash,verify_expires,unsubscribe_token,consent_version)
     VALUES(?,'pending',?,?,?,?,?,?)
     ON CONFLICT(email) DO UPDATE SET status='pending',language=excluded.language,verify_hash=excluded.verify_hash,
     verify_expires=excluded.verify_expires,consent_version=excluded.consent_version
-    WHERE newsletter_subscribers.status IN ('pending','unsubscribed')`,email,lang,t,digest,t+86400,token(),VERSION);
+    WHERE newsletter_subscribers.status IN ('pending','unsubscribed')`).bind(email,lang,t,digest,t+86400,token(),VERSION);
+  // Upgrade existing installations atomically. Only this pending token may change a name.
+  const [,result]=await db.batch([
+    db.prepare(NAMES),signup,
+    db.prepare(`DELETE FROM newsletter_names WHERE subscriber_id IN
+      (SELECT id FROM newsletter_subscribers WHERE verify_hash=?)`).bind(digest),
+    db.prepare(`INSERT INTO newsletter_names(subscriber_id,name)
+      SELECT id,? FROM newsletter_subscribers WHERE verify_hash=? AND ?<>''`).bind(name,digest,name)
+  ]);
   if(!result.meta.changes)return json({ok:true,message:generic});
   const link=SITE+'/blog/subscription/#confirm='+code;
   const subject=lang==='ne'?'इमेल सदस्यता पुष्टि गर्नुहोस्':'Confirm your DeepakKarn.com subscription';
@@ -163,12 +174,14 @@ async function portalState(request,env) {
   if(!s.initialized)return {...s,subscribers:[],groups:[],campaigns:[],posts:[]};
   const db=env.BLOG_DB;
   // Existing installations gain the approval log only on first admin use.
+  const hasNames=await one(db,"SELECT 1 FROM sqlite_master WHERE type='table' AND name='newsletter_names'");
+  const nameColumn=hasNames?'(SELECT name FROM newsletter_names WHERE subscriber_id=s.id)':'NULL';
   const hasApprovals=await one(db,"SELECT 1 FROM sqlite_master WHERE type='table' AND name='newsletter_admin_approvals'");
   const approval=hasApprovals
     ? "(SELECT a.approved_at FROM newsletter_admin_approvals a WHERE a.subscriber_id=s.id)"
     : 'NULL';
   const [subscribers,groups,members,campaigns,posts]=await Promise.all([
-    rows(db,`SELECT s.id,s.email,s.status,s.language,s.created_at,s.confirmed_at,s.opted_out_at,
+    rows(db,`SELECT s.id,s.email,${nameColumn} AS name,s.status,s.language,s.created_at,s.confirmed_at,s.opted_out_at,
       CASE WHEN s.status='pending' AND s.opted_out_at IS NULL AND s.verify_hash IS NOT NULL
         AND s.consent_version='${VERSION}' THEN s.verify_expires END AS pending_request,
       CASE WHEN s.confirmed_at IS NULL AND s.status!='pending' THEN ${approval} END AS admin_approved_at,

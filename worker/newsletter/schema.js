@@ -1,4 +1,8 @@
 // Additive D1 schema. The private portal can initialize it without altering existing tables.
+export const NAMES = `CREATE TABLE IF NOT EXISTS newsletter_names (
+  subscriber_id INTEGER PRIMARY KEY REFERENCES newsletter_subscribers(id) ON DELETE CASCADE,
+  name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 100)
+)`;
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS newsletter_settings (
     id INTEGER PRIMARY KEY CHECK(id = 1), enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1))
@@ -12,6 +16,7 @@ export const SCHEMA = [
     verify_hash TEXT UNIQUE, verify_expires INTEGER, unsubscribe_token TEXT NOT NULL UNIQUE,
     consent_version TEXT NOT NULL
   )`,
+  NAMES,
   `CREATE TABLE IF NOT EXISTS newsletter_signup_attempts (
     id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, created_at INTEGER NOT NULL
   )`,

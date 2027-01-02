@@ -33,7 +33,7 @@
   const subscriberGroups=id=>data.groups.filter(g=>inGroup(id,g.id)).map(g=>g.name).join(', ')||'—';
   function visibleSubscribers(){
     const query=$('nl-search').value.toLowerCase(),status=$('nl-status-filter').value,group=$('nl-filter-group').value;
-    return data.subscribers.filter(s=>s.email.toLowerCase().includes(query)&&(status==='all'||s.status===status)&&(!group||inGroup(s.id,group)));
+    return data.subscribers.filter(s=>(s.email.toLowerCase().includes(query)||s.name?.toLowerCase().includes(query))&&(status==='all'||s.status===status)&&(!group||inGroup(s.id,group)));
   }
   function checkbox(id,set,where,label,change){
     const input=el('input');input.type='checkbox';input.checked=set.has(id);input.setAttribute('aria-label',label);
@@ -51,7 +51,7 @@
     const visible=visibleSubscribers();
     for(const s of visible){
       const method=s.status==='pending'?'—':s.admin_approved_at?'Admin approved · '+date(s.admin_approved_at):s.confirmed_at?'Email confirmed · '+date(s.confirmed_at):'—';
-      const tr=makeRow([s.email,s.status,method,s.sent,subscriberGroups(s.id)]);
+      const tr=makeRow([s.name?s.name+" · "+s.email:s.email,s.status,method,s.sent,subscriberGroups(s.id)]);
       if(s.status==='pending' && s.pending_request){
         const button=el('button','Verify & activate','secondary-button');
         button.type='button';
@@ -163,7 +163,7 @@
   function exportCSV(){
     if(!data)return;
     const csv=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,m=>"'"+m).replace(/"/g,'""')+'"';
-    const lines=[['Email','Status','Subscribed','Email confirmed','Admin approved','Accepted emails','Groups'],...data.subscribers.map(s=>[s.email,s.status,date(s.created_at),date(s.confirmed_at),date(s.admin_approved_at),s.sent,subscriberGroups(s.id)])].map(row=>row.map(csv).join(',')).join('\r\n');
+    const lines=[['Email','Name','Status','Subscribed','Email confirmed','Admin approved','Accepted emails','Groups'],...data.subscribers.map(s=>[s.email,s.name,s.status,date(s.created_at),date(s.confirmed_at),date(s.admin_approved_at),s.sent,subscriberGroups(s.id)])].map(row=>row.map(csv).join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob(['\ufeff',lines],{type:'text/csv;charset=utf-8'}));const link=el('a');link.href=url;link.download='deepakkarn-subscribers.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   $('nl-refresh').onclick=()=>open('subscribers');$('nl-history-refresh').onclick=()=>open('email-history');
