@@ -30,16 +30,21 @@ test('newsletter: authenticated setup, consent, groups, manual sends, opt-out an
  assert.equal((await req(base+'subscribe',{email:'one@example.test',consent:true,language:'en',turnstileToken:'mock'})).status,503);
  await ok(admin+'enable',{enabled:true},true);
  assert.deepEqual(await ok(base+'status'),{enabled:true});
- const signup=async email=>{
-   await ok(base+'subscribe',{email,consent:true,language:'en',turnstileToken:'mock'});
+ sqlite.exec('DROP TABLE newsletter_names');
+ assert.equal((await req(base+'subscribe',{email:'one@example.test',name:'a'.repeat(101),consent:true,language:'en',turnstileToken:'mock'})).status,400);
+ const signup=async (email,name)=>{
+   await ok(base+'subscribe',{email,name,consent:true,language:'en',turnstileToken:'mock'});
    const link=calls.at(-1).body.text.match(/#confirm=([a-f0-9]{64})/)[1];
    const row=sqlite.prepare('SELECT * FROM newsletter_subscribers WHERE email=?').get(email.toLowerCase());assert.equal(row.status,'pending');assert.notEqual(row.verify_hash,link);
    await ok(base+'confirm',{token:link});assert.equal((await req(base+'confirm',{token:link})).status,400);return row.id;
  };
  assert.equal((await req(base+'subscribe',{email:'one@example.test',consent:false,language:'en',turnstileToken:'mock'})).status,400);
- const one=await signup('ONE@example.test'),two=await signup('two@example.test'),three=await signup('three@example.test');
+ const one=await signup('ONE@example.test','  दीपक कर्ण  '),two=await signup('two@example.test'),three=await signup('three@example.test');
  let state=await ok(admin+'state',undefined,true);assert.equal(state.subscribers.length,3);assert.equal(state.posts.length,posts.length);assert.equal(state.groups[0].name,'Regular Readers');assert.ok(!('unsubscribe_token' in state.subscribers[0]));
- const before=calls.length;await ok(base+'subscribe',{email:'one@example.test',consent:true,language:'en',turnstileToken:'mock'});assert.equal(calls.length,before);
+ assert.equal(state.subscribers.find(s=>s.id===one).name,'दीपक कर्ण');
+ assert.equal(state.subscribers.find(s=>s.id===two).name,null);
+ const before=calls.length;await ok(base+'subscribe',{name:'Overwrite',email:'one@example.test',consent:true,language:'en',turnstileToken:'mock'});assert.equal(calls.length,before);
+ assert.equal(sqlite.prepare('SELECT name FROM newsletter_names WHERE subscriber_id=?').get(one).name,'दीपक कर्ण');
  await ok(admin+'groups',{name:'A group'},true);state=await ok(admin+'state',undefined,true);
  const group=state.groups.find(g=>g.name==='A group');await ok(admin+'members',{groupId:group.id,ids:[one,two],add:true},true);state=await ok(admin+'state',undefined,true);assert.deepEqual(state.members.map(m=>m.subscriber_id),[one,two]);
  const draft={post:posts[0].url,language:'en',subject:'A new article',message:'<script>not markup</script>'};

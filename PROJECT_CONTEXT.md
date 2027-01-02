@@ -434,3 +434,8 @@ When returning to the project:
 - Local checks covered discovery, article design, Data, Worker tests, 154 article viewport/theme cases, profile navigation, two languages, responsive layouts and sharing fallback. No live subscription or engagement writes.
 - The author portrait and its Person image use /assets/deepak-kumar-karn-author.jpg. The home portrait and social card remain separate.
 - Author link previews use /assets/previews/deepak-kumar-karn-author.jpg (1200 × 630 JPEG) for Open Graph and X. Keep the homepage preview independent.
+
+### 2027-01-02 | Blog subscription invitation
+- Shared bilingual signup forms accept an optional private name (100 characters). A separate newsletter_names table is created at setup or automatically in the signup batch for existing installations. The private subscriber view supports name search and CSV. Active addresses cannot be renamed by public submissions. Consent, verification and sending caps are unchanged.
+- On article pages the invitation appears when the viewport midpoint reaches 30% of the article. Dismissals pause prompts for three days, then 30 days from dismissal three onward. Signup pauses for 30 days. Confirmation or Already subscribed hides prompts in this browser until unsubscribe or storage reset. No address or name is stored in browser preferences.
+- Local simulated Worker newsletter regression passed, including optional names, existing installations and duplicate protection. Browser coverage added for three widths. Local Chromium executable unavailable. Verify CI and production separately. No live signup or mail sent.

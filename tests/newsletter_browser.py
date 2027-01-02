@@ -159,6 +159,44 @@ try:
             expect(page.locator("#action")).to_be_hidden()
             assert calls[-1]==("manage",{"token":token})
 
+        # Exercise the actual article shell, with email and verification mocked.
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            page.evaluate("localStorage.removeItem('dk-newsletter-prompt')")
+            page.goto(BASE+"/blog/posts/remote-work-from-nepal.html")
+            expect(page.locator("[data-newsletter]")).to_be_visible()
+            dialog=page.locator(".nl-prompt")
+            def scroll_article(fraction):
+                page.evaluate("""f=>{
+                    const r=document.querySelector('#full-article').getBoundingClientRect();
+                    scrollBy({top:r.top+r.height*f-innerHeight/2,behavior:'instant'});
+                }""",fraction)
+                page.wait_for_timeout(150)
+            scroll_article(.15)
+            expect(dialog).to_have_count(0)
+            scroll_article(.35)
+            expect(dialog).to_be_visible()
+            assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth")
+            if width==320:
+                page.keyboard.press("Escape")
+            elif width==390:
+                dialog.locator("[value=already]").click()
+            else:
+                dialog.locator("[name=name]").fill("दीपक कर्ण")
+                dialog.locator("[name=email]").fill("reader@example.test")
+                dialog.locator("[name=consent]").check()
+                dialog.locator("button[type=submit]").click()
+                expect(dialog.locator("[role=status]")).not_to_be_empty()
+                assert calls[-1][1]["name"]=="दीपक कर्ण"
+                dialog.locator("[value=skip]").click()
+            expect(dialog).to_have_count(0)
+            pref=page.evaluate("JSON.parse(localStorage.getItem('dk-newsletter-prompt'))")
+            assert pref.get("hide") if width==390 else pref.get("until")
+            page.reload()
+            expect(page.locator("[data-newsletter]")).to_be_visible()
+            scroll_article(.42)
+            expect(dialog).to_have_count(0)
+
         page.unroute("**/api/newsletter/status")
         page.route("**/api/newsletter/status",lambda r:r.fulfill(json={"enabled":False}))
         page.goto(BASE+"/blog/subscription/?lang=en")

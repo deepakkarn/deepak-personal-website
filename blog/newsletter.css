@@ -25,3 +25,24 @@
 .home-newsletter{width:100%;max-width:none;margin:clamp(22px,4vw,40px) 0 0}
 .subscription-main .newsletter-card{width:100%;max-width:none;margin:0;padding:0;background:transparent;border:0;border-radius:0}
 .subscription-main .newsletter-card h1{font-size:clamp(23px,5vw,32px)}
+
+.newsletter-row input{box-sizing:border-box}
+.newsletter-row input[name=name]{flex-basis:165px}
+.nl-prompt{width:min(480px,calc(100% - 24px));max-width:none;max-height:92vh;max-height:92dvh;padding:0;border:none;border-radius:18px;background:var(--paper,#fbf7f0);color:var(--ink,#203849);box-shadow:0 18px 70px #10253440;overscroll-behavior:contain}
+.nl-prompt::backdrop{background:rgb(11 26 40 / 55%)}
+html:has(.nl-prompt[open]){overflow:hidden}
+.blog-article .nl-prompt .newsletter-card{width:100%;margin:0;padding:24px 24px 10px;border:0;background:none;color:inherit}
+.nl-prompt h2{padding-right:32px;font-size:24px}
+.nl-prompt .newsletter-row{display:grid;grid-template-columns:minmax(0,1fr);margin-top:6px}
+.nl-prompt .newsletter-row input{width:100%}
+.nl-prompt form [hidden]{display:none!important}
+.nl-prompt :is(footer button,.nl-close){background:transparent;color:inherit;border:none;cursor:pointer;font:inherit;font-size:14px;min-height:44px;padding:4px 8px}
+.nl-prompt .nl-close{position:absolute;right:8px;top:8px;width:44px;font-size:26px}
+.nl-prompt footer{display:flex;flex-wrap:wrap;justify-content:space-between;padding:0 16px 12px;gap:0;background:none;color:inherit;margin:0}
+.nl-prompt footer button:first-child{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+[data-theme=dark] .nl-prompt{background:#22313c;color:#f5f0e9}
+@media(max-width:380px){
+  .blog-article .nl-prompt .newsletter-card{padding:20px 12px 6px}
+  .nl-prompt footer{padding-inline:6px}
+}
+@media print{.nl-prompt,.nl-prompt::backdrop{display:none!important}html:has(.nl-prompt[open]){overflow:visible}}
