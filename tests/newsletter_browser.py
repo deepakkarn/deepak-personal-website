@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Responsive newsletter tests. All API and Turnstile requests are mocked."""
-import json, os, subprocess, sys, time
+import json, re, os, subprocess, sys, time
 from pathlib import Path
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
@@ -162,7 +162,8 @@ try:
         # Exercise the actual article shell, with email and verification mocked.
         for width in (320,390,1280):
             page.set_viewport_size({"width":width,"height":844})
-            page.evaluate("localStorage.removeItem('dk-newsletter-prompt')")
+            page.context.clear_cookies(name="dk-nl-shown")
+            page.evaluate("localStorage.removeItem('dk-newsletter-prompt');sessionStorage.clear()")
             page.goto(BASE+"/blog/posts/remote-work-from-nepal.html")
             expect(page.locator("[data-newsletter]")).to_be_visible()
             dialog=page.locator(".nl-prompt")
@@ -205,6 +206,49 @@ try:
         page.goto(BASE+"/")
         expect(page.locator("#latest-writing > [data-newsletter]")).to_be_hidden()
         assert not errors,errors
+        # Advance browser time without waiting in real time for each invitation.
+        def timed(path,delay,third=False):
+            context=browser.new_context(viewport={"width":390,"height":844})
+            context.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+            context.route("**/api/newsletter/status",lambda r:r.fulfill(json={"enabled":True}))
+            tab=context.new_page()
+            tab.clock.install()
+            def visit(path):
+                with tab.expect_response("**/api/newsletter/status"):
+                    tab.goto(BASE+path)
+                tab.wait_for_load_state('networkidle')
+            if third:
+                visit("/")
+                visit("/blog/")
+            visit(path)
+            popup=tab.locator(".nl-prompt")
+            if path=="/#connect":
+                tab.clock.fast_forward(60000)
+                expect(popup).to_have_count(0)
+            else:
+                tab.clock.fast_forward((delay-3)*1000)
+                expect(popup).to_have_count(0)
+                if path=="/":
+                    tab.locator("[data-newsletter] [name=name]").fill("Reader")
+                    tab.clock.fast_forward(5000)
+                    expect(popup).to_have_count(0)
+                    tab.locator("[data-newsletter] [name=name]").fill("")
+                    tab.locator("[data-newsletter] [name=name]").blur()
+                tab.clock.fast_forward(4200)
+                expect(popup).to_be_visible()
+                assert popup.evaluate("el=>el.scrollWidth<=el.clientWidth")
+                if path=="/":
+                    expect(popup.locator('h2')).to_have_text(re.compile("Stay connected|मेरो लेखन"))
+                    # Leaving without dismissing still counts for this session.
+                    visit("/blog/")
+                    tab.clock.fast_forward(30000)
+                    expect(popup).to_have_count(0)
+            context.close()
+        for url,delay in [("/",25),("/#connect",0),("/#about",30),("/#gallery",30),
+                          ("/blog/",20),("/expressions/",30),("/data/",40),
+                          ("/data/population/",40),("/data/child-marriage/",40),("/data/elections/",40)]:
+            timed(url,delay)
+        timed("/expressions/",10,third=True)
         browser.close()
         print("Newsletter browser: portal, blog, homepage, share page, confirmation, unsubscribe, bilingual form and disabled state passed.")
 finally:
